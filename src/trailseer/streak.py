@@ -270,13 +270,19 @@ def centroid_series(f: BinFits, *, pixscale: float, rate_arcsec_s: float, trim: 
 
 def synthetic_straight_streak(shape: tuple[int, int], geom: StreakGeometry, profile_p: np.ndarray,
                               profile_v: np.ndarray, *, sky: float, gain: float, read_noise_e: float,
-                              rng: np.random.Generator) -> np.ndarray:
-    """Control image [DN]: a perfectly straight streak with cross-track profile `profile_v(profile_p)`
+                              rng: np.random.Generator, wobble_s: np.ndarray | None = None,
+                              wobble_px: np.ndarray | None = None) -> np.ndarray:
+    """Control image [DN]: a straight streak with cross-track profile `profile_v(profile_p)`
     (pixel-integrated, DN above sky), constant along track, plus Poisson and read noise.
-    Any wobble extracted from it is method noise/bias."""
+    Any wobble extracted from it is method noise/bias. Optionally the profile is displaced by an
+    injected cross-track wobble `wobble_px` sampled at along-track positions `wobble_s` [px]
+    (for injection-recovery tests)."""
     ny, nx = shape
     Y, X = np.mgrid[0:ny, 0:nx]
     p = (X - geom.centre[0]) * geom.n[0] + (Y - geom.centre[1]) * geom.n[1]
+    if wobble_px is not None:
+        s = (X - geom.centre[0]) * geom.u[0] + (Y - geom.centre[1]) * geom.u[1]
+        p = p - np.interp(s, wobble_s, wobble_px)
     model = np.interp(p, profile_p, profile_v, left=0.0, right=0.0)
     e = rng.poisson(np.maximum(model + sky, 0.0) * gain) + rng.normal(0.0, read_noise_e, model.shape)
     return (e / gain).astype(np.float32)
