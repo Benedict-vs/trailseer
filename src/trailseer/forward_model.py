@@ -38,7 +38,18 @@ def slant_range(el_rad: float, h_sat: float) -> float:
     return np.sqrt((R_EARTH + h_sat) ** 2 - (R_EARTH * np.cos(el_rad)) ** 2) - R_EARTH * s
 
 
-def tilt_psd(nu, r0, V, theta, D, lam=550e-9, L0=25.0, smax=400.0, ns=8001):
+def _airy_amp(x):
+    return np.where(x > 1e-9, 2 * j1(x) / np.where(x > 1e-9, x, 1.0), 1.0)
+
+
+def _pupil_filter(x, eps=0.0):
+    """Fourier transform of the (annular) pupil indicator, normalised to 1 at x = 0; x = pi D f."""
+    if eps == 0.0:
+        return _airy_amp(x)
+    return (_airy_amp(x) - eps ** 2 * _airy_amp(eps * x)) / (1 - eps ** 2)
+
+
+def tilt_psd(nu, r0, V, theta, D, lam=550e-9, L0=25.0, smax=400.0, ns=8001, eps=0.0):
     """One-sided PSD [rad^2/Hz] of streak-perpendicular G-tilt for a single layer.
 
     nu    : array of temporal frequencies [Hz]
@@ -46,6 +57,7 @@ def tilt_psd(nu, r0, V, theta, D, lam=550e-9, L0=25.0, smax=400.0, ns=8001):
     V     : speed of the frozen screen across the pupil [m/s]
     theta : direction of screen motion relative to the streak axis [rad]
     D     : aperture diameter [m]
+    eps   : linear central obscuration (annular pupil, G-tilt = mean gradient over the annulus)
     """
     e_par = np.array([np.cos(theta), np.sin(theta)])
     e_perp = np.array([-np.sin(theta), np.cos(theta)])
@@ -59,7 +71,7 @@ def tilt_psd(nu, r0, V, theta, D, lam=550e-9, L0=25.0, smax=400.0, ns=8001):
         f = np.hypot(fx, fy)
         W = 0.023 * r0 ** (-5 / 3) * (f ** 2 + L0 ** -2) ** (-11 / 6)
         x = np.pi * D * f
-        A = np.where(x > 1e-9, 2 * j1(x) / np.where(x > 1e-9, x, 1.0), 1.0) ** 2
+        A = _pupil_filter(x, eps) ** 2
         filt = lam ** 2 * fy ** 2   # streak axis = x; we measure y-tilt
         out[i] = 2 * np.sum(filt * W * A) * ds / V
     return out
