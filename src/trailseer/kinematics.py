@@ -90,20 +90,46 @@ def footprint_velocity(az: np.ndarray, el: np.ndarray, dt: float, h: float) -> n
     return (r[-1] - r[0]) / (dt * (len(az) - 1))
 
 
-def era5_profile(jd: float, out_dir: Path | None = None) -> dict:
-    """ERA5 u, v [m/s] and geometric height above sea level [m] on pressure levels at the ZTF site,
-    nearest hour, bilinear in the 0.25 deg grid."""
-    import cdsapi
-    import xarray as xr
+ARCO_ERA5 = "gs://gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3"
+
+
+def era5_profile(jd: float, out_dir: Path | None = None, source: str = "arco") -> dict:
+    """ERA5 wind profile at the ZTF site, nearest hour. source='arco': Google's public ARCO-ERA5 copy
+    (anonymous, ~20 s per profile, nearest 0.25 deg grid point); source='cds': Copernicus CDS
+    (needs ~/.cdsapirc; queue can take hours). Results cached as .npz."""
     from astropy.time import Time
     out_dir = out_dir or CACHE / "era5"
     out_dir.mkdir(parents=True, exist_ok=True)
     t = Time(round(jd * 24) / 24, format="jd").datetime
+    npz = out_dir / f"era5_{t:%Y%m%d_%H}.npz"
+    if npz.exists():
+        d = np.load(npz)
+        return {k: d[k] for k in d.files}
+    prof = _era5_arco(t) if source == "arco" else _era5_cds(t, out_dir)
+    np.savez(npz, **prof)
+    return prof
+
+
+def _era5_arco(t) -> dict:
+    import xarray as xr
+    ds = xr.open_zarr(ARCO_ERA5, chunks=None, storage_options=dict(token="anon"))
+    pt = ds[["u_component_of_wind", "v_component_of_wind", "geopotential"]].sel(
+        time=np.datetime64(t.replace(tzinfo=None), "h"), latitude=ztf.ZTF_LAT, longitude=ztf.ZTF_LON % 360,
+        method="nearest").load()
+    z = pt.geopotential.values / 9.80665
+    o = np.argsort(z)
+    return dict(p_hpa=pt.level.values[o].astype(float), z_m=z[o], u=pt.u_component_of_wind.values[o],
+                v=pt.v_component_of_wind.values[o])
+
+
+def _era5_cds(t, out_dir: Path) -> dict:
+    import cdsapi
+    import xarray as xr
     f = out_dir / f"era5_{t:%Y%m%d_%H}.grib"
     levels = ["1000", "925", "850", "700", "600", "500", "400", "350", "300", "250", "225", "200",
               "175", "150", "125", "100", "70", "50"]
     if not f.exists():
-        cdsapi.Client(quiet=True).retrieve("reanalysis-era5-pressure-levels", {
+        cdsapi.Client(quiet=False, progress=False).retrieve("reanalysis-era5-pressure-levels", {
             "product_type": ["reanalysis"], "variable": ["u_component_of_wind", "v_component_of_wind", "geopotential"],
             "pressure_level": levels, "year": [f"{t:%Y}"], "month": [f"{t:%m}"], "day": [f"{t:%d}"],
             "time": [f"{t:%H}:00"], "area": [33.75, -117.25, 33.0, -116.5], "data_format": "grib"}, str(f))
