@@ -1,10 +1,12 @@
 """Local orbit data and fast satellite-exposure screening. No live queries inside any loop.
 
 Sources, each fetched once and kept under data/cache/orbits/:
-  satcat.csv     CelesTrak SATCAT (name <-> NORAD, launch, object type). Fetched only by an explicit call to
-                 fetch_satcat_once() and never twice within 24 h (CelesTrak refreshes every 2 h and
-                 temporarily blocks IPs that re-download unchanged files). Re-read the official usage policy
-                 (https://celestrak.org/usage-policy.php) before changing this.
+  satcat_<NAME>.csv  CelesTrak SATCAT records for one name query (e.g. ONEWEB), via
+                 https://celestrak.org/satcat/records.php?NAME=<NAME>&FORMAT=CSV. Usage policy
+                 (https://celestrak.org/usage-policy.php, read 2026-11-25): "only download data once per
+                 update" (SATCAT updates manually once or twice a day); stop on any non-200 response (500/503:
+                 at least 15 min); prefer CSV and compression. Hence: one request per name, cached forever,
+                 never retried automatically.
   tle/*.txt|zip  historical element sets: Space-Track yearly bulk TLE zips (their recommended route for
                  many objects / long ranges; one download per file, ever), plus the per-object gp_history
                  files already in data/cache/ (fetched before the 2026-11-24 suspension).
@@ -29,30 +31,45 @@ from . import ztf
 
 ROOT = Path(__file__).resolve().parents[2]
 ORB = ROOT / "data/cache/orbits"
-SATCAT = ORB / "satcat.csv"
-SATCAT_URL = "https://celestrak.org/pub/satcat.csv"
 R_EARTH = 6378.137       # km
 
 
 # ---------------------------------------------------------------- catalogue
 
-def fetch_satcat_once(force: bool = False) -> Path:
-    """Download the CelesTrak SATCAT unless a copy exists (or is < 24 h old when force=True)."""
+def fetch_satcat_name(name: str) -> Path:
+    """One CelesTrak SATCAT name query, cached forever. Raises (no retry) on any non-200 response."""
+    import gzip
+    import urllib.error
     ORB.mkdir(parents=True, exist_ok=True)
-    if SATCAT.exists() and (not force or time.time() - SATCAT.stat().st_mtime < 86400):
-        return SATCAT
-    req = urllib.request.Request(SATCAT_URL, headers={"User-Agent": "trailseer-research/0.1"})
-    data = urllib.request.urlopen(req, timeout=120).read()
-    tmp = SATCAT.with_suffix(".part"); tmp.write_bytes(data); tmp.rename(SATCAT)
-    return SATCAT
+    out = ORB / f"satcat_{name.upper()}.csv"
+    if out.exists():
+        return out
+    url = f"https://celestrak.org/satcat/records.php?NAME={name.upper()}&FORMAT=CSV"
+    req = urllib.request.Request(url, headers={"Accept-Encoding": "gzip", "User-Agent": "trailseer-research/0.1"})
+    try:
+        r = urllib.request.urlopen(req, timeout=120)
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"CelesTrak returned HTTP {e.code} for {url}: stop all queries and check by hand") from e
+    data = r.read()
+    if r.headers.get("Content-Encoding") == "gzip":
+        data = gzip.decompress(data)
+    if not data.startswith(b"OBJECT_NAME"):
+        raise RuntimeError(f"unexpected SATCAT response for {name}: {data[:200]!r}")
+    tmp = out.with_suffix(".part"); tmp.write_bytes(data); tmp.rename(out)
+    return out
 
 
 @lru_cache(maxsize=1)
 def satcat() -> dict[str, dict]:
-    """OBJECT_NAME -> row (requires a local satcat.csv; never downloads)."""
-    if not SATCAT.exists():
-        raise FileNotFoundError(f"{SATCAT} missing: run orbits.fetch_satcat_once() once (deliberately)")
-    return {r["OBJECT_NAME"].strip(): r for r in csv.DictReader(open(SATCAT))}
+    """OBJECT_NAME -> row, from all local satcat_*.csv files (never downloads)."""
+    files = sorted(ORB.glob("satcat_*.csv"))
+    if not files:
+        raise FileNotFoundError(f"no {ORB}/satcat_*.csv: run orbits.fetch_satcat_name(<NAME>) once per name, deliberately")
+    out = {}
+    for f in files:
+        for r in csv.DictReader(open(f)):
+            out[r["OBJECT_NAME"].strip()] = r
+    return out
 
 
 def norad_ids(prefix: str) -> dict[int, str]:
