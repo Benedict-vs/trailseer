@@ -5,6 +5,9 @@ Per pass: median over quadrants of the floor-subtracted PSD (P - P_control), nor
 5-50 Hz, on a common log-frequency grid. A frozen high layer predicts P_L(f) = P_H(f/k)/k with
 k = x10_L / x10_H (LOW shell sweeps faster); a source fixed in time frequency (vibration, or a layer
 moving with its own wind rather than the sweep) predicts P_L(f) = P_H(f).
+Calibration (scripts/ztf_injection_scaling.py and mixed injections, 2026-11-25): the median frequency is a weak
+discriminator. Its slope against log x10 is 0.47 for a single swept layer, 0.16 when a 25 m/s ground layer
+carries 50% of the 20 Hz power, and 0.04 at 80%. Do not compare it with 1.
 Writes figures/ztf_spectral_alignment.png.
 """
 import csv
@@ -65,7 +68,7 @@ def main() -> None:
     d_sc = float(np.sqrt(np.mean(np.log10(SL[m] / SHs[m]) ** 2)))
     print(f"{low.sum()} LOW / {(~low).sum()} HIGH passes; kernel ratio k = {k:.2f}")
     print(f"median frequency: LOW {np.median(fmed[low]):.1f} Hz, HIGH {np.median(fmed[~low]):.1f} Hz; "
-          f"slope of log f_med on log x10 = {beta[1]:.2f} +/- {se:.2f} (pseudo-wind 1, time-fixed 0)")
+          f"slope of log f_med on log x10 = {beta[1]:.2f} +/- {se:.2f} (single swept layer 0.47 by injection, time-fixed 0)")
     print(f"band ratio (50-150)/(5-50 Hz) vs x10: Spearman rho = {rho:+.2f} (p = {pr:.2f})")
     print(f"rms log mismatch LOW vs HIGH (8-250 Hz): in Hz {d_hz:.3f} dex; after pseudo-wind stretch {d_sc:.3f} dex")
 
@@ -86,12 +89,13 @@ def main() -> None:
     a_.plot(x[~low], fmed[~low], "o", color="C0", label="HIGH shell"); a_.plot(x[low], fmed[low], "o", color="C3", label="LOW shell")
     xx = np.geomspace(x.min() * 0.95, x.max() * 1.05, 20)
     a_.plot(xx, 10 ** (beta[0] + beta[1] * np.log10(xx)), "k", lw=1.2, label=f"fit: slope {beta[1]:.2f} ± {se:.2f}")
-    a_.plot(xx, np.median(fmed[~low]) * xx / np.median(x[~low]), "k--", lw=1, label="pseudo-wind: slope 1")
+    a_.plot(xx, np.median(fmed[~low]) * (xx / np.median(x[~low])) ** 0.47, "k--", lw=1,
+            label="single swept layer: slope 0.47 (injection)")
     a_.set_xscale("log"); a_.set_yscale("log"); a_.grid(True, which="both", alpha=0.25)
     a_.xaxis.set_minor_formatter(matplotlib.ticker.FormatStrFormatter("%.0f"))
     a_.set_xlabel("pseudo-wind kernel |v_fp(10 km)| [m/s]"); a_.set_ylabel("median frequency of the wobble spectrum [Hz]")
     a_.legend(fontsize=8); a_.set_title("Spectral centroid vs sweep speed (per pass)", fontsize=9)
-    fig.suptitle("ZTF stitched passes: the wobble spectrum is fixed in Hz, not in units of the sweep speed", fontsize=11)
+    fig.suptitle("ZTF stitched passes: LOW and HIGH wobble spectra compared in Hz and after the pseudo-wind stretch", fontsize=11)
     fig.tight_layout(); fig.savefig(ROOT / "figures/ztf_spectral_alignment.png", dpi=140)
     print("figure written")
 
