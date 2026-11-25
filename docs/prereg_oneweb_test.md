@@ -61,3 +61,15 @@ aperture the knee f_c ≈ V/(πD) of a 10 km layer would fall from ~40 Hz (Starl
 - **Orbit geometry:** OneWeb orbits are near-polar and Starlink's are inclined at 53°. Sweep directions
   differ, so the real-wind contribution |w − v_fp| differs too. It is small compared with the sweep at
   10 km.
+
+## Amendment 2026-11-25 (before any OneWeb data; from validation on known Starlink passes)
+Seedless calibration angle tolerance tightened from 1° to 0.2°. Validation of the seedless fetch on the 41
+seeded Starlink passes: 40/41 passes and 152/154 quadrants were reproduced, with calibration offsets matching
+to 0.5″ (median). All correct calibrations agreed with the predicted angle to ≤ 0.05°. The one failure
+(STARLINK-1038) locked onto an unrelated line at 0.76°.
+Seedless search window widened from 600 to 1000 px: the seeded Starlink offsets reach 794 px (STARLINK-1038,
+orbit raising, 2019-12; 90th percentile 154 px). With the 0.2° angle check, the wider window let no wrong
+line through on the validation set (re-checked below).
+Re-check with the final settings (fresh run, `manifest_validation_final.csv`): 41/41 passes and 154/154 quadrants
+reproduced; calibration offsets match the seeded ones to 0.5″ (median), 9.3″ (max); accepted angle
+differences ≤ 0.09°.

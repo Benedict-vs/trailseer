@@ -73,10 +73,12 @@ def exposure_quadrants(filefracday: str, field: int) -> list[dict]:
     return list(csv.DictReader(io.StringIO(ztf._get(f"{ztf.IBE}/search/ztf/products/sci?{q}").decode())))
 
 
-def track_icrs(name: str, jd0: float, jd1: float, step_s: float = 0.05) -> tuple[np.ndarray, SkyCoord]:
-    """Topocentric ICRS direction of satellite `name` between UTC Julian dates jd0 and jd1."""
+def track_icrs(name: str, jd0: float, jd1: float, step_s: float = 0.05,
+               tle: tuple[str, str] | None = None) -> tuple[np.ndarray, SkyCoord]:
+    """Topocentric ICRS direction of satellite `name` between UTC Julian dates jd0 and jd1.
+    `tle` given: use these elements (local store) instead of the kinematics lookup."""
     jd = np.arange(jd0, jd1, step_s / 86400)
-    l1, l2 = K.tle_near(K.norad_id(name), jd0)
+    l1, l2 = tle if tle is not None else K.tle_near(K.norad_id(name), jd0)
     az, el, _ = K.altaz_track(l1, l2, jd)
     # no pressure given -> no refraction model; light-time/annual aberration (~20") are a few px, below TLE error
     c = SkyCoord(alt=el * u.deg, az=az * u.deg, frame=AltAz(obstime=Time(jd, format="jd"), location=LOC)).icrs
@@ -135,6 +137,36 @@ def seed_offset(header, msk: np.ndarray, jd: np.ndarray, c: SkyCoord) -> tuple[f
     p1 = w.pixel_to_world(*(trk.point + d_px * n))
     dlon, dlat = p0.spherical_offsets_to(p1)
     return float(dlon.deg), float(dlat.deg), d_px, dang
+
+
+def seedless_offset(header, msk: np.ndarray, jd: np.ndarray, c: SkyCoord, search_px: float = 1000.0,
+                    min_px: int = 300, max_dang: float = 0.2, bit: int = 0):
+    """Cross-track calibration without a known streak: the densest line of satellite-track mask pixels within
+    `search_px` of the predicted line (5-px histogram of perpendicular offsets, >= `min_px` pixels in the
+    +-15 px slab around the peak), accepted only if parallel to the prediction within `max_dang` deg
+    (validation on 41 known Starlink passes: correct lines agree to <= 0.05 deg; a wrong line at 0.76 deg was
+    accepted with a 1 deg tolerance).
+    Returns seed_offset(...) on that slab, or None."""
+    trk = quadrant_track(header, jd, c)
+    if trk is None:
+        return None
+    yy, xx = np.nonzero(msk.astype(np.int64) & (1 << bit))
+    if len(xx) < min_px:
+        return None
+    n = np.array([-trk.direction[1], trk.direction[0]])
+    d = (xx - trk.point[0]) * n[0] + (yy - trk.point[1]) * n[1]
+    m = np.abs(d) < search_px
+    if m.sum() < min_px:
+        return None
+    h, e = np.histogram(d[m], bins=np.arange(-search_px, search_px + 5, 5))
+    pk = 0.5 * (e[np.argmax(h)] + e[np.argmax(h) + 1])
+    slab = m & (np.abs(d - pk) < 15)
+    if slab.sum() < min_px:
+        return None
+    sel = np.zeros_like(msk)
+    sel[yy[slab], xx[slab]] = 1 << bit
+    out = seed_offset(header, sel, jd, c)
+    return out if abs(out[3]) <= max_dang else None
 
 
 def shift_track(c: SkyCoord, dlon: float, dlat: float) -> SkyCoord:

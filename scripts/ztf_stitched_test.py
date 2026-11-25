@@ -61,7 +61,9 @@ def quadrant(row: dict) -> dict:
     out = dict(row)
     try:
         # same seed-calibrated track as in the fetch (offset stored in the manifest), so the mask selection matches
-        jd, c = stitch.track_icrs(row["name"], jd0 - 10 / 86400, jd1 + 10 / 86400)
+        # elements written into the manifest by ztf_fetch_crossings (local store) take precedence: no live lookup
+        tle = (row["tle1"], row["tle2"]) if row.get("tle1") else None
+        jd, c = stitch.track_icrs(row["name"], jd0 - 10 / 86400, jd1 + 10 / 86400, tle=tle)
         mh, msk = fits.getheader(mpath), fits.getdata(mpath)
         trk = stitch.quadrant_track(mh, jd, stitch.shift_track(c, float(row["dlon_deg"]), float(row["dlat_deg"])))
         sel, _ = stitch.select_mask(msk, trk, 150.0)
@@ -78,7 +80,7 @@ def quadrant(row: dict) -> dict:
         band = (fs.f >= 5) & (fs.f < 50)
         # kernel at the quadrant's crossing time (along-track timing error of a few s changes el by < 1 deg)
         tm = jd0 + 0.5 * (float(row["t_in_s"]) + float(row["t_out_s"])) / 86400
-        l1, l2 = K.tle_near(K.norad_id(row["name"]), jd0)
+        l1, l2 = tle if tle is not None else K.tle_near(K.norad_id(row["name"]), jd0)
         tt = tm + np.arange(-2, 3) * 0.25 / 86400
         az, el, _ = K.altaz_track(l1, l2, tt)
         vfp = K.footprint_velocity(az, el, 0.25, H10)
@@ -110,8 +112,10 @@ def fit_night_slope(y, x, night, s_within, n):
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--manifest", default="data/ztf/manifest_stitched.csv")
+    ap.add_argument("--tag", default="", help="suffix for output files, e.g. '_oneweb'")
     a = ap.parse_args()
-    rows = list(csv.DictReader(open(ROOT / "data/ztf/manifest_stitched.csv")))
+    rows = list(csv.DictReader(open(ROOT / a.manifest)))
     with ProcessPoolExecutor(a.workers) as ex:
         res = list(ex.map(quadrant, rows))
     for r in res:
@@ -119,7 +123,7 @@ def main() -> None:
             print(f"FAILED {r['pass_id']} c{r['ccd']}q{r['qid']}: {r['error']}")
     q = [r for r in res if not r["error"] and r["snr_5_50"] >= 10]
     keys = [k for k in res[0] if not k.startswith("_")]
-    with open(ROOT / "data/ztf/stitched_quadrants.csv", "w", newline="") as fh:
+    with open(ROOT / f"data/ztf/stitched_quadrants{a.tag}.csv", "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=sorted({k for r in res for k in r if not k.startswith("_")}, key=lambda k: (k not in keys, k)),
                            extrasaction="ignore")
         w.writeheader()
@@ -206,7 +210,7 @@ def main() -> None:
     for k in sorted(cc):
         print(f"  CCD {k:2d}: N={len(cc[k]):2d} mean {np.mean(cc[k]):+.3f} dex")
 
-    with open(ROOT / "data/ztf/stitched_passes.csv", "w", newline="") as fh:
+    with open(ROOT / f"data/ztf/stitched_passes{a.tag}.csv", "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=sorted({k for p in passes for k in p}))
         w.writeheader()
         w.writerows(passes)
@@ -243,7 +247,7 @@ def main() -> None:
     a_.plot([], [], "-", color="0.75", label="same night"); a_.legend(fontsize=8)
     a_.set_title("Per-pass speed vs pseudo-wind kernel (marker size ∝ quadrants)", fontsize=9)
     fig.suptitle(f"ZTF stitched passes: {len(passes)} passes, {len(q)} quadrants", fontsize=11)
-    fig.tight_layout(); fig.savefig(ROOT / "figures/ztf_stitched_test.png", dpi=140)
+    fig.tight_layout(); fig.savefig(ROOT / f"figures/ztf_stitched_test{a.tag}.png", dpi=140)
     print("figure written")
 
 
