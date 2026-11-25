@@ -1,0 +1,63 @@
+# Pre-registration: OneWeb vs Starlink knee test on ZTF (frozen 2026-11-25, before any OneWeb data)
+
+## Question
+Does the ~40 Hz knee in ZTF Starlink streak wobble move with the satellite's sweep speed (swept
+atmospheric layers), or stay fixed in Hz (instrument)?
+
+## Why OneWeb
+The pseudo-wind kernel at 10 km is about 138 m/s for Starlink at 550 km and about 60 m/s for OneWeb at
+~1200 km (docs/HANDOFF.md), a contrast of ~×2.3. The within-Starlink test had ≤ ×1.47. For the ZTF
+aperture the knee f_c ≈ V/(πD) of a 10 km layer would fall from ~40 Hz (Starlink) to ~17 Hz (OneWeb).
+
+## Sample (fixed before the search runs)
+- **OneWeb passes:** found by propagating historical elements (Space-Track yearly bulk files; local
+  store only) through the ZTF exposure log. Search window: the 24 UT nights of the Starlink stitched
+  sample first, then nights drawn at random (seed 20261125) from 2021-01-01 to 2023-12-31 until 30
+  usable passes, or until 200 nights have been searched.
+- **Per-pass cuts** (same as Starlink):
+  - trail-centre elevation > 30°;
+  - satellite sunlit and Sun < −12°;
+  - IBE `infobits` = 0;
+  - measured track ≥ 1500 px;
+  - streak detected (> 20 sky σ);
+  - SNR_5_50 ≥ 10 per quadrant;
+  - ≥ 2 usable quadrants per pass.
+- **Ambiguity:** drop a quadrant if any other catalogued object predicts a line within 600 px of ours.
+- **Seedless calibration:** with no Mróz seed, the cross-track TLE offset is measured on the first
+  crossed quadrant whose mask has a satellite-track line within 1° of the predicted angle and within
+  600 px of it. A pass with no such quadrant is dropped.
+- **Pipeline:** `trailseer.pipeline`, frozen as used for Starlink. Time axis from the WCS-projected SGP4
+  pixel rate.
+- **Comparison sample:** the 41 stitched Starlink passes in data/ztf/stitched_passes.csv, unchanged.
+
+## Primary statistic
+- **Definition:**
+
+  b = [median log10 V_pass(OneWeb) − median log10 V_pass(Starlink)] / [median log10 x10(OneWeb) − median log10 x10(Starlink)]
+
+  where V_pass is the mean of quadrant log V and x10 = |v_fp(10 km)|.
+- **Uncertainty:** 68% and 95% intervals from a pass bootstrap, 4000 draws, both samples resampled.
+- **References:** single swept layer b ≈ 1 (injection recovered 0.96); any ground + high mix ≥ 1
+  (mixed injections); fixed in Hz b = 0.
+- **Verdict:**
+  - "knee follows the sweep (atmospheric)" if the 95% lower bound > 0.5;
+  - "knee fixed in Hz (instrument)" if the 95% upper bound < 0.5;
+  - otherwise "inconclusive".
+
+## Secondary (reported, not part of the verdict)
+1. **Model-free:** the ratio of normalised, floor-subtracted PSDs (OneWeb / Starlink, medians over
+   passes) at 8–150 Hz, against the LayerShape prediction for the measured kernel ratio and against a
+   ratio of 1.
+2. **Median frequency of the floor-subtracted spectrum.** It is a weak test: single-layer slope 0.47 by
+   injection.
+3. **Same-night OneWeb–Starlink pairs**, if any: per-night b.
+
+## Known limitations, stated in advance
+- **Image-space artefacts are not separated.** A knee fixed in pixels scales with the pixel rate ∝ ω,
+  and for these two shells the pixel rate tracks x10 almost exactly. That hypothesis is excluded
+  separately by the Starlink pixel-rate slope (0.10 ± 0.18), not by this test.
+- **Brightness:** OneWeb is fainter, so its centroid-noise floor is higher. Above ~50 Hz the OneWeb
+  spectra may be floor-limited. The primary statistic uses the frozen fit band (5–400 Hz) unchanged.
+- **Orbit geometry:** OneWeb orbits are near-polar and Starlink's are inclined at 53°. Sweep directions
+  differ, so the real-wind contribution |w − v_fp| differs too. It is small compared with the sweep at
+  10 km.
