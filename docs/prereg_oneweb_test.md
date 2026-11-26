@@ -73,3 +73,21 @@ line through on the validation set (re-checked below).
 Re-check with the final settings (fresh run, `manifest_validation_final.csv`): 41/41 passes and 154/154 quadrants
 reproduced; calibration offsets match the seeded ones to 0.5″ (median), 9.3″ (max); accepted angle
 differences ≤ 0.09°.
+
+## Amendment 2026-11-26 (before any OneWeb data): night selection and orbit source
+Orbit source: Space-Track access is suspended, so historical elements come from the IAU CPS SatChecker
+(get-tle-data, one request per satellite per window, paced at 1 request / 2 s, cached, stop on any non-200).
+That makes requests scale with satellites × windows, so the night selection changes from scattered random
+nights to blocks of 12 consecutive UT nights:
+- **Fixed first block:** W1 = 2022-10-14 .. 2022-10-25, which overlaps the ZTF continuous-readout pilot
+  nights (Daniels et al. 2026) for a possible later instrument cross-check.
+- **Further blocks:** in seeded random order (seed 20261125, non-overlapping, 2022-01-01 .. 2023-12-26):
+  W2 2022-11-01, W3 2022-09-11, W4 2022-04-03, W5 2022-01-27, W6 2023-09-11, W7 2022-08-09,
+  W8 2022-07-09, W9 2023-05-04 (start dates).
+- **Rule:** search W1, W2, ... in order; stop after the block in which the 30th usable pass is reached, or
+  after W9.
+- **Dropped:** the 24 Starlink-sample nights (2019–2021). OneWeb had at most 110 satellites then, and
+  scattered nights would cost one request per satellite per night.
+- **Ambiguity check:** limited to objects with local elements. These are OneWeb (same-shell neighbours,
+  the main train risk) plus the cached Starlink sets. Unrelated streaks are still excluded by the mask
+  band and the 0.2° angle check.
