@@ -77,6 +77,35 @@ def norad_ids(prefix: str) -> dict[int, str]:
     return {int(r["NORAD_CAT_ID"]): n for n, r in satcat().items() if n.startswith(prefix)}
 
 
+# ---------------------------------------------------------------- SatChecker (IAU CPS)
+
+SATCHECKER = "https://satchecker.cps.iau.org/tools/get-tle-data/"
+
+
+def fetch_satchecker(norad: int, jd0: float, jd1: float) -> Path:
+    """All element sets of one object between jd0 and jd1 from the IAU CPS SatChecker, cached as
+    data/cache/orbits/tle/satchecker_<norad>_<jd0>_<jd1>.tle (an empty file caches 'no data').
+    No pacing or retry here: the caller paces requests and must stop on the first exception
+    (non-200 responses raise)."""
+    import json
+    import urllib.error
+    out = ORB / "tle" / f"satchecker_{norad}_{jd0:.1f}_{jd1:.1f}.tle"
+    if out.exists():
+        return out
+    out.parent.mkdir(parents=True, exist_ok=True)
+    url = f"{SATCHECKER}?id={norad}&id_type=catalog&start_date_jd={jd0}&end_date_jd={jd1}"
+    req = urllib.request.Request(url, headers={"User-Agent": "trailseer-research/0.1"})
+    try:
+        r = urllib.request.urlopen(req, timeout=120)
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"SatChecker HTTP {e.code} for {url}") from e
+    d = json.loads(r.read())
+    rows = d.get("data", []) if isinstance(d, dict) else []
+    lines = [f"{x['tle_line1']}\n{x['tle_line2']}\n" for x in rows if x.get("tle_line1") and x.get("tle_line2")]
+    tmp = out.with_suffix(".part"); tmp.write_text("".join(lines)); tmp.rename(out)
+    return out
+
+
 # ---------------------------------------------------------------- element sets
 
 def epoch_jd(l1: str) -> float:
