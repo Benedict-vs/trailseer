@@ -2,7 +2,7 @@
 
 Run from the repo root:
   python -u scripts/ztf_find_crossings.py --validate                    # must re-find the known Starlink passes
-  python -u scripts/ztf_find_crossings.py --prefix ONEWEB- --nights sample
+  python -u scripts/ztf_find_crossings.py --prefix ONEWEB- --windows W1         # pre-registered night blocks
   python -u scripts/ztf_find_crossings.py --prefix ONEWEB- --random 200 --start 2021-01-01 --end 2023-12-31
 Exposure log: one IBE query per UT night (ccdid=1, qid=1 rows: one per exposure), cached in data/ztf/exposures/.
 Orbits: trailseer.orbits.TLEStore (local files only). Screen: satellite within 6 deg of the field centre at any
@@ -96,6 +96,7 @@ def main() -> None:
     ap.add_argument("--validate", action="store_true")
     ap.add_argument("--prefix", default="ONEWEB-")
     ap.add_argument("--nights", default="", help="'sample' (Starlink stitched nights) or comma list YYYYMMDD")
+    ap.add_argument("--windows", default="", help="pre-registered night blocks, e.g. W1,W2 (fetch_tles_satchecker.py)")
     ap.add_argument("--random", type=int, default=0)
     ap.add_argument("--start", default="2021-01-01"); ap.add_argument("--end", default="2023-12-31")
     a = ap.parse_args()
@@ -104,7 +105,11 @@ def main() -> None:
     names = orbits.norad_ids(a.prefix)
     store = orbits.TLEStore.default(keep=set(names))
     print(f"{len(names)} catalogue objects with prefix {a.prefix}; element sets for {len(store.sets)}", flush=True)
-    if a.nights == "sample":
+    if a.windows:
+        sys.path.insert(0, str(ROOT / "scripts"))
+        from fetch_tles_satchecker import window_nights
+        nights = [n for w in a.windows.split(",") for n in window_nights(w)]
+    elif a.nights == "sample":
         nights = sorted({p["pass_id"][:8] for p in csv.DictReader(open(ROOT / "data/ztf/stitched_passes.csv"))})
     elif a.nights:
         nights = a.nights.split(",")
@@ -112,7 +117,7 @@ def main() -> None:
         d0, d1 = date.fromisoformat(a.start), date.fromisoformat(a.end)
         alln = [(d0 + timedelta(k)).strftime("%Y%m%d") for k in range((d1 - d0).days + 1)]
         nights = list(np.random.default_rng(SEED).choice(alln, a.random, replace=False))
-    tag = a.prefix.strip("-").lower() + ("_sample" if a.nights == "sample" else "")
+    tag = a.prefix.strip("-").lower() + ("_sample" if a.nights == "sample" else f"_{a.windows.replace(',', '')}" if a.windows else "")
     out_path = ROOT / f"data/ztf/crossings_{tag}.csv"
     rows = []
     for n in nights:
