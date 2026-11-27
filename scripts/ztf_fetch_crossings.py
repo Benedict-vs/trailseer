@@ -18,6 +18,7 @@ import argparse
 import csv
 import json
 import sys
+import time
 from pathlib import Path
 
 import numpy as np
@@ -31,6 +32,7 @@ from ztf_fetch import MIN_TRACK_PX, track_length  # noqa: E402
 from ztf_fetch_pairs import streak_detected  # noqa: E402
 
 BAND_PX, PAD_S, CLASH_PX, N_CAL = 150.0, 10.0, 600.0, 8
+PAUSE_S = 2.0      # between candidates; one stream only (parallel streams drew IRSA 503s on 2026-11-26)
 DATA = ROOT / "data/ztf"
 
 
@@ -107,15 +109,17 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--candidates", required=True); ap.add_argument("--tag", required=True)
     ap.add_argument("--known", action="store_true"); ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--all-candidates", default="", help="full candidate list for the ambiguity check (when sharded)")
     a = ap.parse_args()
     cands = list(csv.DictReader(open(ROOT / a.candidates)))
+    allc = list(csv.DictReader(open(ROOT / a.all_candidates))) if a.all_candidates else cands
     if a.known:
         known = {tuple(p["pass_id"].split("_", 1)) for p in csv.DictReader(open(DATA / "stitched_passes.csv"))}
         todo = [r for r in cands if (r["filefracday"], r["name"]) in known]
         keep = set(json.load(open(ROOT / "data/cache/satcat_names.json")).values())
     else:
         todo = cands
-        keep = {int(r["norad"]) for r in cands}
+        keep = {int(r["norad"]) for r in allc}
     if a.limit:
         todo = todo[:a.limit]
     store = orbits.TLEStore.default(keep=keep)
@@ -125,11 +129,15 @@ def main() -> None:
     for cnd in todo:
         if f"{cnd['filefracday']}_{cnd['name']}" in done:
             continue
-        others = [r for r in cands if r["filefracday"] == cnd["filefracday"]]
+        others = [r for r in allc if r["filefracday"] == cnd["filefracday"]]
         try:
             rows += run(cnd, others, store)
+        except ztf.ServerBusy as e:
+            print(f"STOPPED: server busy ({e}); resume later, single stream", flush=True)
+            break
         except Exception as e:
             print(f"  FAILED {cnd['filefracday']}_{cnd['name']}: {type(e).__name__}: {e}", flush=True)
+        time.sleep(PAUSE_S)
         if rows:
             with open(out, "w", newline="") as fh:
                 w = csv.DictWriter(fh, fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)
