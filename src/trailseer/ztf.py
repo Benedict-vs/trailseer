@@ -64,15 +64,27 @@ def altaz_to_radec(jd: float, alt: float, az: float) -> tuple[float, float]:
     return float(c.ra.deg), float(c.dec.deg)
 
 
+class ServerBusy(RuntimeError):
+    """IRSA answered 429/503: the caller must stop the whole run, not move on to the next item."""
+
+
 def _get(url: str, retries: int = 3, timeout: float = 120.0) -> bytes:
+    # 429/503 mean "back off": raise at once (no quick retries, which only add load). Only transient
+    # network errors (timeouts, dropped connections) are retried, with a long backoff.
+    # 2026-11-26: four parallel streams plus 3 quick retries per error sent ~360 requests into IRSA 503s.
+    import urllib.error
     for k in range(retries):
         try:
             with urllib.request.urlopen(url, timeout=timeout) as r:
                 return r.read()
+        except urllib.error.HTTPError as e:
+            if e.code in (429, 503):
+                raise ServerBusy(f"IRSA HTTP {e.code} for {url}") from e
+            raise
         except Exception:
             if k == retries - 1:
                 raise
-            time.sleep(2 * (k + 1))
+            time.sleep(30 * (k + 1))
     raise RuntimeError("unreachable")
 
 

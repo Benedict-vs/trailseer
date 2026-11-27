@@ -139,6 +139,9 @@ def main() -> None:
             continue
         try:
             new = run_pass(p, mroz)
+        except ztf.ServerBusy as e:
+            print(f"STOPPED: server busy ({e}); resume later", flush=True)
+            break
         except Exception as e:
             print(f"  FAILED {p['pass_id']}: {e}", flush=True)
             continue
