@@ -91,3 +91,8 @@ nights to blocks of 12 consecutive UT nights:
 - **Ambiguity check:** limited to objects with local elements. These are OneWeb (same-shell neighbours,
   the main train risk) plus the cached Starlink sets. Unrelated streaks are still excluded by the mask
   band and the 0.2° angle check.
+
+## Note 2026-11-28 (data availability, before analysis)
+Science images of UT night 2022-10-19 repeatedly returned HTTP 503 from IRSA while other nights downloaded.
+Its remaining candidates are deferred to the end of W1 (retried once IRSA serves them). An archive outage is
+unrelated to the wobble physics, so deferring or losing the night does not bias the test.
