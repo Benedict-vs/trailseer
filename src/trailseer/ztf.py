@@ -78,7 +78,7 @@ def _get(url: str, retries: int = 3, timeout: float = 120.0) -> bytes:
             with urllib.request.urlopen(url, timeout=timeout) as r:
                 return r.read()
         except urllib.error.HTTPError as e:
-            if e.code in (429, 503):
+            if e.code == 429 or e.code >= 500:
                 raise ServerBusy(f"IRSA HTTP {e.code} for {url}") from e
             raise
         except Exception:
