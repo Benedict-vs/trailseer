@@ -76,7 +76,14 @@ def _get(url: str, retries: int = 3, timeout: float = 120.0) -> bytes:
     for k in range(retries):
         try:
             with urllib.request.urlopen(url, timeout=timeout) as r:
-                return r.read()
+                body = r.read()
+            # IBE reports backend failures as a VOTable with QUERY_STATUS=ERROR under HTTP 200
+            # (2026-11-28: "remaining connection slots are reserved ..."): treat as busy, not as data
+            if body[:200].lstrip().startswith(b"<?xml") and b'QUERY_STATUS" value="ERROR' in body[:4000]:
+                raise ServerBusy(f"IRSA backend error for {url}: {body[:4000].decode(errors='replace')[-300:].strip()}")
+            return body
+        except ServerBusy:
+            raise
         except urllib.error.HTTPError as e:
             if e.code == 429 or e.code >= 500:
                 raise ServerBusy(f"IRSA HTTP {e.code} for {url}") from e
