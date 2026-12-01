@@ -140,3 +140,13 @@ night-block bootstrap.
   (+0.06 dex/dex OneWeb, +0.02 Starlink), bounding an SNR bias at roughly <= 0.08 dex if extrapolated; an
   SNR-matched injection (degrade Starlink spectra to OneWeb SNR, refit) is the proper control. Instrument
   changes between 2019-21 and 2022 are not controlled either.
+
+## Post hoc 2026-12-01: SNR control (`scripts/ztf_snr_control.py`, committed before its first run)
+All 154 usable Starlink quadrants degraded to OneWeb SNR (synthetic centroid noise shaped like each quadrant's
+own noise control, target drawn from the 99 usable OneWeb quadrants; 3 realisations) and refitted.
+Sanity: no-noise rerun reproduces stored log V exactly (max 0.000 dex). Re-measured SNR median 46-50 (target 43);
+41/41 passes keep a usable quadrant.
+- Median per-pass shift from SNR alone: -0.035 dex, 95% [-0.055, -0.021]. Median-of-sample shifts per
+  realisation: -0.023, -0.016, -0.007 dex.
+- OneWeb vs SNR-matched Starlink: D_obs = -0.178 dex (vs -0.193 unmatched). SNR explains <~20% of the
+  contrast; the remainder still agrees with the ERA5 wind-aware 10 km prediction (-0.175 dex).
