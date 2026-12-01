@@ -96,3 +96,21 @@ nights to blocks of 12 consecutive UT nights:
 Science images of UT night 2022-10-19 repeatedly returned HTTP 503 from IRSA while other nights downloaded.
 Its remaining candidates are deferred to the end of W1 (retried once IRSA serves them). An archive outage is
 unrelated to the wobble physics, so deferring or losing the night does not bias the test.
+
+## Result 2026-12-01 (frozen analysis, `scripts/ztf_oneweb_test.py`, unchanged since a744a07)
+Sample: W1 complete (one block sufficed). 45 OneWeb passes with a calibrated track; 30 with >= 2 quadrants after
+download, 27 with >= 2 quadrants passing SNR_5_50 >= 10 (the test's input). The deferred 2022-10-19 candidate
+was retried after IRSA recovered: downloaded, too faint (no usable quadrant). 44 W1 candidates were never
+fetched because their closest approach was > 5.3 deg from the field centre (off the detector).
+
+- Kernel: median x10 Starlink 138 m/s, OneWeb 66 m/s (ratio 2.09, as predicted).
+- V: median Starlink 156 m/s, OneWeb 100 m/s.
+- **PRIMARY b = 0.61; 68% [0.54, 0.81]; 95% [0.47, 1.01] -> VERDICT: inconclusive** (lower bound 0.47 < 0.5).
+- Secondary 1 (normalised PSD ratio OW/SL, 20-60 Hz): 0.73 vs single swept layer 0.43 vs fixed-in-Hz 1.00.
+- Secondary 2 (median frequency): Starlink 17.0 Hz, OneWeb 14.1 Hz (ratio 0.83; single layer predicts
+  2.09^-0.47 = 0.71, fixed 1.00).
+
+Post hoc (not pre-registered): night-block bootstrap 95% [0.49, 1.14]; dropping the one 775 km pass
+(ONEWEB-0422, orbit raising) b = 0.59. OneWeb comes from 6 nights in 10 days of Oct 2022, Starlink from
+24 nights in 2019-2021, so a night/season difference in the jet-level wind is not controlled. Above ~80 Hz
+the OW/SL ratio rises above 1, consistent with OneWeb's lower SNR (floor residual), not physics.
