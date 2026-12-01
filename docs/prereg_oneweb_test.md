@@ -98,11 +98,18 @@ Its remaining candidates are deferred to the end of W1 (retried once IRSA serves
 unrelated to the wobble physics, so deferring or losing the night does not bias the test.
 
 ## Result 2026-12-01 (frozen analysis, `scripts/ztf_oneweb_test.py`, unchanged since a744a07)
-Sample: W1 complete (one block sufficed). 45 OneWeb passes with a calibrated track; 30 with >= 2 quadrants after
-download, 27 with >= 2 quadrants passing SNR_5_50 >= 10 (the test's input). The deferred 2022-10-19 candidate
-was retried after IRSA recovered: downloaded, too faint (no usable quadrant). 44 W1 candidates were never
-fetched because their closest approach was > 5.3 deg from the field centre (off the detector).
+Sample: W1 searched and fetched. 45 OneWeb passes with a calibrated track; 30 with >= 2 quadrants in the
+manifest, but only **27 usable passes** under the pre-registered definition (>= 2 quadrants with SNR_5_50 >= 10).
+**The stop rule (30 usable) is therefore NOT met: W2 is required.** The deferred 2022-10-19 candidate was retried
+after IRSA recovered: downloaded, too faint (no usable quadrant). 44 W1 candidates were never fetched because
+their closest approach was > 5.3 deg from the field centre (off the detector).
 
+**Protocol slip (disclosed):** the stop rule was checked on manifest counts (before the SNR cut), and the frozen
+test below was run and seen on the 27-pass interim sample before this was noticed. The W2 continuation is
+mandated by the rule irrespective of the result. The final pre-registered verdict is the one on W1 + W2;
+the numbers below are an interim look.
+
+Interim (W1 only, 27 usable OneWeb passes):
 - Kernel: median x10 Starlink 138 m/s, OneWeb 66 m/s (ratio 2.09, as predicted).
 - V: median Starlink 156 m/s, OneWeb 100 m/s.
 - **PRIMARY b = 0.61; 68% [0.54, 0.81]; 95% [0.47, 1.01] -> VERDICT: inconclusive** (lower bound 0.47 < 0.5).
@@ -112,5 +119,8 @@ fetched because their closest approach was > 5.3 deg from the field centre (off 
 
 Post hoc (not pre-registered): night-block bootstrap 95% [0.49, 1.14]; dropping the one 775 km pass
 (ONEWEB-0422, orbit raising) b = 0.59. OneWeb comes from 6 nights in 10 days of Oct 2022, Starlink from
-24 nights in 2019-2021, so a night/season difference in the jet-level wind is not controlled. Above ~80 Hz
+24 nights in 2019-2021, so a night/season difference in the jet-level wind is not controlled. Within OneWeb (stitched test, `--tag _oneweb`, all 40 passes with any usable quadrant):
+T1 b = -0.92 +/- 0.43 (5 nights), pooled -0.73 +/- 0.47, ERA5 r = -0.28: V does not track x10 or the ERA5
+prediction inside the OneWeb sample, but x10 spans only 62-124 m/s (most 62-69), so that lever arm is tiny.
+ERA5 has not predicted per-pass V in either sample. Above ~80 Hz
 the OW/SL ratio rises above 1, consistent with OneWeb's lower SNR (floor residual), not physics.
