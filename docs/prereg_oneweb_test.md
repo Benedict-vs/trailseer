@@ -124,3 +124,19 @@ T1 b = -0.92 +/- 0.43 (5 nights), pooled -0.73 +/- 0.47, ERA5 r = -0.28: V does 
 prediction inside the OneWeb sample, but x10 spans only 62-124 m/s (most 62-69), so that lever arm is tiny.
 ERA5 has not predicted per-pass V in either sample. Above ~80 Hz
 the OW/SL ratio rises above 1, consistent with OneWeb's lower SNR (floor residual), not physics.
+
+## Post hoc 2026-12-01: ERA5 wind-aware comparison (`scripts/ztf_oneweb_wind.py`, committed before its first run)
+Interim W1 sample (27 OneWeb / 41 Starlink passes). Headline height 10 km fixed in advance; log differences;
+night-block bootstrap.
+- ERA5 |w(10 km)| median: Starlink nights 16 m/s, OneWeb nights 31 m/s. Wind-aware predicted ratio OW/SL
+  0.67 (kernel only 0.48); observed 0.64.
+- D_obs = -0.193 dex, 95% [-0.315, -0.160] (fixed in Hz: 0). D_obs - D_pred(10 km) = -0.019 dex,
+  95% [-0.133, +0.015] (atmosphere: 0). D_pred(h) is -0.15 to -0.21 dex for 1-12 km, so the agreement does not
+  hinge on the height choice (diverges above 12 km).
+- Tension: within each sample V does not track the same prediction. Starlink slope +0.08 +/- 0.21 (r = +0.06,
+  expected ~0.5 for V proportional to V_pred with 0.15 dex noise); OneWeb -0.21 +/- 0.33 (r = -0.12, expected
+  ~0.6). Starlink's total log V scatter (0.11 dex) is smaller than the predicted spread plus noise.
+- Not controlled: OneWeb median SNR_5_50 is 35 vs 792 for Starlink. Within-sample V vs SNR slopes are small
+  (+0.06 dex/dex OneWeb, +0.02 Starlink), bounding an SNR bias at roughly <= 0.08 dex if extrapolated; an
+  SNR-matched injection (degrade Starlink spectra to OneWeb SNR, refit) is the proper control. Instrument
+  changes between 2019-21 and 2022 are not controlled either.
