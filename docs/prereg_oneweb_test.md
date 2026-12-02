@@ -150,3 +150,10 @@ Sanity: no-noise rerun reproduces stored log V exactly (max 0.000 dex). Re-measu
   realisation: -0.023, -0.016, -0.007 dex.
 - OneWeb vs SNR-matched Starlink: D_obs = -0.178 dex (vs -0.193 unmatched). SNR explains <~20% of the
   contrast; the remainder still agrees with the ERA5 wind-aware 10 km prediction (-0.175 dex).
+
+## Note 2026-12-02 (orbit source for W2, before any W2 data)
+SatChecker returned HTTP 502 repeatedly for W2. Element sets for 2022 now come from Space-Track's yearly bulk file
+(tle2022.txt, downloaded once by hand from the cloud storage linked in their API Use Guidelines, as the original
+sample definition specified). OneWeb sets extracted to data/cache/orbits/tle/bulk2022_oneweb.tle (426,546 sets,
+504 objects). Cross-check on W1: SatChecker and bulk sets have identical epochs and elements (only the element-set
+counter column differs). All 462 W2 payloads have a set within 1 day throughout the block.
