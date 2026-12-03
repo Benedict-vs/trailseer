@@ -53,7 +53,11 @@ def search_night(night: str, tles_for, names: dict[int, str]) -> list[dict]:
     if not tles:
         return []
     out = []
-    for norad, i, sep, el in orbits.screen(tles, jd, ra, dec):
+    # screen in chunks of satellites: the (sats, samples, 3) arrays reach ~10 GB for a whole Starlink catalogue
+    ids = list(tles)
+    hits = [h for k in range(0, len(ids), 400)
+            for h in orbits.screen({i: tles[i] for i in ids[k:k + 400]}, jd, ra, dec)]
+    for norad, i, sep, el in hits:
         e = ex[i]
         out.append(dict(night=night, filefracday=e["filefracday"], field=int(e["field"]), filtercode=e["filtercode"],
                         obsjd=e["obsjd"], norad=norad, name=names.get(norad, str(norad)), min_sep_deg=round(sep, 2),
