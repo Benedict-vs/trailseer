@@ -55,8 +55,12 @@ def quadrant(row: dict) -> dict:
                                         float(row["rate_px_s"]) * ztf.ZTF_PIXSCALE, gain=float(h.get("GAIN", 6.0)),
                                         read_noise_e=float(h.get("READNOI", 8.7)), trim_dark=True)
             pickle.dump(fs, open(cache, "wb"))
-        keep = fs.keep & Q.lattice_mask(fs.f, fs.dt, fs.angle_deg)
-        W = Q.white_level(fs.f, fs.P, fs.dt, keep)
+        lat = Q.lattice_mask(fs.f, fs.dt, fs.angle_deg)
+        keep = fs.keep & lat
+        # white level from all artefact-free bins, not only the 5-400 Hz fit band (amendment 2: for Starlink the
+        # 0.6-0.95 Nyquist range lies above 400 Hz, so the fit-band keep mask left no bins)
+        clean = spectra.artefact_mask(fs.f, fs.P_ctrl_t) & spectra.artefact_mask(fs.f, fs.P_ctrl_g) & lat
+        W = Q.white_level(fs.f, fs.P, fs.dt, clean)
         band = (fs.f >= 5) & (fs.f < 50)
         snr = float(np.median(fs.P[band] / W))
         fl = Q.series_flags(fs.y)
@@ -166,6 +170,8 @@ def main() -> None:
     print(f"ERA5 (post hoc estimator): D_obs = {d_obs:+.3f} dex, D_pred(10 km) = {d_pred[i10]:+.3f}; difference "
           f"{d_obs - d_pred[i10]:+.3f}, night-bootstrap 95% [{q(diff)[0]:+.3f}, {q(diff)[3]:+.3f}]   (v1: +0.012 [-0.105, +0.071])")
     for lab, L in [("Starlink", SW), ("OneWeb", OW)]:
+        if len(L) < 3:
+            print(f"within {lab}: too few passes"); continue
         sl, se, r = Wd.within_slope(L, i10)
         print(f"within {lab}: slope on log V_pred(10 km) {sl:+.2f} +/- {se:.2f}, r = {r:+.2f} (N = {len(L)})")
 
