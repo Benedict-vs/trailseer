@@ -34,3 +34,10 @@ Pass rules unchanged: V_pass = mean of quadrant log V; Starlink ≥ 1 usable qua
 - the v1 → v2 change of every pass value.
 No threshold above is changed after the first v2 run. If a cut turns out to be broken (e.g. removes > 50 % of a
 sample for a bug), the fix and both results are reported.
+
+## Amendment 2026-12-03 (after a 3-quadrant test, before the full v2 run)
+Test on ONEWEB-0319 c7q1, c7q4, c11q1 (the diagnostic-figure quadrants): the lattice mask as specified (orders
+i, j <= 2 plus 3rd/4th harmonics, ±2 bins) removed ~50 of ~80 fit-band bins, leaving V unconstrained (c7q4 ran to
+the grid edge). Amended to orders i + j <= 2 (f_x, f_y, 2 f_x, 2 f_y, f_x ± f_y, folded) at ±1 bin. The lit-run trim
+worked as intended (c7q4 trimmed at s = 1081 px, rms/MAD 0.98). Only these three quadrants were seen; no
+thresholds other than the lattice mask changed.
