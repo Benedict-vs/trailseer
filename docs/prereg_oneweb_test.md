@@ -173,3 +173,6 @@ Post hoc on the full sample (`ztf_oneweb_wind.py`, unchanged): ERA5 |w(10 km)| m
 wind-aware predicted ratio 0.62, observed 0.64. D_obs = -0.193 dex, 95% [-0.319, -0.150] (fixed in Hz: 0);
 D_obs - D_pred(10 km) = +0.012 dex, 95% [-0.105, +0.071] (atmosphere: 0). Within-sample slopes on V_pred(10 km):
 Starlink +0.08 +/- 0.21, OneWeb +0.03 +/- 0.23 (r ~ 0; expected ~0.5-0.6 if V tracked the 10 km prediction).
+SNR control on the full sample (`ztf_snr_control.py`, unchanged; target = 135 OneWeb quadrants, median SNR 36):
+sanity exact (0.000 dex); per-pass shift from SNR alone -0.029 dex, 95% [-0.053, -0.016]; OneWeb vs SNR-matched
+Starlink D_obs = -0.171 dex (realisations -0.180, -0.173, -0.160), vs wind-aware prediction -0.205 dex.
