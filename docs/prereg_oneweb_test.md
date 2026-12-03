@@ -157,3 +157,19 @@ SatChecker returned HTTP 502 repeatedly for W2. Element sets for 2022 now come f
 sample definition specified). OneWeb sets extracted to data/cache/orbits/tle/bulk2022_oneweb.tle (426,546 sets,
 504 objects). Cross-check on W1: SatChecker and bulk sets have identical epochs and elements (only the element-set
 counter column differs). All 462 W2 payloads have a set within 1 day throughout the block.
+
+## FINAL RESULT 2026-12-03 (W1 + W2; stop rule met; frozen `ztf_oneweb_test.py`, unchanged since a744a07)
+Sample: W2 searched (135 candidates, 118 within 5.3 deg) and fetched, all processed (0 failures).
+OneWeb total 62 passes / 154 quadrants; 135 quadrants pass SNR_5_50 >= 10; **37 usable passes** (W1 27, W2 10)
+on 12 nights. The stop rule (30) is met after W2, as the rule requires (block completed).
+- Kernel: median x10 Starlink 138 m/s, OneWeb 66 m/s (ratio 2.10). V: Starlink 156 m/s, OneWeb 100 m/s.
+- **PRIMARY b = 0.60; 68% [0.54, 0.80]; 95% [0.44, 0.98] -> PRE-REGISTERED VERDICT: inconclusive.**
+- Secondary 1: OW/SL normalised PSD at 20-60 Hz 0.74 (single swept layer 0.43, fixed in Hz 1.00).
+- Secondary 2: median frequency Starlink 17.0 Hz, OneWeb 14.1 Hz.
+- Within OneWeb (stitched test): sigma_q 0.235 dex (vs ~0.15 Starlink; lower SNR); T1 b = -0.64 +/- 0.40,
+  ERA5 r = -0.13 (tiny within-sample lever arm).
+
+Post hoc on the full sample (`ztf_oneweb_wind.py`, unchanged): ERA5 |w(10 km)| median 16 (SL) vs 31 m/s (OW);
+wind-aware predicted ratio 0.62, observed 0.64. D_obs = -0.193 dex, 95% [-0.319, -0.150] (fixed in Hz: 0);
+D_obs - D_pred(10 km) = +0.012 dex, 95% [-0.105, +0.071] (atmosphere: 0). Within-sample slopes on V_pred(10 km):
+Starlink +0.08 +/- 0.21, OneWeb +0.03 +/- 0.23 (r ~ 0; expected ~0.5-0.6 if V tracked the 10 km prediction).
