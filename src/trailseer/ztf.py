@@ -85,6 +85,12 @@ def _get(url: str, retries: int = 3, timeout: float = 120.0) -> bytes:
         except ServerBusy:
             raise
         except urllib.error.HTTPError as e:
+            # 2026-12-04: IRSA returned isolated 503s on files that load fine a minute later; stopping the whole
+            # run on each one stalled the fetch for hours. A single stream may retry the same file after 60 s
+            # (at most 2 times, i.e. <= 3 requests per minute-scale window); a persistent 5xx still means busy.
+            if e.code >= 500 and k < retries - 1:
+                time.sleep(60)
+                continue
             if e.code == 429 or e.code >= 500:
                 raise ServerBusy(f"IRSA HTTP {e.code} for {url}") from e
             raise

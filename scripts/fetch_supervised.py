@@ -21,6 +21,8 @@ STALL_S = 600
 BUSY_WAIT_S = 1800
 # shared across parallel supervisors: when any stream sees IRSA busy, all pause (and running fetches are stopped)
 FLAG = ROOT / "data/ztf/_irsa_busy.flag"
+HEALTH_FILE = ("https://irsa.ipac.caltech.edu/ibe/data/ztf/products/sci/2022/1019/130938/"
+               "ztf_20221019130938_000586_zi_c10_o_q4_mskimg.fits")
 HEALTH = ("https://irsa.ipac.caltech.edu/ibe/search/ztf/products/sci?WHERE=filefracday%3D20221022131331%20AND%20"
           "ccdid%3D1%20AND%20qid%3D1&COLUMNS=field&ct=csv")
 
@@ -45,9 +47,14 @@ def completed(log: Path, manifest: Path) -> set[str]:
 
 
 def healthy() -> bool:
+    """Search service answers AND an image file is served (2026-12-04: searches passed while /data/ returned 503)."""
     try:
         with urllib.request.urlopen(HEALTH, timeout=60) as r:
-            return r.read(5) == b"field"
+            if r.read(5) != b"field":
+                return False
+        req = urllib.request.Request(HEALTH_FILE, method="HEAD")
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return r.status == 200
     except Exception:
         return False
 
