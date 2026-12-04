@@ -84,7 +84,10 @@ def main() -> None:
             if time.time() - log.stat().st_mtime > STALL_S:
                 p.kill(); p.wait(); killed = True
         if killed:
-            say("killed: no progress for 10 min"); busy = False; continue
+            # a stall before any candidate completed means IRSA itself is not answering: back off like a 503
+            progressed = len(completed(log, manifest)) > len(done)
+            say("killed: no progress for 10 min" + ("" if progressed else " (nothing completed: treat as busy)"))
+            busy = not progressed; continue
         tail = log.read_text(errors="replace").splitlines()[-3:]
         if any(t.startswith("STOPPED") for t in tail):
             busy = True; continue
