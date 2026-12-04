@@ -19,6 +19,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 STALL_S = 600
 BUSY_WAIT_S = 1800
+# shared across parallel supervisors: when any stream sees IRSA busy, all pause (and running fetches are stopped)
+FLAG = ROOT / "data/ztf/_irsa_busy.flag"
 HEALTH = ("https://irsa.ipac.caltech.edu/ibe/search/ztf/products/sci?WHERE=filefracday%3D20221022131331%20AND%20"
           "ccdid%3D1%20AND%20qid%3D1&COLUMNS=field&ct=csv")
 
@@ -61,11 +63,14 @@ def main() -> None:
     say = lambda s: open(log, "a").write(f"=== {s} {time.strftime('%b %d %H:%M')}\n")
     busy = False
     for _ in range(a.max_cycles):
+        if not busy and FLAG.exists() and time.time() - FLAG.stat().st_mtime < BUSY_WAIT_S:
+            busy = True; say("another stream flagged IRSA busy: pausing")
         if busy:
             time.sleep(BUSY_WAIT_S)
             ok = healthy(); say(f"health check: {'ok' if ok else 'busy'}")
             if not ok:
-                continue
+                FLAG.touch(); continue
+            FLAG.unlink(missing_ok=True); busy = False
         rows = list(csv.DictReader(open(ROOT / a.candidates)))
         done = completed(log, manifest)
         left = [r for r in rows if f"{r['filefracday']}_{r['name']}" not in done]
@@ -78,19 +83,26 @@ def main() -> None:
             p = subprocess.Popen([sys.executable, "-u", str(ROOT / "scripts/ztf_fetch_crossings.py"), "--candidates",
                                   str(todo_path.relative_to(ROOT)), "--all-candidates", a.all_candidates, "--tag", a.tag],
                                  cwd=ROOT, stdout=fh, stderr=subprocess.STDOUT)
-        killed = False
+        killed, t_start = False, time.time()
         while p.poll() is None:
             time.sleep(30)
+            if FLAG.exists() and FLAG.stat().st_mtime > t_start:
+                p.kill(); p.wait(); say("stopped: another stream flagged IRSA busy"); busy = True; break
             if time.time() - log.stat().st_mtime > STALL_S:
                 p.kill(); p.wait(); killed = True
+        if busy:
+            continue
         if killed:
             # a stall before any candidate completed means IRSA itself is not answering: back off like a 503
             progressed = len(completed(log, manifest)) > len(done)
             say("killed: no progress for 10 min" + ("" if progressed else " (nothing completed: treat as busy)"))
-            busy = not progressed; continue
+            busy = not progressed
+            if busy:
+                FLAG.touch()
+            continue
         tail = log.read_text(errors="replace").splitlines()[-3:]
         if any(t.startswith("STOPPED") for t in tail):
-            busy = True; continue
+            busy = True; FLAG.touch(); continue
         say("fetch finished"); return
     say("max cycles reached")
 
