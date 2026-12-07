@@ -23,8 +23,8 @@ CACHE = Path(__file__).resolve().parents[2] / "data/cache"
 
 def _spacetrack():
     # Space-Track policy: SATCAT <= 1/day, GP_HISTORY once per object per lifetime, bulk history via the
-    # yearly zip files, never one query per satellite. The account was suspended (2026-11-24) for
-    # per-name SATCAT calls from norad_id(); live access now needs an explicit, deliberate opt-in.
+    # yearly zip files, never one query per satellite. Per-name SATCAT calls from norad_id() broke that
+    # policy, so live access now needs an explicit, deliberate opt-in.
     import os
     if os.environ.get("TRAILSEER_SPACETRACK_LIVE") != "1":
         raise RuntimeError("Space-Track network access is disabled; use the local catalogue/TLE store "
