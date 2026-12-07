@@ -5,3 +5,7 @@ __pycache__/
 data/
 *.fits
 .DS_Store
+
+# private working notes for Claude Code
+CLAUDE.md
+.claude/

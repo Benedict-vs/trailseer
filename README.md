@@ -1,21 +1,75 @@
-# TrailSeer
+# TrailSeer — atmospheric turbulence from satellite streaks
 
-*Trail* + *seeing*: streak tomography — Turbulence profiling (C_n²(h), jet-level wind) from the wobble of satellite streaks in ordinary long-exposure images.
+*Trail* + *seeing*: streak tomography. Full write-up of the idea, physics and prior art: [`docs/HANDOFF.md`](docs/HANDOFF.md).
 
-![feasibility](figures/streak_feasibility.png)
+A satellite crossing a long exposure leaves a streak, and every pixel along that streak was exposed at a different
+instant (~0.3 ms apart for a Starlink satellite in ZTF). The streak's cross-track position is therefore a kHz-rate
+tip-tilt time series, recorded for free in an ordinary image. Because the satellite moves, the line of sight sweeps
+through each turbulent layer at a **pseudo-wind** proportional to the layer's height, so in principle the wobble
+spectrum encodes the vertical turbulence profile C_n²(h) and upper-level wind, with no wavefront sensor, laser or
+tracking mount.
 
-- Full write-up: [`docs/HANDOFF.md`](docs/HANDOFF.md)
-- Claude Code briefing: [`CLAUDE.md`](CLAUDE.md)
+TrailSeer tests that idea, first with an analytic forward model and then on archival images from the
+[Zwicky Transient Facility](https://www.ztf.caltech.edu/) (ZTF, 1.2 m Schmidt, Palomar).
 
-## Quick start
+![A Starlink pass followed across the ZTF focal plane](figures/ztf_stitched_walkthrough/01_focal_plane.png)
+
+*One Starlink pass across the 64-quadrant ZTF focal plane: SGP4 prediction from the TLE, cross-track offset
+calibrated on one quadrant, then followed through every quadrant the streak crosses.*
+
+## What is in the repo
+
+| Part | Where |
+|---|---|
+| Analytic model: per-layer streak-perpendicular G-tilt PSD (von Kármán, frozen flow, wind + pseudo-wind), centroid-noise floor | `src/trailseer/forward_model.py`, `scripts/feasibility.py` |
+| Streak extraction: geometry from the ZTF mask, per-bin template / Gaussian cross-track fits, synthetic noise control | `src/trailseer/streak.py`, `pipeline.py` |
+| Spectra and fits: Welch PSD, artefact masks, Whittle-likelihood fit of a frozen-flow layer model | `src/trailseer/spectra.py`, `quality.py` |
+| Orbits: local SATCAT + TLE store, vectorised SGP4 screening of whole constellations against the ZTF exposure log | `src/trailseer/orbits.py`, `scripts/ztf_find_crossings.py` |
+| Archive access: IRSA IBE queries, supervised single-stream download with back-off and resume | `src/trailseer/ztf.py`, `scripts/fetch_supervised.py` |
+| Multi-quadrant stitching: SGP4 track, seedless cross-track calibration, quadrant selection | `src/trailseer/stitch.py`, `scripts/ztf_fetch_crossings.py` |
+| Wind: ERA5 profiles along each line of sight | `src/trailseer/kinematics.py` |
+| Pre-registered tests and their results | `docs/prereg_*.md` |
+
+## Status (December 2026)
+
+- **The wobble is real and well measured.** ZTF streaks give ~0.26″ rms cross-track wobble, 150–8000× above the
+  method floor at 5–50 Hz, and repeat passes agree to ~0.12 dex in the fitted knee speed.
+- **The knee scales only partly with the satellite's sweep speed.** The key test compares OneWeb (~1200 km) with
+  Starlink (~550 km): a pure high-altitude layer predicts a clear shift, a source fixed in Hz (e.g. telescope
+  vibration) predicts none. Pre-registered and follow-up results all fall between the two (scaling exponent
+  b ≈ 0.3–0.6 where 1 = atmosphere, 0 = fixed in Hz); a same-night Starlink control on the OneWeb nights gives the
+  same picture. A pipeline artefact tied to the pixel crossing rate is excluded at ~7σ.
+- **Open:** how much of the partial scaling comes from low, unswept layers (expected), from instrument vibration,
+  and from selection effects (signal-to-noise cuts shift the result; injection tests through the full pipeline
+  are in progress). The detailed record, including corrections and amendments, is in `docs/`.
+
+The analyses were pre-registered (`docs/prereg_*.md`, committed before each run); post-hoc checks are labelled as such,
+and errors found later are recorded rather than removed.
+
+## Reproducing
 
 ```bash
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-python scripts/feasibility.py      # regenerates figures/streak_feasibility.png
-python scripts/aperture_scan.py    # wobble / corner freq / defocus vs aperture (~1 min)
+python -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/bin/python scripts/feasibility.py          # analytic model -> figures/streak_feasibility.png
+.venv/bin/python scripts/aperture_scan.py         # wobble / knee / defocus vs aperture (~1 min)
+.venv/bin/python -m pytest                       # unit tests
 ```
 
-## First prompt for Claude Code
+The ZTF analyses need data that is not in the repo (`data/` is gitignored): ZTF images are fetched anonymously from
+IRSA by the scripts; historical orbital elements come from the Space-Track yearly bulk files, which require your own
+Space-Track account and may not be redistributed; ERA5 is read from the public ARCO-ERA5 store.
 
-> Read CLAUDE.md and docs/HANDOFF.md. Then plan Stage 1 (end-to-end JAX simulation) as described in CLAUDE.md: propose the module interfaces and the validation test that checks the phase-screen PSD against the analytic forward model, and ask me anything you need before writing code.
+## Data and acknowledgements
+
+- ZTF images from the NASA/IPAC Infrared Science Archive (IRSA). ZTF: Bellm et al. 2019, PASP 131, 018002;
+  Masci et al. 2019, PASP 131, 018003.
+- Starlink streak table of Mróz et al. 2022, ApJL 924, L30.
+- ERA5 reanalysis (Hersbach et al. 2020, QJRMS 146, 1999), Copernicus Climate Change Service, CC-BY 4.0, via
+  Google's ARCO-ERA5 copy.
+- Orbital elements: Space-Track.org (18th Space Defense Squadron), CelesTrak SATCAT, IAU CPS SatChecker.
+
+Developed with Claude Code as a coding assistant; the physics, test design and decisions are the author's.
+
+## License
+
+MIT, see `LICENSE`.
