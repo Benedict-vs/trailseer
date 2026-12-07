@@ -34,14 +34,17 @@ calibrated on one quadrant, then followed through every quadrant the streak cros
 
 - **The wobble is real and well measured.** ZTF streaks give ~0.26″ rms cross-track wobble, 150–8000× above the
   method floor at 5–50 Hz, and repeat passes agree to ~0.12 dex in the fitted knee speed.
-- **The knee scales only partly with the satellite's sweep speed.** The key test compares OneWeb (~1200 km) with
-  Starlink (~550 km): a pure high-altitude layer predicts a clear shift, a source fixed in Hz (e.g. telescope
-  vibration) predicts none. Pre-registered and follow-up results all fall between the two (scaling exponent
-  b ≈ 0.3–0.6 where 1 = atmosphere, 0 = fixed in Hz); a same-night Starlink control on the OneWeb nights gives the
-  same picture. A pipeline artefact tied to the pixel crossing rate is excluded at ~7σ.
-- **Open:** how much of the partial scaling comes from low, unswept layers (expected), from instrument vibration,
-  and from selection effects (signal-to-noise cuts shift the result; injection tests through the full pipeline
-  are in progress). The detailed record, including corrections and amendments, is in `docs/`.
+- **Whether the knee scales with sweep speed is not settled.** The key test compares OneWeb (~1200 km) with
+  Starlink (~550 km): a high-altitude layer predicts a lower knee for OneWeb, a source fixed in Hz (e.g. telescope
+  vibration) predicts none. With the frozen analysis the OneWeb/Starlink contrast matches a 10 km layer once ERA5
+  winds are included, also on a same-night Starlink control, and a pipeline artefact tied to the pixel crossing rate
+  is excluded. But the scaling exponent drops from b ≈ 0.5 to ≈ 0.2 (1 = atmosphere, 0 = fixed in Hz) when the
+  constellations are matched in signal-to-noise or fitted over a common 5–200 Hz band, and within a night the knee
+  does not track the ERA5 prediction.
+- **Next:** a pre-registered confirmation test on new nights with signal-to-noise and bandwidth matched by design,
+  and a check of the spectral shape (one layer vs two components) before interpreting the knee. Injection tests
+  through the full pipeline show it recovers both hypotheses (b = 0.86 and −0.06 for true 1 and 0).
+  The detailed record, including corrections and amendments, is in `docs/`.
 
 The analyses were pre-registered (`docs/prereg_*.md`, committed before each run); post-hoc checks are labelled as such,
 and errors found later are recorded rather than removed.

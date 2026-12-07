@@ -171,6 +171,7 @@ def main() -> None:
     xx = np.array([20, 400]); a.plot(xx, xx * 10 ** np.median([p["logV"] - p["lpred"] for p in SL]), "k--", lw=1,
                                      label="V ∝ prediction (through Starlink median)")
     a.set_xscale("log"); a.set_yscale("log"); a.grid(True, which="both", alpha=0.2); a.legend(fontsize=7.5)
+    a.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())  # minor labels (3x10^1, 4x10^1) overlapped
     a.set_xlabel("predicted |w(10 km) − v_fp(10 km)| [m/s]"); a.set_ylabel("measured V_pass [m/s]")
     a.set_title("Same nights: every pass, both constellations", fontsize=9.5)
     a = ax[1]

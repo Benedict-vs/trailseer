@@ -62,3 +62,50 @@ quadrants (V median 107 m/s). No threshold changed.
 - Within-sample slopes on log V_pred(10 km): Starlink +0.17 +/- 0.25 (r = 0.11), OneWeb +0.62 +/- 0.77 (r = 0.19,
   N = 20). Still no clear pass-by-pass tracking.
 - One OneWeb pass rises to ~1200 m/s in v2 (median estimators are insensitive to it).
+
+## Post-hoc checks and injection (2026-12-07; `ztf_v2_checks.py`, `ztf_v2_injection.py`; scripts committed before running)
+All post hoc; none changes the frozen v2 definition.
+
+**1. SNR matching (Starlink 2019-21 degraded with white noise to the OneWeb pre-cut SNR_v2 distribution, then cut).**
+37/41, 32/41, 39/41 Starlink passes survive in 3 realisations, so this is mostly a per-pass (paired) effect of the
+added noise, not selection: median Starlink log V shifts by -0.105, -0.110, -0.085 dex. b against SNR-matched
+Starlink: **0.23** (v2: 0.54).
+
+**2. Robustness (same passes).** Along-track transfer width x0.7: b = 0.51; x1.3: 0.57; **fit band 5-200 Hz: 0.22.**
+(Which constellation's V moves in the 5-200 Hz variant was not saved; to be checked.)
+
+**3. Multi-layer prediction (Hufnagel-Valley 5/7 C_n² + ERA5 winds -> one-layer-equivalent V_eff).**
+Median V_eff: Starlink 138 m/s (observed 160), OneWeb 83 m/s (observed 107). OneWeb - Starlink: predicted -0.220 dex,
+observed -0.175 (10 km single layer: -0.184). Per pass r(obs, V_eff) = +0.09 (SL), +0.21 (OW), no better than the
+10 km prediction (r(V_eff, 10 km) = 0.96/0.87). So low, weakly swept layers do NOT explain the partial scaling
+under a standard profile: the multi-layer model predicts *more* contrast than a single 10 km layer, not less. (This
+retracts the suggestion of 2026-12-07 15:40 that dilution by low layers could account for b ≈ 0.5.)
+
+**4. Injection at real geometry** (61 quadrants, one per usable pass at median SNR_v2, 20 OneWeb; synthetic streak
+80 px beside the real one, same brightness, profile, angle, pixel rate and lit window; one-layer PSD with amplitude
+matched to the real quadrant at 20 Hz; 2 seeds; 244 injections, 0 errors):
+- A, swept (V = 160 · x10/138, kernel-only b = 1): recovered **b = 0.86, 95% [0.75, 0.96]**; bias SL +0.005, OW +0.047 dex.
+- B, fixed in Hz (V = 160): recovered **b = -0.06, 95% [-0.20, -0.06]**; bias SL +0.016, OW +0.036 dex.
+- Usable: SL 80/82 (A and B), OW 32/40 (A), 33/40 (B).
+- Scope: starts from quadrants that already passed the cuts at median SNR, so it tests fit bias at passing SNR, not
+  selection. The bootstrap resamples injections individually (seeds of one quadrant not kept together), so the
+  intervals are somewhat too narrow; the B interval's upper edge equals the estimate because b is a ratio of medians
+  of grid-discretised log V values.
+- Calibration: kernel-only, the pipeline compresses b by ~0.86 and offsets it by ~-0.06. The wind-aware atmospheric
+  expectation (~0.56 in kernel-only b units) would come out of the pipeline as ~0.42; observed v2 b = 0.54 is
+  compatible with that, and with b = 0 nowhere near.
+
+**Combined reading.**
+- With the frozen analysis, the OneWeb/Starlink contrast agrees with a wind-aware 10 km layer (D_obs - D_pred ≈ 0;
+  injection-calibrated b compatible) and excludes a pure fixed-in-Hz source and a pixel-rate artefact.
+- But b is fragile: two unrelated, reasonable variations (SNR matching; 5-200 Hz band) both give b ≈ 0.22. The
+  injected single-layer spectra show no comparable SNR bias (OneWeb +0.05 dex), while adding noise to real Starlink
+  spectra lowers V by ~0.1 dex. Post-hoc hypothesis (not tested): real spectra are not single-layer shaped; they
+  carry extra power above the knee that is visible in Starlink (higher SNR, Nyquist ~860 Hz) and buried in OneWeb,
+  so the fitted single-layer V depends on how much of the high-frequency tail is visible. Part of the contrast would
+  then be an SNR/bandwidth effect, not sweep speed.
+- Inside each night and constellation, V does not follow the ERA5 prediction (within-night slope 0.22, 95% upper
+  0.67; injections show the pipeline would recover per-pass differences).
+- Consequence for the confirmation test: match SNR and analysed bandwidth between constellations by design (common
+  fit band below the lower Nyquist, SNR-matched pass selection or degradation of the brighter sample), and test the
+  spectral shape (single layer vs two components) before using V.
