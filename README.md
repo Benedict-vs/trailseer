@@ -32,19 +32,21 @@ calibrated on one quadrant, then followed through every quadrant the streak cros
 
 ## Status (December 2026)
 
-- **The wobble is real and well measured.** ZTF streaks give ~0.26″ rms cross-track wobble, 150–8000× above the
-  method floor at 5–50 Hz, and repeat passes agree to ~0.12 dex in the fitted knee speed.
-- **Whether the knee scales with sweep speed is not settled.** The key test compares OneWeb (~1200 km) with
-  Starlink (~550 km): a high-altitude layer predicts a lower knee for OneWeb, a source fixed in Hz (e.g. telescope
-  vibration) predicts none. With the frozen analysis the OneWeb/Starlink contrast matches a 10 km layer once ERA5
-  winds are included, also on a same-night Starlink control, and a pipeline artefact tied to the pixel crossing rate
-  is excluded. But the scaling exponent drops from b ≈ 0.5 to ≈ 0.2 (1 = atmosphere, 0 = fixed in Hz) when the
-  constellations are matched in signal-to-noise or fitted over a common 5–200 Hz band, and within a night the knee
-  does not track the ERA5 prediction.
-- **Next:** a pre-registered confirmation test on new nights with signal-to-noise and bandwidth matched by design,
-  and a check of the spectral shape (one layer vs two components) before interpreting the knee. Injection tests
-  through the full pipeline show it recovers both hypotheses (b = 0.86 and −0.06 for true 1 and 0).
-  The detailed record, including corrections and amendments, is in `docs/`.
+- **The wobble is real, well measured and behaves like seeing in amplitude.** ZTF streaks give ~0.26″ rms
+  cross-track wobble, 150–8000× above the method floor at 5–50 Hz; repeat passes agree to ~0.12 dex; within a night
+  the wobble power grows with airmass and PSF width roughly as Kolmogorov turbulence predicts.
+- **Whether its spectrum is set by the satellite's sweep through the turbulence is not settled.** The key test
+  compares OneWeb (~1200 km) with Starlink (~550 km): a high-altitude layer predicts a lower spectral "knee" for
+  OneWeb, a source fixed in Hz (e.g. telescope vibration) predicts none. Results so far are inconclusive: a
+  same-night comparison sits between the two hypotheses; the fitted knee speed depends on signal-to-noise and on
+  the fitted band; within a night it follows the sweep geometry (elevation, angular rate) but not the ERA5-based
+  wind prediction; and a review found the spectra may not show a genuine knee at all.
+- **Corrections are part of the record.** A geometry bug in the predicted sweep speed (horizontal instead of
+  line-of-sight-transverse velocity) was found by review and fixed in December 2026; the affected statistics were
+  re-run and both versions are reported in `docs/`.
+- **Next:** model-free spectral statistics with signal-to-noise and bandwidth matched by design, high-rate star data
+  from the instrument as an unswept control, and a small-aperture telescope where the layer knees move far above
+  mount vibration.
 
 The analyses were pre-registered (`docs/prereg_*.md`, committed before each run); post-hoc checks are labelled as such,
 and errors found later are recorded rather than removed.
