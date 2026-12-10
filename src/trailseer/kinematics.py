@@ -97,6 +97,20 @@ def footprint_velocity(az: np.ndarray, el: np.ndarray, dt: float, h: float) -> n
     return (r[-1] - r[0]) / (dt * (len(az) - 1))
 
 
+def los_transverse(v: np.ndarray, az_deg: float, el_deg: float) -> float:
+    """|component of a horizontal velocity v [m/s, (east, north)] perpendicular to the line of sight| [m/s].
+
+    Frozen flow moves the screen across the beam only with the velocity component transverse to the beam; for a
+    horizontal velocity the along-azimuth part is foreshortened by sin(el), the cross-azimuth part is unchanged.
+    For the piercing-point velocity this gives omega * h / sin(el), as forward_model.layer_kinematics.
+    (Bug found 2026-12-10: footprint_velocity/effective_speed used the full horizontal speed, too large by up to
+    1/sin(el) for motion along the azimuth.)"""
+    a = np.radians(az_deg)
+    along = v[0] * np.sin(a) + v[1] * np.cos(a)
+    cross = v[0] * np.cos(a) - v[1] * np.sin(a)
+    return float(np.hypot(cross, along * np.sin(np.radians(el_deg))))
+
+
 ARCO_ERA5 = "gs://gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3"
 
 
@@ -149,8 +163,13 @@ def _era5_cds(t, out_dir: Path) -> dict:
     return dict(p_hpa=p[o], z_m=z[o], u=u[o], v=v[o])
 
 
-def effective_speed(h_above_site: float, v_fp: np.ndarray, prof: dict) -> float:
-    """|wind(h) - v_fp| [m/s]: speed of the frozen screen across the beam at that layer."""
+def effective_speed(h_above_site: float, v_fp: np.ndarray, prof: dict,
+                    los: tuple[float, float] | None = None) -> float:
+    """|wind(h) - v_fp| [m/s]: speed of the frozen screen across the beam at that layer.
+    los = (az_deg, el_deg) projects it transverse to the line of sight (correct); None keeps the horizontal
+    speed used by the analyses frozen before 2026-12-10 (reproducibility only)."""
     z = ztf.ZTF_ALT + h_above_site
     w = np.array([np.interp(z, prof["z_m"], prof["u"]), np.interp(z, prof["z_m"], prof["v"])])
+    if los is not None:
+        return los_transverse(w - v_fp, *los)
     return float(np.hypot(*(w - v_fp)))
