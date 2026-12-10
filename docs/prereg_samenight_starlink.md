@@ -72,8 +72,11 @@ r = −0.16**, so all same-night kernel-dependent statistics above used an essen
 
 The 7-night percentile bootstrap is too narrow (pre-specified, kept for record); the t-interval is the honest one.
 With it, the primary result is **inconclusive**: atmosphere (Δ = 0) inside, fixed in Hz at p ≈ 0.06.
-The "pixel-rate artefact excluded" statement now rests on the corrected regression (c = 1 is ~8 SD away), but kernel
-and pixel rate are correlated 0.71 within this sample, so the separation is weaker than the SD suggests.
+Corrected regression vs the pixel-fixed point: since kernel = ω·h/sin(el) and pixel rate ∝ ω exactly, the
+kernel + rate fit and the post-hoc rate + sin(el) fit below are the SAME fit reparametrised (p = b + c, q = −b).
+Pixel-fixed is (p, q) = (1, 0): p is ~3.7 SD and q ~3 SD away (correlated), not "~8 SD". All separation between
+sweep and pixel rate comes from the elevation term, which is also airmass (amplitude, SNR), so it is weaker than
+the SDs suggest.
 
 Post hoc (exploratory, many specifications; within-night, night fixed effects, night bootstrap 95%):
 - Slope of log V on the corrected **kernel alone** (no wind): Starlink 2022 +0.70 [+0.26, +0.94]; with log SNR as
@@ -81,6 +84,6 @@ Post hoc (exploratory, many specifications; within-night, night fixed effects, n
   So V tracks the sweep geometry within nights, but adding ERA5 10 km winds makes the prediction worse, not better.
   Either the turbulence that sets the knee is not at 10 km with ERA5 winds, or the kernel dependence is partly the
   correlated pixel rate (r = 0.71).
-- log V on log pixel rate + log sin(el) ((night, satellite) cluster bootstrap SD): p = +0.33 ± 0.18,
+- Same fit as the corrected kernel + rate regression, reparametrised: log V on log pixel rate + log sin(el) ((night, satellite) cluster bootstrap SD): p = +0.33 ± 0.18,
   q = −0.67 ± 0.22 (swept (+b, −b); pixel-fixed (+1, 0); fixed in Hz (0, 0)); with log SNR: p = +0.14 ± 0.21,
   q = −0.57 ± 0.23, SNR +0.12 ± 0.05. The elevation term is the clearest sign of a geometric (sweep-like) dependence.
