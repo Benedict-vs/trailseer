@@ -32,9 +32,9 @@ calibrated on one quadrant, then followed through every quadrant the streak cros
 
 ## Status (December 2026)
 
-- **The wobble is real, well measured and behaves like seeing in amplitude.** ZTF streaks give ~0.26″ rms
-  cross-track wobble, 150–8000× above the method floor at 5–50 Hz; repeat passes agree to ~0.12 dex; within a night
-  the wobble power grows with airmass and PSF width roughly as Kolmogorov turbulence predicts.
+- **The wobble is real and well measured.** ZTF streaks give ~0.26″ rms cross-track wobble, 150–8000× above the
+  method floor at 5–50 Hz; repeat passes agree to ~0.12 dex. An exploratory check suggests its power grows with
+  airmass and PSF width roughly as Kolmogorov turbulence predicts (to be reproduced).
 - **Whether its spectrum is set by the satellite's sweep through the turbulence is not settled.** The key test
   compares OneWeb (~1200 km) with Starlink (~550 km): a high-altitude layer predicts a lower spectral "knee" for
   OneWeb, a source fixed in Hz (e.g. telescope vibration) predicts none. Results so far are inconclusive: a
