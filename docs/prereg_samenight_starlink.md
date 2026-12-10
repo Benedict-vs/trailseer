@@ -52,3 +52,35 @@ Reading:
 Post hoc (not pre-specified):
 - 4 of the 7 primary nights rest on a single OneWeb pass. Night 2022-11-07 (1 OneWeb pass, D_obs = -0.58 vs
   D_pred = -0.36) pulls Δ down; without it Δ ≈ +0.13, halfway between the hypotheses.
+
+## Kernel correction (2026-12-10; `scripts/ztf_kernel_fix.py`, `data/ztf/kernelfix.log`, `figures/ztf_kernel_fix.png`)
+**Bug** (found by a fresh-context review, confirmed): x10 and V_pred(10 km) used the horizontal piercing-point
+velocity |w − v_fp|; frozen flow needs its component transverse to the line of sight (`kinematics.los_transverse`).
+Check: the corrected kernel equals ω·h/sin(el) from the measured streak rate to 0.1% (median 0.999, 5–95% 0.986–1.010).
+Old/new kernel: Starlink 2019-21 1.10 (r = 0.84), OneWeb 1.05 (r = 0.60), **Starlink 2022 1.25, 10–90% 1.02–1.73,
+r = −0.16**, so all same-night kernel-dependent statistics above used an essentially wrong kernel.
+
+| Statistic (same estimator, same passes) | Old (horizontal) | Corrected (transverse) |
+|---|---|---|
+| Headline v2 b, OneWeb vs Starlink 2019-21 | 0.54 [0.33, 0.82] | 0.55 [0.32, 0.81] (kernel ratio 2.12 → 2.09) |
+| **Same-night primary Δ** (7 nights) | +0.077; boot [−0.044, +0.178]; t [−0.078, +0.231] | **+0.035; boot [−0.107, +0.163]; t [−0.151, +0.220]** |
+| Fixed-in-Hz value of Δ; t-test p | +0.256; p = 0.030 | +0.214; p = 0.056 |
+| Same-night kernel-only b (wind-aware atmosphere) | 0.50 (0.71) | 0.58 (0.69) |
+| Polar shell Δ (8 nights) | +0.125 [+0.014, +0.213] | +0.124 [−0.015, +0.236] |
+| Within-night slope on log V_pred(10 km), all | +0.22 [−0.13, +0.67] | +0.25 [−0.03, +0.58] |
+| log V on log kernel + log pixel rate | b +0.28 ± 0.15, c +0.05 ± 0.14 (corr 0.19) | **b +0.68 ± 0.21, c −0.35 ± 0.17** (corr 0.71) |
+
+The 7-night percentile bootstrap is too narrow (pre-specified, kept for record); the t-interval is the honest one.
+With it, the primary result is **inconclusive**: atmosphere (Δ = 0) inside, fixed in Hz at p ≈ 0.06.
+The "pixel-rate artefact excluded" statement now rests on the corrected regression (c = 1 is ~8 SD away), but kernel
+and pixel rate are correlated 0.71 within this sample, so the separation is weaker than the SD suggests.
+
+Post hoc (exploratory, many specifications; within-night, night fixed effects, night bootstrap 95%):
+- Slope of log V on the corrected **kernel alone** (no wind): Starlink 2022 +0.70 [+0.26, +0.94]; with log SNR as
+  covariate +0.52 [+0.04, +0.85]; Starlink 2022 + OneWeb +0.42 [+0.06, +0.81]. On the wind-aware V_pred only +0.25.
+  So V tracks the sweep geometry within nights, but adding ERA5 10 km winds makes the prediction worse, not better.
+  Either the turbulence that sets the knee is not at 10 km with ERA5 winds, or the kernel dependence is partly the
+  correlated pixel rate (r = 0.71).
+- log V on log pixel rate + log sin(el) ((night, satellite) cluster bootstrap SD): p = +0.33 ± 0.18,
+  q = −0.67 ± 0.22 (swept (+b, −b); pixel-fixed (+1, 0); fixed in Hz (0, 0)); with log SNR: p = +0.14 ± 0.21,
+  q = −0.57 ± 0.23, SNR +0.12 ± 0.05. The elevation term is the clearest sign of a geometric (sweep-like) dependence.

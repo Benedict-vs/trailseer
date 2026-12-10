@@ -109,3 +109,15 @@ matched to the real quadrant at 20 Hz; 2 seeds; 244 injections, 0 errors):
 - Consequence for the confirmation test: match SNR and analysed bandwidth between constellations by design (common
   fit band below the lower Nyquist, SNR-matched pass selection or degradation of the brighter sample), and test the
   spectral shape (single layer vs two components) before using V.
+
+## Review findings (2026-12-10, fresh-context review; kernel bug confirmed and fixed, others not yet re-checked)
+- Kernel geometry: see `prereg_samenight_starlink.md`, "Kernel correction". Headline b unaffected (0.54 → 0.55).
+- No knee is demonstrated: stacked floor-subtracted spectra fall ~f^−2 over 10–150 Hz; the apparent bend near 10 Hz
+  matches the Welch estimator's response (Hann + per-segment detrend) to a featureless f^−2 spectrum, which the fit
+  model does not include (`spectra.py`, `pipeline.py`). To check before any further use of V.
+- First fit bin enters by rounding (f1 = 4.98–5.02 Hz vs the 5.0 Hz edge; ~49% Starlink, ~69% OneWeb quadrants).
+- The SNR "shift" in check 1 above is a difference of sample medians, not a paired difference.
+- V depends on SNR (~+0.1 dex per dex across Starlink-2022 passes); faint same-night Starlink vs OneWeb gives
+  b ≈ 0.12–0.16 (reviewer's exploratory numbers).
+- Band power scales within nights as airmass^(1.0 ± 0.2) and PSF width^(1.3–1.9) (Kolmogorov: 1 and 5/3): the
+  wobble amplitude behaves atmospherically.

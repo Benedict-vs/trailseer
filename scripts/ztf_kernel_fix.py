@@ -214,6 +214,8 @@ def main() -> None:
         ax[0].scatter([p["x_t"] for p in v], [p["x_h"] for p in v], s=12, color=c, alpha=0.7, label=t)
     xx = np.array([30, 400]); ax[0].plot(xx, xx, "k--", lw=1, label="equal")
     ax[0].set_xscale("log"); ax[0].set_yscale("log"); ax[0].legend(fontsize=8)
+    for axis in (ax[0].xaxis, ax[0].yaxis):   # default minor labels (3x10^1, 4x10^1) overlap on short log axes
+        axis.set_minor_formatter(matplotlib.ticker.NullFormatter())
     ax[0].set_xlabel("transverse kernel |v_fp(10 km)|⊥LOS [m/s]"); ax[0].set_ylabel("old horizontal kernel [m/s]")
     ax[0].set_title("Kernel: old (horizontal) vs corrected (transverse)", fontsize=9.5)
     for i, (k, lab) in enumerate((("h", "old horizontal V_pred"), ("t", "transverse V_pred"))):
