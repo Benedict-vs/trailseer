@@ -55,3 +55,17 @@ within fit tolerance and identical cut decisions); otherwise the frozen code is 
 All four β with intervals; T and F; the per-night contrasts; the number of passes lost to each cut and to the
 lattice mask; a figure of partial residuals of log A against w and log airmass. If a cut removes > 50% of the sample
 for a bug, the fix and both results are reported.
+
+## Amendment 1 (2026-12-11, before any test-night data was analysed)
+State when written: the selection had finished (24 nights, 1226 candidates); the fetch had processed one candidate
+(20220920516458_STARLINK-4349, files only; no spectrum computed, no manifest written). Reason: IRSA serves
+~0.65 MB/s per connection (measured from the laptop and from an IWR server alike), so the full list (~270 GB) would
+take about a week. Changes:
+- **Nights:** the first 16 nights in selection order (824 candidates, `data/ztf/crossings_starlink_confirm16.csv`).
+- **One quadrant per pass:** the fetch keeps the first usable quadrant in order of decreasing predicted chord length
+  (`ztf_fetch_crossings.py --max-quadrants 1`); the analysis keeps one row per pass (longest measured track) as a guard.
+  On the exploratory sample this raises the per-pass scatter from 0.133 to 0.160 dex (within-pass quadrant SD 0.107)
+  while cutting the download ~3x, i.e. ~2.2x more information per byte.
+- **Expected precision:** with ~420 passes (the same-night yield of 0.57 passes per candidate, ~90% with an
+  amplitude), SD(T) ≈ 0.40 × (0.160/0.133) × sqrt(188/420) ≈ 0.32, so swept (3.0) vs non-swept (~0.9) is separated by
+  ~6.5 SD. Minimum to analyse (15 nights, 250 passes), statistic, decision rule and analysis code are unchanged.

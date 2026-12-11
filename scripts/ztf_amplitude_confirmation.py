@@ -100,6 +100,12 @@ def main() -> None:
     QCSV = qcsv(); out = "" if TAG == "starlink2022c" else f"_dryrun_{TAG}"
     warnings.simplefilter("ignore")
     rows = [r for f in manifests() for r in csv.DictReader(open(f))]
+    if TAG == "starlink2022c":       # amendment 1: one quadrant per pass (the fetch keeps the longest chord; guard here)
+        best = {}
+        for r in rows:
+            if r["pass_id"] not in best or float(r["track_px"]) > float(best[r["pass_id"]]["track_px"]):
+                best[r["pass_id"]] = r
+        rows = list(best.values())
     if not QCSV.exists():
         with ProcessPoolExecutor(a.workers) as ex:
             res = list(ex.map(V.quadrant, rows, chunksize=2))
