@@ -42,7 +42,9 @@ def mean_altitude_km(l2: str) -> float:
     return (398600.4418 / n ** 2) ** (1 / 3) - orbits.R_EARTH
 
 
-def run(cand: dict, others: list[dict], store: orbits.TLEStore) -> list[dict]:
+def run(cand: dict, others: list[dict], store: orbits.TLEStore, max_q: int = 0) -> list[dict]:
+    """max_q > 0: keep only the first max_q usable quadrants in order of decreasing chord length (2026-12-11: the
+    amplitude statistic gains little from more quadrants per pass, and IRSA serves ~0.65 MB/s per connection)."""
     norad, name, ff, field = int(cand["norad"]), cand["name"], cand["filefracday"], int(cand["field"])
     jd0 = float(cand["obsjd"]); jd1 = jd0 + 30.0 / 86400
     tle = store.near(norad, jd0)
@@ -64,6 +66,8 @@ def run(cand: dict, others: list[dict], store: orbits.TLEStore) -> list[dict]:
     (dlon, dlat, d_px, dang), cq = cal
     c = stitch.shift_track(c, dlon, dlat)
     xs = stitch.crossings(recs, jd, c)
+    if max_q:
+        xs = sorted(xs, key=lambda x: -x.chord_px)
     oth = {}
     for o in others:
         if int(o["norad"]) != norad and (t := store.near(int(o["norad"]), jd0)) is not None:
@@ -72,6 +76,8 @@ def run(cand: dict, others: list[dict], store: orbits.TLEStore) -> list[dict]:
           f"{len(oth)} other catalogued objects in exposure", flush=True)
     rows = []
     for x in xs:
+        if max_q and len(rows) >= max_q:
+            break
         q = x.rec
         t_in, t_out = x.t_in_s - PAD_S, x.t_out_s - PAD_S
         tag = f"    c{int(q['ccdid']):02d} q{q['qid']} t={t_in:5.2f}-{t_out:5.2f} s"
@@ -110,6 +116,7 @@ def main() -> None:
     ap.add_argument("--candidates", required=True); ap.add_argument("--tag", required=True)
     ap.add_argument("--known", action="store_true"); ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--all-candidates", default="", help="full candidate list for the ambiguity check (when sharded)")
+    ap.add_argument("--max-quadrants", type=int, default=0, help="keep at most N usable quadrants per pass (longest chords first)")
     a = ap.parse_args()
     cands = list(csv.DictReader(open(ROOT / a.candidates)))
     allc = list(csv.DictReader(open(ROOT / a.all_candidates))) if a.all_candidates else cands
@@ -131,7 +138,7 @@ def main() -> None:
             continue
         others = [r for r in allc if r["filefracday"] == cnd["filefracday"]]
         try:
-            rows += run(cnd, others, store)
+            rows += run(cnd, others, store, a.max_quadrants)
         except ztf.ServerBusy as e:
             print(f"STOPPED: server busy ({e}); resume later, single stream", flush=True)
             break
