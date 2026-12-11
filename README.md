@@ -40,7 +40,10 @@ calibrated on one quadrant, then followed through every quadrant the streak cros
   OneWeb, a source fixed in Hz (e.g. telescope vibration) predicts none. Results so far are inconclusive: a
   same-night comparison sits between the two hypotheses; the fitted knee speed depends on signal-to-noise and on
   the fitted band; within a night it follows the sweep geometry (elevation, angular rate) but not the ERA5-based
-  wind prediction; and a review found the spectra may not show a genuine knee at all.
+  wind prediction; and the spectra turn out to have no genuine knee (a featureless power law seen through the
+  estimator), so the knee speed was the wrong statistic. In a frozen exploratory test, the wobble amplitude at fixed
+  frequency rises within nights with the predicted sweep speed and with airmass; whether that is frozen-flow sweep or
+  other pass geometry is being tested.
 - **Corrections are part of the record.** A geometry bug in the predicted sweep speed (horizontal instead of
   line-of-sight-transverse velocity) was found by review and fixed in December 2026; the affected statistics were
   re-run and both versions are reported in `docs/`.

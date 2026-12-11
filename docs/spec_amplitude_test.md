@@ -65,23 +65,32 @@ Fixed in Hz (0, 0, 0) and unswept atmosphere (0, 1, 5/3) are excluded on β_V (>
 **Sensitivity:** log A vs log SNR within Starlink +0.05 ± 0.05 (no floor/selection bias); band 10–45 Hz Δ_amp +0.177
 [−0.054, +0.409]; α = 5/3 Δ_amp +0.111 [−0.160, +0.382] — same conclusion.
 
-**Post hoc (exploratory; specifications chosen after seeing the secondary result):**
-- Pixel-fixed alternative (a pattern fixed along the streak also gives A ∝ pixel rate at fixed Hz): with V_pred and
-  log pixel rate together, β_V = +0.87 ± 0.20, rate −0.27 ± 0.23 (Starlink: +0.76 ± 0.21, +0.04 ± 0.29).
-- Splitting V_pred into the kernel and the wind part (log V_pred − log kernel, which no pixel effect can know):
-  kernel +0.59 ± 0.12, **wind part +0.87 ± 0.20** (Starlink +0.78 ± 0.17, +0.78 ± 0.21). Controls: log |w(10 km)|
-  (wind strength, a proxy for jet turbulence) −0.32 ± 0.53, uncorrelated with the wind part (r = −0.02); the unswept,
-  star-like transverse wind speed +0.04 ± 0.18. So the amplitude follows the *relative* speed |w − v_fp|⊥ of wind and
-  beam sweep, the specific frozen-flow signature.
-- Orientation (vibration along a fixed axis depends on the axis only, sweep also on the sign of motion vs wind):
-  detector-axis terms cos/sin 2θ_det null (+0.01 ± 0.02, +0.02 ± 0.03); sky-motion-axis term cos 2φ_sky
-  **+0.09 ± 0.03** (larger amplitude for N–S motion; plausibly RA-drive jitter on the equatorial mount, or a sweep
-  effect averaged over signs). With it, the wind part drops to +0.45 ± 0.29 (Starlink +0.46 ± 0.28), kernel stays
-  +0.53 ± 0.13.
+**Post hoc (exploratory; specifications chosen after seeing the secondary result; corrected same day after review):**
+- Note: log V_pred = log pixel rate + log airmass + wind part (+ const) exactly, so fits on V_pred plus rate, or on
+  kernel plus wind part, are reparametrisations of one fit. In rate terms (night FE, night bootstrap 95%):
+  all A ∝ rate^0.60 [0.25, 0.81] · airmass^1.47 [0.99, 1.78] · (wind part)^0.87 [0.66, 1.31];
+  Starlink A ∝ rate^0.80 [0.46, 1.22] · airmass^1.74 [1.14, 2.44] · (wind part)^0.77 [0.32, 1.33].
+  Predictions: swept (1, 2, 1); pattern fixed along the streak riding on seeing (1, ≤ 1, 0); unswept atmosphere
+  (0, 1, 0); fixed in Hz (0, 0, 0). The airmass exponent (> 1, CI reaching 2) and the wind part favour swept over a
+  pixel-fixed pattern; the rate exponent alone cannot separate them.
+- The wind part is mostly a satellite-class contrast: 62–69% of its within-night variance lies between classes
+  (constellation × polar/inclined × northward/southward motion; Starlink inclined passes all move east, so almost
+  none move against the jet). With class fixed effects (common to all nights) and a night bootstrap:
+  all: rate +0.70 [0.38, 0.96], airmass +1.65 [1.03, 2.10], **wind part +0.59 [0.07, 1.34]**;
+  Starlink: rate +0.60 [0.17, 0.99], airmass +1.47 [0.92, 2.04], **wind part +0.73 [−0.22, 1.26]**.
+  The wind-specific (frozen-flow) signature is therefore weak (all) to not significant (Starlink alone).
+- Controls run before the class check: wind strength log |w(10 km)| −0.32 ± 0.53; unswept transverse wind speed
+  +0.04 ± 0.18; detector-axis orientation null; sky-motion-axis cos 2φ_sky +0.09 ± 0.03 (the same polar/inclined
+  contrast as the class effects).
+- The three nights with ≥ 2 OneWeb passes agreeing with the swept prediction (primary paragraph) is a post-hoc subset.
+- Within Starlink, σ_px also carries defocus (∝ sin el), so β_σ is not clean seeing evidence; β_am is the safer
+  Kolmogorov statement.
 
-**Reading.** The knee speed V was the wrong statistic (the spectra have no knee). The amplitude at fixed frequency
-follows the swept-speed prediction within nights at ~6 SD (frozen secondary), with Kolmogorov airmass and seeing
-scaling, and is not explained by pixel rate. Whether the dependence is specifically frozen-flow sweep (the wind-
-interaction term) is ~4 SD without and ~1.5–2 SD with a sky-orientation term. Exploratory: the data were seen.
-**Confirmation:** pre-register this within-night amplitude regression (with the orientation terms) on unseen Starlink
-nights; no OneWeb needed (Starlink alone carries the within-night lever arm).
+**Reading.** The spectra have no knee, so the knee speed V was the wrong statistic. In this frozen exploratory test
+the 25 Hz amplitude rises within nights with the predicted sweep speed (β_V 0.7–0.8) and with airmass; the
+cross-constellation primary is inconclusive (5 nights). Pass geometry (angular rate, airmass) drives the dependence;
+whether it is frozen-flow sweep specifically rests on the airmass exponent (1.5–1.7, swept 2) and on a wind term that
+is weak once satellite classes are controlled. Exploratory: the data were seen.
+**Confirmation:** pre-register the within-night amplitude regression with class fixed effects on unseen Starlink
+nights chosen by ERA5 wind direction (so class contrasts are predicted to differ between nights), with expected
+coefficients for each hypothesis from synthetic series pushed through `amplitude()` at real dt, lengths and masks.
