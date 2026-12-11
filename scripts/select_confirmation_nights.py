@@ -6,6 +6,7 @@ footprint geometry of the same-night Starlink sample), greedy farthest-point ord
 then the Starlink crossing screen (local 2022 bulk elements, IRSA exposure log, one query per night, cached) until 24
 nights with >= 10 candidates in >= 2 classes. Uses no ZTF image data.
 Writes data/ztf/confirmation_nights.csv and data/ztf/crossings_starlink_confirm.csv (candidates to fetch, in order).
+Stage 3 (--stage 3): writes the Starlink element sets of the selected nights into the local TLE store for the fetch.
 """
 import argparse
 import csv
@@ -149,7 +150,30 @@ def stage2() -> None:
     print(f"done: {len(kept)} nights, {len(rows)} candidates")
 
 
+def stage3() -> None:
+    """Local element store for the fetch: every Starlink element set within 3 days of a selected night (the fetch
+    uses TLEStore.near, the same nearest-epoch rule as the screen)."""
+    import ztf_crm_overlap as CO
+    from astropy.time import Time
+    nights = [r["night"] for r in csv.DictReader(open(ROOT / "data/ztf/confirmation_nights.csv"))]
+    jds = [Time(f"{n[:4]}-{n[4:6]}-{n[6:]}T08:00:00", scale="utc").jd for n in nights]
+    ids = set(orbits.norad_ids("STARLINK-"))
+    out = ROOT / "data/cache/orbits/tle/bulk2022_starlink_confirm.tle"
+    n_sets, l1 = 0, None
+    with open(CO.BULK, errors="replace") as fh, open(out, "w") as fo:
+        for line in fh:
+            line = line.rstrip().rstrip("\\").rstrip()
+            if line.startswith("1 "):
+                l1 = line; continue
+            if line.startswith("2 ") and l1 and int(l1[2:7]) in ids:
+                ep = orbits.epoch_jd(l1)
+                if any(abs(ep - j) <= 3.0 for j in jds):
+                    fo.write(l1 + "\n" + line + "\n"); n_sets += 1
+            l1 = None
+    print(f"wrote {n_sets} Starlink element sets for {len(nights)} nights -> {out}")
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--stage", type=int, required=True)
     a = ap.parse_args()
-    stage1() if a.stage == 1 else stage2()
+    {1: stage1, 2: stage2, 3: stage3}[a.stage]()
