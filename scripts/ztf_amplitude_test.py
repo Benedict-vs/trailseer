@@ -142,7 +142,8 @@ def main() -> None:
     a.plot(x, [n["d_am"] for n in N], "^", color="C2", mfc="none", ms=8, label="atmosphere, not swept")
     a.axhline(0, color="C0", lw=1.2, label="fixed in Hz")
     a.set_xticks(x); a.set_xticklabels([f"{n['night'][4:6]}-{n['night'][6:]}\n{n['n_ow']} OW" for n in N], fontsize=8)
-    a.set_ylabel("OneWeb − Starlink log10 amplitude at 25 Hz [dex]"); a.grid(alpha=0.3); a.legend(fontsize=7.5)
+    a.set_ylabel("OneWeb − Starlink log10 amplitude at 25 Hz [dex]"); a.grid(alpha=0.3)
+    a.set_ylim(-0.75, 0.4); a.legend(fontsize=7.5, loc="lower center", ncol=2)   # upper-right legend hid the 10-19 point
     a.set_title(f"Per night: Δ_amp = {r['delta']:+.3f}, t 95% [{r['t_lo']:+.2f}, {r['t_hi']:+.2f}]", fontsize=9.5)
     for k, (col, lab, j) in enumerate((("lpred", "log10 V_pred(10 km), transverse", 1), ("lam", "log10 airmass", 2))):
         a = ax[j]
