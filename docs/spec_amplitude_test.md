@@ -43,3 +43,45 @@ means the floor subtraction or selection biases A); primary with the 10–15 Hz 
 - Δ_amp t-interval contains 0 and excludes the fixed-in-Hz value → amplitude supports a swept component.
 - Δ_amp excludes 0 and contains the fixed-in-Hz or the unswept value → the 15–45 Hz wobble is not set by sweep speed.
 - β_am ≈ 1 and β_σ ≈ 5/3 (within Starlink) → the amplitude is atmospheric even if not swept.
+
+## RESULT (2026-12-11; `scripts/ztf_amplitude_test.py`, `data/ztf/amplitude_test.log`, `figures/ztf_amplitude_test.png`)
+Passes with an amplitude: Starlink 2022 174/187, OneWeb 14/20. Losses come from the frozen lattice mask: for OneWeb
+streaks at 75–80° to the pixel grid the folded line |sin θ|/dt (e.g. 928 Hz → ~24 Hz) lies in 15–45 Hz, so < 3 bins
+remain (minimum of 3 bins is an implementation detail not written in the spec). Primary nights: 5 of 7.
+
+**Primary:** Δ_amp = +0.145 dex, t 95% [−0.110, +0.400] (bootstrap [+0.015, +0.330]); swept 0 (p = 0.19), unswept
+atmosphere +0.177 (p = 0.75), fixed in Hz +0.325 (p = 0.12). **Inconclusive.** The three nights with ≥ 2 OneWeb
+passes (10-14, 10-15, 10-22) agree with the swept prediction to ≤ 0.04 dex; the two 1-pass nights do not.
+
+**Secondary (within-night, night FE, (night, satellite) cluster bootstrap SD):**
+
+| Sample | β_V (V_pred, swept 1) | β_am (airmass, 1) | β_σ (σ_px, 5/3) |
+|---|---|---|---|
+| all same-night (188 passes) | **+0.68 ± 0.11** | +0.86 ± 0.14 | +1.27 ± 0.24 |
+| Starlink 2022 only (174) | **+0.78 ± 0.12** | +0.94 ± 0.15 | +1.47 ± 0.22 |
+
+Fixed in Hz (0, 0, 0) and unswept atmosphere (0, 1, 5/3) are excluded on β_V (> 6 SD); swept (1, 1, 5/3) is within
+~2 SD. Airmass and seeing scaling match Kolmogorov (the review's exploratory claim is reproduced).
+**Sensitivity:** log A vs log SNR within Starlink +0.05 ± 0.05 (no floor/selection bias); band 10–45 Hz Δ_amp +0.177
+[−0.054, +0.409]; α = 5/3 Δ_amp +0.111 [−0.160, +0.382] — same conclusion.
+
+**Post hoc (exploratory; specifications chosen after seeing the secondary result):**
+- Pixel-fixed alternative (a pattern fixed along the streak also gives A ∝ pixel rate at fixed Hz): with V_pred and
+  log pixel rate together, β_V = +0.87 ± 0.20, rate −0.27 ± 0.23 (Starlink: +0.76 ± 0.21, +0.04 ± 0.29).
+- Splitting V_pred into the kernel and the wind part (log V_pred − log kernel, which no pixel effect can know):
+  kernel +0.59 ± 0.12, **wind part +0.87 ± 0.20** (Starlink +0.78 ± 0.17, +0.78 ± 0.21). Controls: log |w(10 km)|
+  (wind strength, a proxy for jet turbulence) −0.32 ± 0.53, uncorrelated with the wind part (r = −0.02); the unswept,
+  star-like transverse wind speed +0.04 ± 0.18. So the amplitude follows the *relative* speed |w − v_fp|⊥ of wind and
+  beam sweep, the specific frozen-flow signature.
+- Orientation (vibration along a fixed axis depends on the axis only, sweep also on the sign of motion vs wind):
+  detector-axis terms cos/sin 2θ_det null (+0.01 ± 0.02, +0.02 ± 0.03); sky-motion-axis term cos 2φ_sky
+  **+0.09 ± 0.03** (larger amplitude for N–S motion; plausibly RA-drive jitter on the equatorial mount, or a sweep
+  effect averaged over signs). With it, the wind part drops to +0.45 ± 0.29 (Starlink +0.46 ± 0.28), kernel stays
+  +0.53 ± 0.13.
+
+**Reading.** The knee speed V was the wrong statistic (the spectra have no knee). The amplitude at fixed frequency
+follows the swept-speed prediction within nights at ~6 SD (frozen secondary), with Kolmogorov airmass and seeing
+scaling, and is not explained by pixel rate. Whether the dependence is specifically frozen-flow sweep (the wind-
+interaction term) is ~4 SD without and ~1.5–2 SD with a sky-orientation term. Exploratory: the data were seen.
+**Confirmation:** pre-register this within-night amplitude regression (with the orientation terms) on unseen Starlink
+nights; no OneWeb needed (Starlink alone carries the within-night lever arm).
