@@ -1,4 +1,4 @@
-# Confirmation test: does the ZTF wobble amplitude follow the frozen-flow sweep? (pre-registered 2026-12-12)
+# Confirmation test: does the ZTF wobble amplitude follow the frozen-flow sweep? (pre-registered 2026-12-11)
 
 **Written and committed before any image, spectrum or crossing list of the test nights is seen.** Basis: the frozen
 exploratory amplitude test (`docs/spec_amplitude_test.md`) on the Oct/Nov 2022 same-night sample, and the synthetic
