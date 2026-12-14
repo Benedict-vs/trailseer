@@ -42,8 +42,10 @@ calibrated on one quadrant, then followed through every quadrant the streak cros
   the fitted band; within a night it follows the sweep geometry (elevation, angular rate) but not the ERA5-based
   wind prediction; and the spectra turn out to have no genuine knee (a featureless power law seen through the
   estimator), so the knee speed was the wrong statistic. In a frozen exploratory test, the wobble amplitude at fixed
-  frequency rises within nights with the predicted sweep speed and with airmass; whether that is frozen-flow sweep or
-  other pass geometry is being tested.
+  frequency rises within nights with the predicted sweep speed and with airmass. A pre-registered confirmation on 16
+  unseen nights (261 passes) did **not** confirm full frozen-flow sweep: the amplitude is atmospheric (airmass and
+  seeing scaling), but its dependence on the predicted sweep speed is partial (swept fraction ~0.4, 95% [0, 0.8];
+  `docs/prereg_amplitude_confirmation.md`).
 - **Corrections are part of the record.** A geometry bug in the predicted sweep speed (horizontal instead of
   line-of-sight-transverse velocity) was found by review and fixed in December 2026; the affected statistics were
   re-run and both versions are reported in `docs/`.

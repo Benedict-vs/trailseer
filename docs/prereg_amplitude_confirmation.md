@@ -69,3 +69,28 @@ take about a week. Changes:
 - **Expected precision:** with ~420 passes (the same-night yield of 0.57 passes per candidate, ~90% with an
   amplitude), SD(T) ≈ 0.40 × (0.160/0.133) × sqrt(188/420) ≈ 0.32, so swept (3.0) vs non-swept (~0.9) is separated by
   ~6.5 SD. Minimum to analyse (15 nights, 250 passes), statistic, decision rule and analysis code are unchanged.
+
+## RESULT (2026-12-14; `scripts/ztf_amplitude_confirmation.py`, `data/ztf/amplitude_confirmation.log`, `figures/ztf_amplitude_confirmation.png`)
+Data: 16 nights (first 16 in selection order), 322 passes fetched with one quadrant each (279 on IWR, 43 on the
+laptop; no overlap, all files complete); v2: 0 errors, 299 usable (cuts: SNR 7, shape 16, lit 0, edge 0); 38 quadrants
+without an amplitude (lattice/artefact masks); **261 passes with an amplitude on 16 nights** (minimum 250 / 15: met).
+Classes: inclined N 141, inclined S 103, polar N 12, polar S 5. ERA5: 51 hours from one CDS request.
+
+| Coefficient (night + class FE, night bootstrap 95%) | Value | swept | pixel-locked | unswept | fixed in Hz |
+|---|---|---|---|---|---|
+| β_rate | +0.36 [−0.07, +0.81] | 1 | 1 | 0 | 0 |
+| β_airmass | +1.39 [+0.82, +1.98] | 2 | 1 | 1 | 0 |
+| β_wind | +0.41 [−0.17, +0.85] | 1 | 0 | 0 | 0 |
+| β_σ | +0.80 [+0.09, +1.55] | 5/3 | 5/3 | 5/3 | 0 |
+| **T = β_am + β_wind** | **+1.80 [+0.90, +2.63]** | 3.00 | 0.85 | 0.97 | −0.07 |
+
+**Verdict (pre-registered rule): NOT CONFIRMED** (T < 1.9 and upper bound 2.63 < 3). Swept fraction
+F = 0.43 [−0.00, 0.82]. The interval excludes pure frozen-flow sweep (3.0) and the instrument (fixed in Hz); its lower
+edge touches the non-swept values (0.85–0.97). The realised precision is lower than planned (95% half-width ~0.87 vs
+~0.63 expected): fewer passes (261 vs ~420) and few polar passes (17), so less class leverage.
+
+Reading (no post-hoc analysis yet): the amplitude at fixed frequency scales with airmass (β_am 1.4, Kolmogorov 1 is
+inside) and with seeing, i.e. it is atmospheric, but the dependence on the sweep speed predicted for a 10 km frozen
+layer is weaker than full sweep: neither the rate nor the wind term is significant on its own. Together with the
+exploratory value (T = 2.24 on the seen sample), the data favour a partial dependence (F ~ 0.4–0.6) over either pure
+hypothesis; the pre-registered claim "the amplitude follows the frozen-flow sweep" is not confirmed.
