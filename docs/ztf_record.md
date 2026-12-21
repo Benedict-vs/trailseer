@@ -119,3 +119,17 @@ cited scripts promoted to `scripts/ztf_post_*.py`):
   assumed spectrum.
 - Use all available metadata (FITS headers) before building proxies.
 - An unswept control (stars) measured with the same instrument is the most informative single addition.
+
+## Added 2026-12-21: consistency scan (`docs/spec_consistency_scan.md`)
+- **The scan:** 7740 frozen-flow models, every model spectrum pushed through the real estimator, plus a
+  non-kernel-scaling term.
+- **Verdict (pre-specified): no plausible model acceptable.** The best has χ² = 17.3 against 15.5 (p = 0.03).
+- **Swept tilt alone:** excluded, χ² ≥ 107.
+- **Near-fitting models:** swept tilt plus 20–60% of the 25 Hz power in a non-scaling term that follows airmass¹ and
+  f⁻². Post hoc, the misfit is the night-level jet slope alone. With its OLS SE, 10 such models are acceptable.
+- **That fraction is the star test's prediction:** R_star ≈ 0.2–0.6 if the term is star-like.
+- **Bug found by the scan's validation:** the Monte Carlo generators `synth_P` and `sim_psd` produced 2× the nominal
+  PSD.
+  - Shape gate: unaffected, because it normalises in a band.
+  - Amplitude calibration (`ztf_amp_calibration.py`): the synthetic signal sat +0.3 dex higher relative to the white
+    floor. This is a constant that the fixed effects absorb. The calibration was not re-run.
