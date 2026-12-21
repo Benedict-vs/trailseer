@@ -35,7 +35,7 @@ Starlink (550 km, 7.6 km/s): ~28 m/s at 2 km, ~138 m/s at 10 km, 0 at ground. On
 
     f_c ≈ 0.3 · |V_wind(h) + V_ps(h)| / D
 
-Streak-perpendicular G-tilt PSD per layer: ∝ f^(−2/3) below f_c (flattened by outer scale L0), ∝ f^(−17/3) above.
+Streak-perpendicular G-tilt PSD per layer: ∝ f^(−2/3) below f_c (flattened by outer scale L0), ∝ f^(−11/3) above (G-tilt; Z-tilt would fall as f^(−17/3); `spectra.LayerShape` gives −3.66).
 
 **Inversion:**
 
