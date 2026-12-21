@@ -90,3 +90,47 @@ full-profile variant's total seeing must be ≤ 2.0″. The header stellar FWHM 
 - White noise must come out at its input level.
 
 Code: `scripts/ztf_consistency_scan.py` → `data/ztf/consistency_scan.log`, `figures/ztf_consistency_scan.png`.
+
+## RESULT (2026-12-21; `data/ztf/consistency_scan.log`, `data/ztf/consistency_scan_models.csv`, `figures/ztf_consistency_scan.png`)
+**Validation passed.**
+- White noise is returned at its input level (1.000).
+- For an f⁻² input, the exact response agrees with Monte Carlo to ≤ 0.015 dex over 10–150 Hz on 5 passes
+  (criterion 0.02).
+- The check also found that the older generators (`synth_P`, `sim_psd`) produce 2× the nominal PSD. This is a
+  constant factor; see `docs/ztf_record.md`.
+
+**Data:** 435 passes on 27 nights (the spec said 28; the two samples share no night but cover 27). Night bootstrap SD
+in parentheses: β_rate 0.54 (0.16), β_am 1.58 (0.21), β_wind 0.68 (0.22) at 15–45 Hz; β_rate 0.55 (0.20),
+β_am 1.46 (0.22) at 45–90 Hz; spectral index −1.81 (0.05) at 10–25 Hz and −2.24 (0.03) at 25–60 Hz; night-level
+jet slope +0.28 (0.16).
+
+**Models:** 7740 distinct models, 7192 with plausible seeing.
+
+**Verdict (pre-specified reading): R3. No plausible model is acceptable.**
+- Minimum χ² = 17.3 against the 15.5 threshold (p = 0.027). The best model is a single 10 km layer with L0 = 8 m,
+  plus a non-scaling term with γ = 1, α = 2 and F_N = 0.55.
+- **Swept tilt alone is strongly excluded:** the best plausible swept-only model has χ² = 107 (full HV-5/7,
+  L0 = 16 m). Swept-only models predict 45–90 Hz exponents of β_rate 1.3–1.7 and β_am 2.2–2.7; the data give 0.55
+  and 1.46.
+- **χ² against F_N:** 107 at F_N = 0, falling to 17–21 for F_N = 0.15–0.60 and rising steeply beyond 0.65. The
+  non-scaling term is best with airmass exponent γ = 1 and spectral index α = 2.
+
+**Post hoc (does not change the verdict):**
+- The remaining misfit sits in one statistic, the night-level jet slope. Every near-fitting model predicts −0.1 to 0
+  against +0.28 observed, a pull of +2.1.
+- Its SE in the rule is the night-bootstrap SD (0.16). An OLS fit to the night medians gives 0.27.
+- With 0.27, the minimum χ² is 11.4: 10 models are acceptable, all with F_N = 0.20–0.55, γ = 1, α = 1.5–2, single
+  6–10 km layers or HV-5/7, L0 = 4–32 m.
+- Without that statistic (7 stats, threshold 14.1), the minimum χ² is 5.1: 19 models are acceptable, with
+  F_N = 0.20–0.60.
+- The generic term has no wind dependence by construction. A wind-carried component would give the positive jet
+  slope, but it is not in the grid.
+
+**Reading:**
+- Formally R3, so centroid physics beyond G-tilt is the leading candidate.
+- In substance, the ZTF statistics are nearly described by swept frozen-flow tilt carrying about half of the 25 Hz
+  power, plus a term that does not scale with the sweep. That term follows airmass¹ and an f⁻² spectrum and carries
+  20–60% of the power. Its nature is unknown: unswept atmosphere, instrument, or a streak-specific centroid effect.
+- The night-level wind dependence is the one feature neither component reproduces.
+- **The star test measures this term directly.** Its prediction was added to `docs/prereg_crm_star_test.md` before
+  any CRM data.

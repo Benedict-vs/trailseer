@@ -91,3 +91,17 @@ With R_cm = S_cm(30–50′)/S_streak and R_star = S_star/S_streak:
   within-night pass SD is 0.16 dex.
 - **Tilt direction:** atmospheric tilt from a wind-carried layer is anisotropic (longitudinal/transverse PSD ratio
   0.9–5 above the knee). The field-802 cross-scan axis relative to the wind is computed from the headers and reported.
+
+## Addendum 1 (2026-12-21, before any CRM data): prediction from the consistency scan
+- **What the scan found** (`docs/spec_consistency_scan.md` RESULT): models that nearly fit the ZTF statistics need a
+  non-kernel-scaling term carrying F_N ≈ 0.20–0.60 of the 25 Hz streak power, best 0.35–0.55. The term follows
+  airmass¹ and an f⁻² spectrum.
+- **Why that maps straight onto R_star:** the term scales with airmass¹, the same exponent used to map the night's
+  streak level to the field-802 airmass.
+- **Prediction:**
+  - If the term is star-like (unswept atmosphere or instrument): **R_star ≈ 0.2–0.6**, outcome D (B at the top end).
+  - If the term is common to the whole field: R_cm carries it too.
+  - If the term is streak-specific (centroid physics of a moving source): R_star ≲ 0.1, outcome C.
+- **Small addition:** the swept layers themselves add their wind-only wobble to stars, about 1 dex below the streak
+  level in the analytic model.
+- This prediction does not change the decision rule above.

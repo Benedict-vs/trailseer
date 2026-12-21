@@ -261,10 +261,16 @@ def night_boot(ctx: dict, n_boot: int, rng) -> list[np.ndarray]:
 
 # ---------------------------------------------------------------- main
 def main() -> None:
-    ap = argparse.ArgumentParser(); ap.add_argument("--workers", type=int, default=8); ap.add_argument("--validate-only", action="store_true")
+    ap = argparse.ArgumentParser(); ap.add_argument("--workers", type=int, default=8); ap.add_argument("--validate-only", action="store_true"); ap.add_argument("--plot-only", action="store_true")
     a = ap.parse_args()
     warnings.simplefilter("ignore")
     rng = np.random.default_rng(SEED)
+    if a.plot_only:                     # redraw from the saved scan (consistency_scan_models.csv, consistency_scan_data.npz)
+        R = [{k: (v if k == "profile" else float(v)) for k, v in r.items()} for r in csv.DictReader(open(D / "consistency_scan_models.csv"))]
+        z = np.load(D / "consistency_scan_data.npz")
+        ok = [r for r in R if r["see_free"] <= SEE_FREE_MAX and r["see_total"] <= SEE_TOTAL_MAX]
+        plot(R, z["S"], z["C"], min(ok, key=lambda r: r["chi2"]), sorted([r for r in ok if r["F_N"] == 0], key=lambda r: r["chi2"]))
+        return
 
     P = add_geometry(load_passes())
     print(f"passes: {len(P)} ({sum(p['sample'] == 'expl' for p in P)} exploratory, {sum(p['sample'] == 'conf' for p in P)} confirmation), "
@@ -421,13 +427,18 @@ def main() -> None:
         for r in best:
             print(f"      {r['profile']:13s} L0 {r['L0']:4.0f} m, gamma {r['gamma']:.0f}, alpha {r['alpha']}, F_N {r['F_N']:.2f}: chi2 {r['chi2']:.1f}, "
                   f"seeing free {r['see_free']:.2f}\"; " + ", ".join(f"{nm} {r[nm]:+.2f}" for nm in STAT_NAMES))
-    plot(R, S_data, C, acc, sw0)
+    np.savez(D / "consistency_scan_data.npz", S=S_data, C=C)
+    sw0p = [r for r in sw0 if plaus(r)]
+    print(f"   best PLAUSIBLE swept-only: {sw0p[0]['profile']}, L0 {sw0p[0]['L0']:.0f} m, chi2 {sw0p[0]['chi2']:.1f}")
+    best_any = min([r for r in R if plaus(r)], key=lambda r: r['chi2'])
+    plot(R, S_data, C, best_any, sw0p)
 
 
-def plot(R: list[dict], S_data: np.ndarray, C: np.ndarray, acc: list[dict], sw0: list[dict]) -> None:
+def plot(R: list[dict], S_data: np.ndarray, C: np.ndarray, best_any: dict, sw0: list[dict]) -> None:
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
+    import matplotlib.ticker
     fig, ax = plt.subplots(1, 2, figsize=(13, 4.8))
     for gam, col in zip(GAMMAS, ("#1f77b4", "#ff7f0e", "#2ca02c")):
         y = [min([r["chi2"] for r in R if r["F_N"] == F and r["gamma"] == gam and r["see_free"] <= SEE_FREE_MAX
@@ -436,18 +447,20 @@ def plot(R: list[dict], S_data: np.ndarray, C: np.ndarray, acc: list[dict], sw0:
     ax[0].axhline(CHI2_OK, color="k", ls="--", lw=1, label="acceptance (95%, 8 dof)")
     ax[0].set_yscale("log"); ax[0].set_xlabel("fraction F_N of the 25 Hz power in the non-kernel-scaling term")
     ax[0].set_ylabel("minimum χ² over profile, L0, α (plausible seeing)")
-    ax[0].set_title("How much non-scaling power the ZTF statistics need"); ax[0].legend(fontsize=8, loc="upper right"); ax[0].grid(alpha=0.3)
+    ax[0].set_yticks([15, 20, 30, 50, 100, 200, 400]); ax[0].yaxis.set_major_formatter(matplotlib.ticker.FormatStrFormatter("%g"))
+    ax[0].yaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
+    ax[0].set_title("How much non-scaling power the ZTF statistics need"); ax[0].legend(fontsize=8, loc="upper center"); ax[0].grid(alpha=0.3)
     x = np.arange(len(STAT_NAMES)); s = np.sqrt(np.diag(C))
     ax[1].errorbar(x, S_data, yerr=1.96 * s, fmt="ks", capsize=3, label="data (95%, night bootstrap)", zorder=5)
     if sw0:
-        ax[1].plot(x - 0.15, [sw0[0][n] for n in STAT_NAMES], "v", color="#d62728", label=f"best swept-only: {sw0[0]['profile']}, L0 {sw0[0]['L0']:.0f} m")
-    if acc:
-        b = min(acc, key=lambda r: r["chi2"])
-        ax[1].plot(x + 0.15, [b[n] for n in STAT_NAMES], "o", color="#2ca02c",
-                   label=f"best acceptable: {b['profile']}, L0 {b['L0']:.0f} m, F_N {b['F_N']:.2f}, γ {b['gamma']:.0f}, α {b['alpha']}")
+        ax[1].plot(x - 0.15, [sw0[0][n] for n in STAT_NAMES], "v", color="#d62728",
+                   label=f"best plausible swept-only: {sw0[0]['profile']}, L0 {sw0[0]['L0']:.0f} m (χ² {sw0[0]['chi2']:.0f})")
+    b = best_any
+    ax[1].plot(x + 0.15, [b[n] for n in STAT_NAMES], "o", color="#2ca02c",
+               label=f"best plausible overall: {b['profile']}, L0 {b['L0']:.0f} m, F_N {b['F_N']:.2f}, γ {b['gamma']:.0f}, α {b['alpha']} (χ² {b['chi2']:.1f})")
     ax[1].set_xticks(x); ax[1].set_xticklabels(STAT_NAMES, rotation=30, ha="right", fontsize=8)
     ax[1].set_ylabel("statistic value"); ax[1].set_title("Statistics: data vs models"); ax[1].grid(alpha=0.3)
-    ax[1].legend(fontsize=7, loc="lower left")
+    ax[1].set_ylim(-3.8, 3.0); ax[1].legend(fontsize=7, loc="lower left")
     fig.suptitle("Forward-model consistency scan (post hoc), Starlink 2022, 435 passes, models through the real estimator", fontsize=10)
     fig.tight_layout()
     fig.savefig(ROOT / "figures/ztf_consistency_scan.png", dpi=150)
