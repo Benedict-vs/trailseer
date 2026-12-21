@@ -107,7 +107,9 @@ jet slope +0.28 (0.16).
 **Models:** 7740 distinct models, 7192 with plausible seeing.
 
 **Verdict (pre-specified reading): R3. No plausible model is acceptable.**
-- Minimum χ² = 17.3 against the 15.5 threshold (p = 0.027). The best model is a single 10 km layer with L0 = 8 m,
+- Minimum χ² = 17.3 against the 15.5 threshold. The label is marginal: the threshold ignores two opposite effects,
+  the covariance resting on only 27 nights and the minimisation over ~5 grid parameters (corrected same day:
+  no p-value quoted). The best model is a single 10 km layer with L0 = 8 m,
   plus a non-scaling term with γ = 1, α = 2 and F_N = 0.55.
 - **Swept tilt alone is strongly excluded:** the best plausible swept-only model has χ² = 107 (full HV-5/7,
   L0 = 16 m). Swept-only models predict 45–90 Hz exponents of β_rate 1.3–1.7 and β_am 2.2–2.7; the data give 0.55
@@ -128,9 +130,12 @@ jet slope +0.28 (0.16).
 
 **Reading:**
 - Formally R3, so centroid physics beyond G-tilt is the leading candidate.
-- In substance, the ZTF statistics are nearly described by swept frozen-flow tilt carrying about half of the 25 Hz
-  power, plus a term that does not scale with the sweep. That term follows airmass¹ and an f⁻² spectrum and carries
-  20–60% of the power. Its nature is unknown: unswept atmosphere, instrument, or a streak-specific centroid effect.
+- In substance (revised same day), the ZTF statistics are nearly described by swept frozen-flow tilt plus a term
+  that does not scale with the sweep. That term follows airmass¹ and roughly f⁻², and carries **at least ~20%** of the
+  25 Hz power.
+- The upper end is not constrained robustly. Above F_N ≈ 0.6 the misfit is driven by the 10–25 Hz spectral index,
+  which reflects forcing the term to be a pure power law, and by pooling in the already-seen exploratory half. On
+  the confirmation sample alone, β_rate and β_wind are each only ~1.6σ from zero. Its nature is unknown: unswept atmosphere, instrument, or a streak-specific centroid effect.
 - The night-level wind dependence is the one feature neither component reproduces.
 - **The star test measures this term directly.** Its prediction was added to `docs/prereg_crm_star_test.md` before
   any CRM data.

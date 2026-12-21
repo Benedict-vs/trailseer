@@ -123,11 +123,13 @@ cited scripts promoted to `scripts/ztf_post_*.py`):
 ## Added 2026-12-21: consistency scan (`docs/spec_consistency_scan.md`)
 - **The scan:** 7740 frozen-flow models, every model spectrum pushed through the real estimator, plus a
   non-kernel-scaling term.
-- **Verdict (pre-specified): no plausible model acceptable.** The best has χ² = 17.3 against 15.5 (p = 0.03).
+- **Verdict (pre-specified): no plausible model acceptable.** The best has χ² = 17.3 against 15.5; the label is
+  marginal.
 - **Swept tilt alone:** excluded, χ² ≥ 107.
-- **Near-fitting models:** swept tilt plus 20–60% of the 25 Hz power in a non-scaling term that follows airmass¹ and
-  f⁻². Post hoc, the misfit is the night-level jet slope alone. With its OLS SE, 10 such models are acceptable.
-- **That fraction is the star test's prediction:** R_star ≈ 0.2–0.6 if the term is star-like.
+- **Near-fitting models:** swept tilt plus a non-scaling term that follows airmass¹ and ~f⁻² and carries at least
+  ~20% of the 25 Hz power. The upper end is not robust. Post hoc, the misfit is the night-level jet slope alone. With
+  its OLS SE, 10 such models are acceptable.
+- **That fraction is the star test's prediction:** R_star ≳ 0.2 if the term is star-like (prereg addendum 2).
 - **Bug found by the scan's validation:** the Monte Carlo generators `synth_P` and `sim_psd` produced 2× the nominal
   PSD.
   - Shape gate: unaffected, because it normalises in a band.

@@ -105,3 +105,36 @@ With R_cm = S_cm(30–50′)/S_streak and R_star = S_star/S_streak:
 - **Small addition:** the swept layers themselves add their wind-only wobble to stars, about 1 dex below the streak
   level in the analytic model.
 - This prediction does not change the decision rule above.
+
+## Addendum 2 (2026-12-21, same day, before any CRM data): alignment fix and revised prediction
+**1. Geometric time lag between stars (corrects the measurement section).**
+- In continuous readout a tracked star sits on fixed physical pixels. The charge in output row n passed the star
+  y₀ rows earlier, where y₀ is the star's distance along the scroll axis from the serial register. Fig. 2 of the
+  paper notes that each trail starts at the source's CCD position.
+- Two stars in one quadrant are therefore sampled by the same row clock but offset in time by Δy₀ rows. At 25 Hz the
+  phase wraps every ~12 rows.
+- Unaligned, the real part of the cross-spectrum averages towards zero even for pure telescope shake, and R_cm would
+  be biased to ≈ 0.
+
+Changes:
+1. **Common physical time axis.** Before any cross-spectrum, each star series is put on it by shifting it by its y₀.
+   This is exact in rows; no clock-rate value is needed if the clock is uniform. y₀ is measured to ±0.5 row from the
+   trail start in the run's first image (or from WCS and the register position).
+2. **Stitching.** The 10 s images of a run are stitched into one continuous series per star, because lags reach
+   ~3080 rows. Gaps or rows of unknown time are reported; segments containing them are dropped.
+3. **Lag analysis:** the secondary time-lag analysis is done relative to the geometric lag.
+4. **Positive control, required before the decision is read:**
+   - Inject a common motion (f⁻², 25 Hz level = S_streak) into all star series at the correct geometric lags, i.e.
+     simultaneous in physical time. Run the full pipeline.
+   - R_cm must be recovered within 10%.
+   - A second injection with random lags must give R_cm ≈ 0.
+   - If either fails, the pipeline is fixed before any data spectrum is examined.
+5. **Added to the conditions on receipt:** which end of the quadrant holds the serial register (sign of the lag),
+   and that consecutive images are contiguous in rows.
+
+**2. Revised scan prediction (replaces the R_star range in addendum 1).**
+- The lower end is robust: swept tilt alone gives χ² ≥ 107.
+- The upper end is not. Above F_N ≈ 0.6 the misfit is dominated by the 10–25 Hz spectral index (+4 to +8σ). That
+  comes from forcing the non-scaling term to be a pure power law, and from pooling the already-seen exploratory half.
+- **Prediction if the term is star-like: R_star ≳ 0.2**, outcome D or B. If it is streak-specific: R_star ≲ 0.1
+  (outcome C).
