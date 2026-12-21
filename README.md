@@ -44,14 +44,19 @@ calibrated on one quadrant, then followed through every quadrant the streak cros
   estimator), so the knee speed was the wrong statistic. In a frozen exploratory test, the wobble amplitude at fixed
   frequency rises within nights with the predicted sweep speed and with airmass. A pre-registered confirmation on 16
   unseen nights (261 passes) did **not** confirm full frozen-flow sweep: the amplitude scales with airmass like
-  atmospheric turbulence, but with the predicted sweep speed only as V^0.4 (95% [0.0, 0.7]; full sweep: V^1), and the
-  verdict is close to the decision boundary (`docs/prereg_amplitude_confirmation.md`, incl. an independent review).
+  atmospheric turbulence, but depends on the predicted sweep speed much more weakly than a swept layer with the
+  observed spectrum would, and the verdict is close to the decision boundary
+  (`docs/prereg_amplitude_confirmation.md`, incl. an independent review). Post-hoc checks also disfavour turbulence
+  simply carried past by the wind, and no frozen-flow tilt model tried reproduces all statistics at once.
+- **The ZTF pilot is frozen** (December 2026): [`docs/ztf_record.md`](docs/ztf_record.md) lists every test, its
+  pre-registration status and result, the post-hoc findings, and what the data do and do not establish. ZTF cannot
+  deliver a C_n²(h) profile (one usable half-decade in frequency, no choice of passes).
 - **Corrections are part of the record.** A geometry bug in the predicted sweep speed (horizontal instead of
   line-of-sight-transverse velocity) was found by review and fixed in December 2026; the affected statistics were
   re-run and both versions are reported in `docs/`.
-- **Next:** model-free spectral statistics with signal-to-noise and bandwidth matched by design, high-rate star data
-  from the instrument as an unswept control, and a small-aperture telescope where the layer knees move far above
-  mount vibration.
+- **Next:** a pre-registered star test on ZTF continuous-readout data, if the data can be obtained
+  ([`docs/prereg_crm_star_test.md`](docs/prereg_crm_star_test.md)); a forward-model consistency scan on the cached
+  data; and, for the method itself, a 20–30 cm telescope with a simultaneous star as the unswept control.
 
 The analyses were pre-registered (`docs/prereg_*.md`, committed before each run); post-hoc checks are labelled as such,
 and errors found later are recorded rather than removed.

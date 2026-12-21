@@ -1,0 +1,121 @@
+# ZTF pilot: frozen record (2026-12-21)
+
+The ZTF archive pilot ran from 24 November to 21 December 2026. This file freezes what was done and found.
+**No further ZTF streak regressions are planned.** Two items remain open:
+- the star test on continuous-readout data, pre-registered in `docs/prereg_crm_star_test.md`, waiting for data;
+- one post-hoc forward-model consistency scan on the cached data (`docs/spec_consistency_scan.md`).
+
+Pre-registered texts in other files are not edited. Corrections and later findings are appended there with dates.
+
+## Question and design
+- **Question:** is the cross-track wobble of LEO satellite streaks set by the satellite's sweep through frozen
+  turbulent layers? If it is, the wobble spectrum encodes C_n²(h) and the jet-level wind.
+- **Predictions:**
+  - Frozen layer at height h: the wobble scales with the sweep speed V = |w − v_fp(h)|, taken transverse to the line
+    of sight.
+  - Kernel: ω·h/sin el.
+  - Star-like (unswept) atmosphere, instrument and pixel-locked artefacts each predict a different scaling.
+- **ZTF:**
+  - 1.24 m aperture (annular, ε = 0.47), 1.01″/px.
+  - Starlink (~550 km) and OneWeb (~1200 km) streaks.
+  - Time sampling 0.3–0.6 ms per pixel.
+  - Usable band about 10–150 Hz.
+
+## Data and pipeline
+- **Samples (passes / quadrants analysed):**
+  - Starlink 2019–21: 41 / 154 (stitched).
+  - OneWeb 2022: 37 usable (v1), 20 usable (v2).
+  - Starlink 2022 same-night: 187 / 630.
+  - Confirmation (16 unseen nights of 2022): 322 fetched, 261 with an amplitude.
+- **Pipeline (`pipeline.py`, `quality.py`; v2 frozen 2026-12-03):**
+  - SGP4 track; per-bin cross-track template/Gaussian fit; trim to the lit run; cubic detrend; Welch PSD.
+  - Empirical white floor; analytic pixel-lattice mask; along-track transfer correction.
+- **Injection at real geometry:** a swept signal with b = 1 is recovered as 0.86; one fixed in Hz as −0.06
+  (`docs/prereg_pipeline_v2.md`).
+
+## Tests in order
+"Pre-reg." means the statistic and decision rule were committed before the data were analysed.
+
+| Date | Test (doc / script) | Pre-reg. | Primary result | Verdict / note |
+|---|---|---|---|---|
+| 11-24 | Discovery: knee speed V vs kernel, 14 frames (`ztf_scaling_test.py`) | no | slope −0.17 ± 0.63 | uninformative |
+| 11-24 | Same-night pairs, LOW−HIGH (`ztf_pairs_test.py`) | yes | b = 1.33 ± 0.50 | formal PASS; a duplicated image; without it 0.96 ± 0.52 |
+| 11-25 | Orientation split, replication on 30 frames (`ztf_orientation.py`) | yes | −0.05 dex, p = 0.32 | earlier split not replicated |
+| 11-25 | Stitched T1, knee V vs kernel, 30 passes (`ztf_stitched_test.py`) | yes | b = 0.04 ± 0.30 | FAIL; outlier-driven (0.38 ± 0.32 without it) |
+| 12-03 | OneWeb vs Starlink knee V (`prereg_oneweb_test.md`) | yes | b = 0.60, 95% [0.44, 0.98] | inconclusive; v2: 0.54 [0.34, 0.85] |
+| 12-07 | Same-night Starlink control (`prereg_samenight_starlink.md`) | yes | Δ = +0.077 [−0.05, +0.18] | between hypotheses; after the kernel fix +0.035, t 95% [−0.15, +0.22] |
+| 12-10 | Spectral shape gate (`ztf_shape_gate.py`) | no | stacks = featureless f⁻² through the estimator to 0.04 dex rms (10–150 Hz) | no knee: the knee speed was the wrong statistic |
+| 12-11 | Amplitude at 25 Hz, OneWeb − Starlink (`spec_amplitude_test.md`) | yes | Δ_amp = +0.145, t 95% [−0.11, +0.40] | inconclusive; frozen secondary: within-night β_V = 0.68–0.78 |
+| 12-14 | Confirmation, 16 unseen nights (`prereg_amplitude_confirmation.md`) | yes | T = β_am + β_wind = 1.80 [0.90, 2.63] | NOT CONFIRMED (swept 3.0 outside; rule knife-edge) |
+
+The earlier tests used a kernel built on the horizontal piercing-point velocity. The correction to the
+line-of-sight-transverse component (2026-12-10) changed the same-night statistics; both versions are reported in the
+respective docs.
+
+## Post-hoc findings
+These are all exploratory. Scripts named here are committed; the numbers were re-run by us.
+
+**Confirmation sample, reparametrised** (fresh-context review, 2026-12-14; `prereg_amplitude_confirmation.md`):
+- Sweep-speed exponent of the 25 Hz amplitude: 0.40, 95% [−0.02, 0.71]. Full sweep under an f⁻² spectrum: 1.
+- Airmass exponent at fixed V: 1.04 [0.74, 1.34].
+- Rate and airmass correlate at −0.89 within nights.
+- Dropping one night (2022-09-19) moves T to 2.02.
+
+**Whole project** (fresh-context review 3, 2026-12-21; report and scripts in `data/reviews/review3_2026-12-21/`,
+cited scripts promoted to `scripts/ztf_post_*.py`):
+1. **The swept benchmark is model-dependent** (`ztf_post_outer_scale.py`).
+   - The confirmation's swept T = 3 assumed a pure f⁻² law.
+   - The analytic G-tilt model gives T from about 1.3 to 3.5. This depends on the outer scale L0 (2–25 m; the code
+     used 25 m at every height) and on the layer height.
+   - Every swept model tried has β_rate ≈ (local spectral index − 1). The data's index in 15–90 Hz is ≈ 2, which
+     needs β_rate ≈ 1. Measured: 0.36 ± 0.22 (15–45 Hz) and 0.30 ± 0.29 (45–90 Hz) (`ztf_post_band_exponents.py`).
+     So no single swept profile matches both the spectral shape and the sweep dependence.
+2. **Wind-carried (unswept) frozen tilt is disfavoured** (`ztf_post_night_level.py`).
+   - The night medians of log A − log airmass (22 nights, jet 13–62 m/s) rise with log jet speed with slope +0.28:
+     OLS SE 0.27, night bootstrap SD 0.15, Spearman p = 0.21.
+   - Wind-carried tilt in the analytic model predicts +2.3 to +3.0; swept predicts −0.1 to −0.2.
+   - Its predicted level is 1.1–1.5 dex below the data for HV-5/7-like strengths. Matching it would need
+     free-atmosphere seeing of 3–5″.
+   - Caveat: this rests on the analytic model, which does not reproduce the measured spectral shape. Any wind-carried
+     layer with an f⁻² band still predicts slope ≈ 1. That is 2.6 SD (OLS) to 4.7 SD (bootstrap) above +0.28, if
+     the jet speed is the layer's speed.
+3. **FITS-header covariates** (`ztf_post_header_covariates.py`).
+   - The amplitude rises with the header's stellar SEEING: within nights +0.88 ± 0.21 (pooled 435 passes), between
+     nights slope +1.55 (Spearman 0.53, p = 0.01).
+   - It does not rise with outside wind speed: within nights +0.11 ± 0.17. So there is no sign of telescope wind shake.
+   - With σ_px also in the regression the SEEING coefficient drops to 0.40 ± 0.20. PSF width and seeing are entangled,
+     so this does not separate tilt from width-dependent centroid effects.
+4. **Floor and high band.**
+   - The empirical white floor is 2.4–3.1× the photon/read-noise control; this is unexplained.
+   - Above 90 Hz the sweep exponent turns negative (−0.71 ± 0.26). This is consistent with a floor error that depends
+     on the sampling interval.
+5. **A documentation error, now fixed:** `HANDOFF.md` gave f^(−17/3) above the knee, which is the Z-tilt law. G-tilt
+   falls as f^(−11/3), which the code already used.
+
+## What the ZTF data establish, and how firmly
+- **Established (pre-registered, replicated across samples):**
+  - The wobble is measured at high S/N and repeats to ~0.12–0.15 dex per pass.
+  - A source fixed in Hz alone and a pixel-rate-locked artefact are excluded.
+- **Supported (moderate, partly post hoc):**
+  - The 25 Hz amplitude scales with airmass with exponent ≈ 1 at fixed sweep speed.
+  - It tracks the header seeing.
+  - It shows no outside-wind dependence.
+  - So it behaves like an atmospheric quantity.
+- **Not established:** that the wobble is generated by the sweep.
+  - Its dependence on sweep speed is 0.3–0.6 in every design, against ~1 for a swept layer with the observed
+    spectrum.
+  - Full sweep is disfavoured at ~2.5–3σ on unseen data.
+  - Unswept is not excluded on that statistic alone, but is disfavoured by the night-level wind test.
+  - No frozen-flow tilt model tried reproduces all statistics at once.
+- **Not possible with ZTF:**
+  - A C_n²(h) profile. There is one usable half-decade (15–60 Hz), little kernel diversity, and passes cannot be
+    chosen.
+  - More nights of this geometry do not break the rate–airmass degeneracy.
+
+## Lessons for the next stage
+- Validate the forward model before testing data against it. The founding plan put simulation first and ZTF last;
+  the pilot reversed that order.
+- Derive hypothesis benchmarks over the plausible model range (L0, layer height, wind direction), not from one
+  assumed spectrum.
+- Use all available metadata (FITS headers) before building proxies.
+- An unswept control (stars) measured with the same instrument is the most informative single addition.
