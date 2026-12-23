@@ -45,3 +45,22 @@ confirmation test. Ranges cover HV-5/7 and single layers at 6, 10 and 14 km.
    - *not swept* if its 95% lower bound is > −0.75 **and** the median colour is < −0.9;
    - *unclear* otherwise.
 4. Reported in any case: all exponents in the three bands, colour, rms, and the C_n² scale implied by the level.
+
+## RESULT as specified (2026-12-24, `data/ztf/flicker_check_v1.log`)
+435 passes, 27 nights. Rule 1 met (net/floor 5.1, control/net 0.12, 85% of passes positive). **Rule 2 not met:** airmass
+exponent at 5–15 Hz +1.44 [−0.43, +3.18], which contains 0. By the rule: not shown to be atmospheric.
+
+## Amendment 1 (2026-12-24, AFTER seeing the result above, before the re-run)
+**Fault found:** in 139 of 928 quadrants the 5–15 Hz net power is negative. Their on-streak power is normal (1.3e-5 /Hz, as
+in the others), but the control strips beside the streak carry 50 times more (6e-5 against 1.3e-6), i.e. bright stars.
+Subtracting them destroys the value, and dropping negative values biases what is left (only 294 of 435 passes remain).
+
+**Repair, using only information from beside the streak:**
+1. All spectra use the median over the Welch segments instead of the mean (`scipy` bias-corrected), so a star in one 0.2 s
+   segment does not dominate. Applied to streak, control and noise response alike.
+2. The control is the lower of the two strips at each frequency.
+3. Quadrants are dropped if the control power at 5–45 Hz exceeds 1.2e-6 /Hz (20% of the typical flicker at 15–45 Hz). This
+   cut does not use the streak's own flicker.
+
+Bands, exponents, reading rules 1–3 and thresholds are unchanged. Because this was written after a first look, a positive
+outcome counts as exploratory and needs confirmation on other passes.

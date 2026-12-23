@@ -9,15 +9,22 @@ from astropy.io import fits
 from astropy.time import Time
 from astropy.utils import iers
 from scipy.ndimage import map_coordinates, median_filter
+from scipy.signal import welch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts")]
-from trailseer import pipeline, quality as Q, spectra, stitch, streak  # noqa: E402
+from trailseer import pipeline, stitch, streak  # noqa: E402
 
 iers.conf.auto_download = False; iers.conf.auto_max_age = None
 HALF, SKY, OFF, TRIM = 6, (10, 20), 28, 40
 SETS = (("v2_quadrants_starlink2022.csv", ["manifest_starlink2022.csv"]),
         ("v2_quadrants_starlink2022c.csv", ["manifest_starlink2022c.csv", "manifest_starlink2022c_iwr.csv"]))
+
+
+def psd(y: np.ndarray, dt: float, seg_s: float) -> tuple[np.ndarray, np.ndarray, int]:
+    """As spectra.psd, but the median over segments (amendment 1: robust against a star in one segment)."""
+    n = int(round(seg_s / dt)); f, P = welch(y, fs=1 / dt, nperseg=n, detrend="linear", average="median")
+    return f[1:], P[1:], 0
 
 
 def clip(y: np.ndarray) -> tuple[np.ndarray, int]:
@@ -53,14 +60,14 @@ def quadrant(row: dict) -> dict:
         F, nclip = clip((B[:, on] - sky[:, None]).sum(1))
         t = np.arange(len(F)) * fs.dt; tr = np.polyval(np.polyfit(t - t.mean(), F, 3), t - t.mean())
         if (tr <= 0).any(): raise ValueError("trend not positive")
-        f, P, _ = spectra.psd(F / tr - 1, fs.dt, pipeline.SEG_S)
+        f, P, _ = psd(F / tr - 1, fs.dt, pipeline.SEG_S)
         Po = []
         for sg in (-1, 1):
             m = np.abs(p - sg * OFF) <= HALF
-            Po.append(spectra.psd(clip(B[:, m].sum(1) - median_filter(B[:, m].sum(1), 101, mode="nearest"))[0] / tr, fs.dt, pipeline.SEG_S)[1])
-        _, Pn, _ = spectra.psd(N[:, on].sum(1), fs.dt, pipeline.SEG_S)
+            Po.append(psd(clip(B[:, m].sum(1) - median_filter(B[:, m].sum(1), 101, mode="nearest"))[0] / tr, fs.dt, pipeline.SEG_S)[1])
+        _, Pn, _ = psd(N[:, on].sum(1), fs.dt, pipeline.SEG_S)
         phot = 2 * fs.dt * np.mean((tr * gain + on.sum() * (sky * gain + rn ** 2)) / (tr * gain) ** 2)
-        out.update(f=f, P=P, Poff=np.mean(Po, 0), Pn=Pn, dt=fs.dt, sigma_px=fs.sigma_px, angle=fs.angle_deg, n=len(F), nclip=nclip,
+        out.update(f=f, P=P, Poff2=np.array(Po), Pn=Pn, dt=fs.dt, sigma_px=fs.sigma_px, angle=fs.angle_deg, n=len(F), nclip=nclip,
                    phot=phot, dangle=g.angle_deg - fs.angle_deg, flux=(F / tr - 1).astype(np.float32), wob=fs.y.astype(np.float32), offset=int(i0),
                    trend_range=float(tr.max() / tr.min()), counts=float(np.median(tr) * gain), sky_e=float(np.median(sky) * gain))
     except Exception as e:
