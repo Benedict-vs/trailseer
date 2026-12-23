@@ -89,7 +89,11 @@ outcome counts as exploratory and needs confirmation on other passes.
   strength correlate at r = 0.55 (299 passes); night medians at r = 0.70 (20 nights, p = 6e-4).
 - **Not artefacts found:** apertures of ±4 and ±9 px change the flicker by < 0.01 dex; flux and position are nearly
   incoherent (0.067 against ~0.050 for unrelated series); the correlation holds for bright and faint halves (0.60, 0.50).
-- **Reading:** most of the wobble is atmospheric in origin but is not described by swept G-tilt of the air that causes the
-  flicker. Either the fitted streak position responds to more than tilt (image-shape changes at D/r0 ~ 10), or the tilt
-  model's level is wrong. Both can be decided by a wave-optics simulation, which the flicker now calibrates.
+- **Does the unexplained part follow the same air?** Within nights, d log wobble / d log flicker = 0.48 [0.36, 0.60], or
+  0.77 [0.59, 1.01] after correcting for measurement noise (reliability of the flicker 0.63, from the scatter between
+  quadrants of a pass). If only the swept share followed the flicker, it would be about that share (0.14–0.47). So part of
+  the unexplained wobble probably follows the same air. Suggestive: the noise correction may be too strong.
+- **Reading:** swept G-tilt of the air that causes the flicker is not enough. Candidates: the fitted streak position responds
+  to more than tilt (image-shape changes at D/r0 ~ 10), the tilt model's level is wrong, or a second source is present. The
+  first two can be decided by a wave-optics simulation, which the flicker now calibrates.
 - **Depends on:** weak-scintillation theory, the tilt model's absolute level, and the assumed profile shapes.
