@@ -157,3 +157,11 @@ before any correlation was seen, but it was not pre-registered in a commit.
   - The injection tests the correlation step, not the absolute timing.
 - **Reading:** at most about a fifth of the wobble power is telescope shake or dome air. This disfavours the instrument as
   the main source, and leaves it at most the lower end of the ≥ ~20% non-scaling term found by the consistency scan.
+
+## Added 2026-12-24: brightness flicker (`docs/spec_flicker_check.md`)
+- As first specified, the flicker was detectable but not shown to be atmospheric. The star control was faulty (bright stars
+  beside the streak). After a dated repair with unchanged rules it is atmospheric (airmass exponent +2.5 to +2.7), with a
+  spectrum close to swept high-altitude air. The formal sweep reading is "unclear". Exploratory.
+- On the same passes, the turbulence seen in the flicker accounts for only about a third (0.14–0.47) of the wobble power
+  through swept tilt, although flicker and wobble strength are correlated (r = 0.55 within nights).
+- This is independent support for the scan's result that swept tilt alone does not describe the wobble.
