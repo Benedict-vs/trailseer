@@ -14,6 +14,7 @@ from trailseer.scintillation import LayerFlux  # noqa: E402
 warnings.simplefilter("ignore")
 BANDS = {"5-15": (5., 15.), "15-45": (15., 45.), "45-90": (45., 90.)}
 SEED, NB = 20261224, 2000
+CTRL_MAX = 1.2e-6      # /Hz, amendment 1
 
 
 def bands(r: dict) -> dict:
@@ -22,13 +23,13 @@ def bands(r: dict) -> dict:
     sh = r["Pn"] / np.median(r["Pn"][w])
     from scipy.ndimage import median_filter
     sh = median_filter(sh, 21, mode="nearest"); sh /= np.median(sh[w])
-    W, Wo = np.median(r["P"][w]), np.median(r["Poff"][w])
-    ctrl = r["Poff"] - Wo * sh; net = r["P"] - W * sh - ctrl
+    W = np.median(r["P"][w])
+    ctrl = np.min([q - np.median(q[w]) * sh for q in r["Poff2"]], axis=0); net = r["P"] - W * sh - ctrl
     H = spectra.transfer_along_track(f, dt, r["sigma_px"]); out = dict(W=W, W_phot=W / r["phot"], net=net / H, f=f, lat=lat)
     for b, (lo, hi) in BANDS.items():
         m = lat & (f >= lo - .01) & (f <= hi + .01); v = np.mean(net[m] / H[m]) if m.sum() >= 2 else np.nan
         out[b] = np.log10(v) if v > 0 else (np.nan if m.sum() < 2 else -np.inf)
-    m = lat & (f >= 5) & (f <= 45); out["snr"] = np.median(net[m]) / W; out["ctrl"] = np.median(ctrl[m]) / np.median(net[m])
+    m = lat & (f >= 5) & (f <= 45); out["snr"] = np.median(net[m]) / W; out["ctrl"] = np.median(ctrl[m]) / np.median(net[m]); out["ctrl_abs"] = np.median(ctrl[m])
     m = (f >= 5) & (f <= 150); out["rms"] = np.sqrt(max(np.sum((net / H)[m]) * (f[1] - f[0]), 0))
     return out
 
@@ -38,13 +39,14 @@ def main() -> None:
     P = {p["pass_id"]: p for p in CS.add_geometry(CS.load_passes())}
     by = defaultdict(list)
     for r in R:
-        if r["pass_id"] in P: by[r["pass_id"]].append((r, bands(r)))
+        b = bands(r)
+        if r["pass_id"] in P and b["ctrl_abs"] <= CTRL_MAX: by[r["pass_id"]].append((r, b))
     L = []
     for pid, q in by.items():
         p = P[pid]; d = {b: np.array([x[1][b] for x in q]) for b in BANDS}
         d = {b: (np.mean(v[np.isfinite(v)]) if np.isfinite(v).any() else np.nan) for b, v in d.items()}
         L.append(dict(p=p, **d, neg=any(np.isneginf(x[1]["15-45"]) for x in q), **{k: np.median([x[1][k] for x in q]) for k in ("snr", "ctrl", "rms", "W_phot")}))
-    print(f"{len(R)} quadrants, {len(L)} passes, {len({l['p']['night'] for l in L})} nights")
+    print(f"{len(R)} quadrants, {sum(map(len, by.values()))} after the control cut, {len(L)} passes, {len({l['p']['night'] for l in L})} nights")
     A = lambda k: np.array([l[k] for l in L])
     pos = np.isfinite(A("15-45")).mean()
     print(f"1. net/floor (5-45 Hz): median {np.median(A('snr')):.1f} [10-90%: {np.percentile(A('snr'), 10):.2f}, {np.percentile(A('snr'), 90):.0f}]; control/net median {np.median(A('ctrl')):+.3f}; "
