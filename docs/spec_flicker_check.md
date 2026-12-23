@@ -64,3 +64,32 @@ Subtracting them destroys the value, and dropping negative values biases what is
 
 Bands, exponents, reading rules 1–3 and thresholds are unchanged. Because this was written after a first look, a positive
 outcome counts as exploratory and needs confirmation on other passes.
+
+## RESULT after amendment 1 (2026-12-24; `data/ztf/flicker_check.log`, `figures/ztf_flicker.png`) — exploratory
+585 of 928 quadrants pass the control cut: 299 passes, 26 nights.
+
+| Rule | Result | Outcome |
+|---|---|---|
+| 1. Detectable | net/floor 7.7, control/net 0.05, 100% of passes positive; flicker rms 2.0% (5–150 Hz) | met |
+| 2. Atmospheric | airmass exponent 5–15 Hz +2.52 [+1.62, +3.35]; 15–45 Hz +2.70 [+2.14, +3.21] | met |
+| 3. Swept | rate exponent 5–15 Hz −0.09 [−0.85, +0.60]; median colour −0.62 [−0.66, −0.58] | **unclear**: colour on the swept side of −0.9, rate exponent undecided |
+
+- **Spectral shape** (not a pre-set rule): the stacked spectrum is close to the swept models (rms misfit 0.11–0.13 dex over
+  5–100 Hz) and far from wind-only models (0.39–0.46 dex). It falls somewhat faster than the swept models above 30 Hz. A
+  bump at 80 Hz is not explained.
+- **Level:** the free-atmosphere seeing needed is 0.38″ (HV-5/7 shape), a plausible value.
+
+## Post hoc: flicker against wobble on the same passes (`ztf_flicker_vs_wobble.py`, `ztf_flicker_robustness.py`)
+- **Share of the wobble explained.** The flicker fixes the strength of the high-altitude turbulence. The swept-tilt model
+  then gives 0.32 of the observed 25 Hz wobble power for HV-5/7 with L0 = 8 m, and 0.14–0.47 over all profiles (single
+  layers at 4–16 km, HV-5/7; L0 = 4–25 m). Swept tilt from the air seen in the flicker is too weak by a factor of 2–7.
+- **Low layers do not fill the gap.** The missing part would need 3.4–3.9″ of seeing from a layer at 1 km, more than the
+  measured image size allows. From 2–3 km it would by itself produce about all of the observed flicker (95–127%).
+- **The two are linked.** Within nights, after removing geometry, class, brightness and star level, flicker and wobble
+  strength correlate at r = 0.55 (299 passes); night medians at r = 0.70 (20 nights, p = 6e-4).
+- **Not artefacts found:** apertures of ±4 and ±9 px change the flicker by < 0.01 dex; flux and position are nearly
+  incoherent (0.067 against ~0.050 for unrelated series); the correlation holds for bright and faint halves (0.60, 0.50).
+- **Reading:** most of the wobble is atmospheric in origin but is not described by swept G-tilt of the air that causes the
+  flicker. Either the fitted streak position responds to more than tilt (image-shape changes at D/r0 ~ 10), or the tilt
+  model's level is wrong. Both can be decided by a wave-optics simulation, which the flicker now calibrates.
+- **Depends on:** weak-scintillation theory, the tilt model's absolute level, and the assumed profile shapes.
