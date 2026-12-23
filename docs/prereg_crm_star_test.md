@@ -138,3 +138,11 @@ Changes:
   comes from forcing the non-scaling term to be a pure power law, and from pooling the already-seen exploratory half.
 - **Prediction if the term is star-like: R_star ≳ 0.2**, outcome D or B. If it is streak-specific: R_star ≲ 0.1
   (outcome C).
+
+## Addendum 3 (2026-12-24, before any CRM data): expectation for R_cm from simultaneous satellites
+- Eight ZTF exposures with two satellites crossing at the same time show no common motion. The common share of the
+  5–45 Hz wobble power is ≲ 0.2 (95%); see `docs/ztf_record.md`, section of 2026-12-24. Two of the eight are from
+  2022-10-14, the night of the field-802 runs.
+- **Expectation: R_cm ≲ 0.2**, so outcome A (R_cm ≥ 0.5) is now unlikely. The open question is mainly B/D against C.
+- North–south-only motion is weakly constrained by the satellites, so R_cm stays in the test. The decision rule is
+  unchanged.

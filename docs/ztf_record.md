@@ -135,3 +135,25 @@ cited scripts promoted to `scripts/ztf_post_*.py`):
   - Shape gate: unaffected, because it normalises in a band.
   - Amplitude calibration (`ztf_amp_calibration.py`): the synthetic signal sat +0.3 dex higher relative to the white
     floor. This is a constant that the fixed effects absorb. The calibration was not re-run.
+
+## Added 2026-12-24: two satellites at the same time (`scripts/ztf_simul_build.py`, `scripts/ztf_simul_common_motion.py`)
+Suggested by Benedict's question whether telescope movement could be read off a streak. Exploratory. The method was fixed
+before any correlation was seen, but it was not pre-registered in a commit.
+- **Idea:** telescope shake, and air within tens of metres of the telescope, moves both streaks together. Higher air does
+  not, because the streaks are far apart on the sky.
+- **Data:** 8 exposures (5 nights in 2022) with two satellites overlapping by 1.0–7.1 s; 54 quadrant series from the cached
+  v2 analysis, put on absolute time with SGP4.
+- **Statistic:** cross-correlation of the two wobble series (5–45 Hz, whitened, projected on the sky). It is maximised over
+  a time offset of ±1.5 s, because orbit timing errors reach ~0.5 s per satellite. It is compared with unrelated streaks in
+  the same geometry and with injected common motion.
+- **Result: no common motion found.** Combined p = 0.69. A common share F of the wobble power, equal in all exposures, is
+  rejected at F = 0.25 (P = 0.009) and at 0.30 and above (P < 0.001); F = 0.20 is marginal (P = 0.058).
+  **So F ≲ 0.2 (95%).**
+- **Sensitivity:** the limit stays at ~0.15–0.25 for time windows of ±0.6 and ±1.0 s, for 15–45 Hz, for east–west-only
+  motion, and without the most sensitive exposure (2022-10-15).
+- **Weak spots:**
+  - 5–15 Hz alone only excludes F ≳ 0.5.
+  - Most streaks measure east–west motion. North–south-only shake is tested by one exposure (2022-09-20), at F ~ 0.5.
+  - The injection tests the correlation step, not the absolute timing.
+- **Reading:** at most about a fifth of the wobble power is telescope shake or dome air. This disfavours the instrument as
+  the main source, and leaves it at most the lower end of the ≥ ~20% non-scaling term found by the consistency scan.
