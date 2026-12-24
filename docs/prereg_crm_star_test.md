@@ -146,3 +146,14 @@ Changes:
 - **Expectation: R_cm ≲ 0.2**, so outcome A (R_cm ≥ 0.5) is now unlikely. The open question is mainly B/D against C.
 - North–south-only motion is weakly constrained by the satellites, so R_cm stays in the test. The decision rule is
   unchanged.
+
+## Addendum 4 (2026-12-24, before any CRM data): addendum 3 was too strong
+Two independent reviews of the simultaneous-satellite test (`docs/ztf_record.md`, review 4) found:
+- The test correlates the time derivative of the wobble. Its limit is on frequency-weighted power and equals a share of the wobble
+  power only for a common motion with the wobble's own spectrum. Slow common motion (5–15 Hz), which holds about 0.7 of the raw
+  5–45 Hz power, is hardly constrained: a share of 0.45 there is not excluded.
+- The observed statistic lay below the no-signal expectation. The sensitivity is a share of about 0.25–0.3, not 0.2.
+- Motion along the north–south axis only is not tested (the statistic falls when such motion is injected).
+
+**Revised expectation:** outcome A (R_cm ≥ 0.5 at 25 Hz) is not expected, but R_cm up to about 0.3 is open, and more at lower
+frequencies or along one axis. R_cm stays a full part of the test. The decision rule is unchanged.

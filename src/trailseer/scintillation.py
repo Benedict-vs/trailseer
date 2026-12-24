@@ -6,7 +6,8 @@ intensity fluctuations with 2-D spectrum
 A(k) = aperture filter. Frozen flow at speed V turns k_x into f = V k_x; the 1-D temporal spectrum is
     P(f) = (2 / V) int dk_y Phi_I(f / V, k_y)     [1/Hz, one-sided, of dI/<I>],   so P(f; V) = F(f / V) / V.
 Valid for scintillation index << 1. For D >> sqrt(lam z) (7 cm at 10 km) the result is achromatic and sigma_I^2 ->
-17.34 D^(-7/3) z^2 Cn2 dh (circular aperture). Outer scale: irrelevant here (k^4 weight). Source size s blurs the layer
+17.34 D^(-7/3) z^2 Cn2 dh (circular aperture). Outer scale: not included in LayerFlux; it lowers the aperture flicker by
+10-40% at 5-15 Hz for L0 = 8 m and by < 15% above (wave-optics check); streak_flux_psd takes L0. Source size s blurs the layer
 pattern by s z / R (~4 cm for 3 m at 800 km), negligible against D = 1.2 m.
 SI units; spatial frequencies in cycles/m.
 """

@@ -148,5 +148,11 @@ Scripts: `ztf_oneweb_flicker_posthoc.py`, `ztf_oneweb_star_skew.py`, `ztf_oneweb
   strips). Any result on these OneWeb streaks is a small difference of larger terms.
 - The post hoc checks above (star counts behind and beside the streak, swap test, null samples) tested compact stars and equal
   treatment of streak and strips. They did not test this.
-- The Starlink flicker check used the same strip treatment. There the star term is about 5% of the net flicker, so the effect on
-  its spectrum is about 0.01 dex (estimate from that ratio, not re-run).
+- **The Starlink reference has the same fault.** A second reviewer rebuilt it with strips treated like the streak (402 sections) and
+  re-ran the calibration with 120–220 simulations: **m = +0.80, calibrated +0.99 [+0.02, +1.95]**, which is "follows the sweep" by the
+  rule, with the interval's lower end at zero. With the frozen reference that reviewer gets +0.79 [−0.20, +1.78], undecided, in
+  agreement with the table above (which used 40 simulations). The rebuilt-reference number has not been re-run here.
+- **Overall: on the boundary between "undecided" and "follows the sweep".** Zero is 1.6 to 2.0 SD away, against 3.4 SD as first
+  published. The preference for m = 1 over m = 0 in −2 log L falls from 32.5 to 3.5–8.3.
+- The same reviewer found that the simulations do not capture all of the data's sensitivity to the strip treatment: the estimate
+  moves by 1.0 in the data and by 0.6–0.7 in paired simulations. Something in the real star light is not modelled.

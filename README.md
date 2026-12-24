@@ -48,12 +48,14 @@ calibrated on one quadrant, then followed through every quadrant the streak cros
   observed spectrum would, and the verdict is close to the decision boundary
   (`docs/prereg_amplitude_confirmation.md`, incl. an independent review). Post-hoc checks also disfavour turbulence
   simply carried past by the wind, and no frozen-flow tilt model tried reproduces all statistics at once.
-- **The brightness flicker of the streaks does follow the sweep (new, December 2026).** Streaks also flicker by ~2%. A
-  pre-registered, blind test predicted that the flicker of OneWeb falls more steeply with frequency than Starlink's on the
-  same nights, because OneWeb sweeps the air more slowly. It does (m = 1.66, 95% [0.69, 2.63]; 0 = satellite speed
-  irrelevant, 1 = theory; 23 passes, 8 nights; [`docs/prereg_oneweb_flicker.md`](docs/prereg_oneweb_flicker.md)). The result
-  depends on the correction for background stars, which was checked separately. The air seen in the flicker accounts for
-  most of the wobble at 15–45 Hz, but not for its weak dependence on satellite speed
+- **Brightness flicker (December 2026): promising, not confirmed.** Streaks also flicker by ~2%, and a corrected theory of
+  swept air fits the Starlink flicker's spectrum, colour and airmass dependence. A pre-registered, blind test predicted that
+  the flicker of OneWeb falls more steeply with frequency than Starlink's on the same nights. It first came out as
+  "follows the sweep" (m = 1.66 [0.69, 2.63]; 0 = satellite speed irrelevant, 1 = theory). Two independent reviews then
+  found that background stars had been subtracted with a different filter than the streak. Corrected, the result is
+  m = 0.89 [−0.14, 1.91] to 0.99 [0.02, 1.95]: on the boundary of undecided
+  ([`docs/prereg_oneweb_flicker.md`](docs/prereg_oneweb_flicker.md)). The air seen in the flicker would give about 0.6–0.9
+  of the wobble at 15–45 Hz, but the weak dependence on satellite speed, in wobble and flicker alike, is unexplained
   ([`docs/theory.md`](docs/theory.md)).
 - **The ZTF pilot is frozen** (December 2026): [`docs/ztf_record.md`](docs/ztf_record.md) lists every test, its
   pre-registration status and result, the post-hoc findings, and what the data do and do not establish. ZTF cannot
