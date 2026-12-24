@@ -165,3 +165,19 @@ before any correlation was seen, but it was not pre-registered in a commit.
 - On the same passes, the turbulence seen in the flicker accounts for only about a third (0.14–0.47) of the wobble power
   through swept tilt, although flicker and wobble strength are correlated (r = 0.55 within nights).
 - This is independent support for the scan's result that swept tilt alone does not describe the wobble.
+
+## Added 2026-12-24: is the position fit to blame? (`scripts/ztf_profile_*.py`, `ztf_centroid_compare.py`, `ztf_fit_selection.py`)
+Question: does the fit follow the brightest part of a turbulence-distorted image instead of its centre of light, and so
+inflate the wobble? The expectation (centre of light ≤ 0.6 of the fit's power) was written into the script before its run.
+- **By eye:** 48 evenly spaced profiles from each of 4 streaks (90/70/50/25th brightness percentile;
+  `figures/ztf_profiles_0..3.png`). The fits follow the data. The clear failures are star crossings.
+- **Centre of light against fit, 647 clean quadrants:** within ±6 px the centre of light has 0.98 [0.96, 1.01] of the fit's
+  wobble power at 15–45 Hz (0.94 for the brighter half) and 1.09 at 45–90 Hz (0.98 for the brighter half). The ±4 px
+  window gives 0.92 and 0.95. Wider windows and fainter streaks are limited by noise and stars.
+  **The fit does not inflate the wobble; this explanation is rejected.**
+- The bright core alone (±1.5 px) does move more (1.32 times the power), but the fit does not follow it.
+- The fit has a 3.2 times lower noise floor than the ±6 px centre of light, so it stays the better estimator.
+- **Stricter fits (4 streaks):** dropping the 10–30% worst fits lowers the wobble power by 7–10%, about what dropping
+  random bins can do (−9% for half of them). Selecting by brightness changes it by ~1%.
+- **Consequence:** the wobble is real motion of the centre of light, the quantity the tilt model describes. Remaining
+  candidates for the missing ~2/3: the level of the tilt or flicker theory, or a second source of motion.

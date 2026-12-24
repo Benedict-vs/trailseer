@@ -97,3 +97,5 @@ outcome counts as exploratory and needs confirmation on other passes.
   to more than tilt (image-shape changes at D/r0 ~ 10), the tilt model's level is wrong, or a second source is present. The
   first two can be decided by a wave-optics simulation, which the flicker now calibrates.
 - **Depends on:** weak-scintillation theory, the tilt model's absolute level, and the assumed profile shapes.
+- **Update, same day:** the first candidate (fit following image shape) is rejected: the plain centre of light wobbles as much
+  as the fit (0.98 of its power, 647 quadrants; `docs/ztf_record.md`).
