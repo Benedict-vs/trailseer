@@ -142,8 +142,8 @@ Scripts: `ztf_oneweb_flicker_posthoc.py`, `ztf_oneweb_star_skew.py`, `ztf_oneweb
 
 **Reading.**
 - The pre-registered verdict stands as computed, but it rested on a faulty star correction and is **withdrawn as evidence**.
-- With the repair, the estimate is still close to the swept prediction (0.89 against 1), but the interval contains 0. The test is
-  undecided. It does not show that the flicker follows the sweep, and it does not show the opposite.
+- With the repair the estimate is 0.89 with an uncertainty of about 0.5. Both 0 and 1 are compatible with it. **The test is
+  undecided.** It does not show that the flicker follows the sweep, and it does not show the opposite.
 - The star term is 0.7 times the net flicker at 5–10 Hz, 1.6 times at 15–45 Hz and about 3 times at 45–70 Hz (pre-registered
   strips). Any result on these OneWeb streaks is a small difference of larger terms.
 - The post hoc checks above (star counts behind and beside the streak, swap test, null samples) tested compact stars and equal
@@ -156,3 +156,18 @@ Scripts: `ztf_oneweb_flicker_posthoc.py`, `ztf_oneweb_star_skew.py`, `ztf_oneweb
   published. The preference for m = 1 over m = 0 in −2 log L falls from 32.5 to 3.5–8.3.
 - The same reviewer found that the simulations do not capture all of the data's sensitivity to the strip treatment: the estimate
   moves by 1.0 in the data and by 0.6–0.7 in paired simulations. Something in the real star light is not modelled.
+
+**How much the repaired value depends on the strips' slow trend** (`scripts/ztf_oneweb_flicker_trend.py`,
+`data/ztf/oneweb_flicker_trend.log`). The streak series has a cubic trend removed, fitted after its outliers are replaced. Star light
+under the streak takes part in that fit. Variants for the strips, before calibration:
+
+| Trend removed from each strip | Star spectrum at 5 Hz (mean = 1) | m, 5–90 Hz | m, 15–90 Hz |
+|---|---|---|---|
+| none (the Opus 5.6 reviewer's re-run) | 2.39 | +1.00 | +0.80 |
+| cubic, outliers replaced with the strip's own threshold (Fable reviewer; table above) | 2.79 | +0.60 | +0.70 |
+| **cubic fitted as for the streak** (strip added to the streak's smooth trend, streak's threshold) | 2.79 | **+0.60** | **+0.70** |
+| cubic fitted to the strip as it is (bright stars pull the fit) | 3.88 | −0.10 | +0.40 |
+
+- The like-for-like treatment is the third row; it reproduces the value in the table above.
+- The other rows show how fragile the low-frequency end is: three sections hold more than 40% of the star light at 5 Hz, and the
+  estimate moves by ±0.5 or more with the handling of their slow trend. The 15–90 Hz value is steadier (+0.4 to +0.8, bootstrap SD 0.4).
