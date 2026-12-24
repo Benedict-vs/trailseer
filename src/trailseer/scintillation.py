@@ -46,3 +46,29 @@ class LayerFlux:
 
     def variance(self) -> float:
         return float(np.trapezoid(self.F, self.nu))
+
+
+def streak_flux_psd(f: np.ndarray, V: np.ndarray, beam: np.ndarray, cos_a: np.ndarray, z: np.ndarray, J: np.ndarray, D: float,
+                    eps: float = 0.0, L0: float = np.inf, n: int = 500) -> np.ndarray:
+    """One-sided PSD [1/Hz] of the light per unit STREAK LENGTH, summed over frozen layers (arrays V, beam, cos_a, z, J).
+
+    A streak records brightness per unit length, not the light entering the aperture (`LayerFlux`). Along-track focusing
+    brightens the source but also speeds up its image by the same factor, so for static air it cancels (surface-brightness
+    conservation) and only cross-track focusing remains. With a layer velocity w relative to the ground:
+        dF/F = z d(theta_y)/dy + (w . grad) theta_x / omega  ->  amplitude weight k^2 - k_x f / (omega z)  instead of k^2
+    (x along the streak; f = k . v_rel). Geometric optics, valid for D >> sqrt(lam z). Checked by wave optics
+    (scripts/sim_streak_waveoptics.py). V: speed of the layer across the beam; beam = omega z: speed of the line of sight at
+    the layer; cos_a: cosine between the relative motion and the streak; z: distance to the layer; J: C_n^2 dz along it.
+    """
+    kp = np.r_[-np.logspace(1.2, -3.5, n // 2), np.logspace(-3.5, 1.2, n // 2)]
+    kk = np.logspace(-4, 1.4, 1500)
+    A2 = ((_jinc(D * kk) - eps ** 2 * _jinc(eps * D * kk)) / (1 - eps ** 2)) ** 2
+    out = np.zeros(len(f))
+    for v, b, c, zi, Ji in zip(V, beam, cos_a, z, J):
+        kl = np.asarray(f)[:, None] / v
+        k2 = kl ** 2 + kp[None] ** 2
+        kx = kl * c - kp[None] * np.sqrt(max(1 - c * c, 0.0))
+        wt = (k2 - kx * np.asarray(f)[:, None] / b) ** 2
+        phi = 4 * 0.0229 * 0.423 * 4 * np.pi ** 2 * (k2 + L0 ** -2) ** (-11 / 6) * (np.pi * zi) ** 2 * wt      # wavelength cancels
+        out += 2 / v * Ji * np.trapezoid(phi * np.interp(k2 ** .5, kk, A2, right=0.0), kp, axis=1)
+    return out
