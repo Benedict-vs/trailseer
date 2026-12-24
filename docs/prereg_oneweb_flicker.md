@@ -80,3 +80,40 @@ construction. Changed before unblinding.)
 - Only 8 nights, five of them with one or two OneWeb passes.
 
 Code: `ztf_oneweb_flicker_extract.py` (blind by default), `ztf_oneweb_flicker.py`, `ztf_oneweb_flicker_result.py`.
+
+---
+
+## RESULT (2026-12-24, after commit 66f3262; `data/ztf/oneweb_flicker_result.log`, `figures/ztf_oneweb_flicker.png`)
+**m = +1.60 (SD 0.41); calibrated m_c = +1.66, 95% [+0.69, +2.63]. Verdict by the fixed rule: follows the sweep.**
+- 47 sections, 23 passes, 8 nights. −2 log L prefers m = 1 over m = 0 by 32.5.
+- Every profile gives m = +1.1 to +1.7 and prefers m = 1 over m = 0 by 26–34. Air moved by the wind only has the wrong sign (−0.6).
+- Leaving out any one night: +1.4 to +2.0. Star cut 3e-6: +1.5; no cut: +1.7. Without 5 Hz: +1.4; 15–90 Hz only: +1.0.
+- The estimate is above 1 by 1.3 SD: steeper than the theory, not significantly. A single layer at 8 km comes closest (+1.1).
+
+**Gate:** 3.3, against the fixed threshold of 3. It would have failed the 5 of the first draft (changed before unblinding; see above).
+
+**Secondary**
+- Level: measured / predicted flicker 0.97 [0.53, 1.58]. No sign of extra brightness changes of the satellite, but a weak test.
+- Wobble share from swept tilt: OneWeb 0.54–0.80, Starlink on the same nights 0.73–0.98 (same profiles). The OneWeb intervals
+  are wide (for example 0.64 [0.46, 1.18]) and contain the Starlink values.
+
+## Post hoc: attempts to break it (exploratory)
+| Check | Outcome |
+|---|---|
+| Real Starlink flicker of the same nights put through the OneWeb setting (noise, blur, star fields), 60 draws | m = −0.05 ± 0.31, highest +0.70 |
+| 150 synthetic samples that ignore the sweep | m = +0.20 ± 0.28, highest +1.0 |
+| White floor ±6%, blur width ±10% | +1.4 to +1.8 |
+| Starlink reference matched in airmass (40 nearest, any night) | +1.3 |
+| **Star level × 0.5 / × 0** | **+0.5 / 0.0: the result depends on the star correction** |
+| Stars behind the streaks against beside them, bright (rows cut as outliers) | 1.01 ± 0.03 (simulation: 1.00 for equal density, 0.50 for half) |
+| The same for faint stars (excess of positive rows, 2.5–5 sigma) | 0.71 ± 0.05 (simulation: 0.75 for equal density, 0.32 for half), i.e. density 0.95 ± 0.07 |
+| The 7 passes on nights left out of the primary test, against the Starlink shape of all nights | +0.60 ± 0.23, lower: between the two hypotheses |
+
+**Reading.** The flicker of OneWeb falls more steeply than that of Starlink on the same nights, in the direction and roughly by
+the amount expected for air swept by the satellite. The star correction carries the result, and the direct star counts support it.
+
+**Limits.** One telescope, 8 nights; star light is as strong as the flicker in a typical section; the excluded nights give a
+lower value; the size of the effect is known to about ±50%. This shows that the sweep shapes the *flicker*. It does not remove
+the open point that the *wobble* follows the sweep speed only weakly.
+
+Scripts: `ztf_oneweb_flicker_posthoc.py`, `ztf_oneweb_star_skew.py`, `ztf_oneweb_flicker_null.py`.

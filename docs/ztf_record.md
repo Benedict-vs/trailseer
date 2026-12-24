@@ -190,3 +190,12 @@ inflate the wobble? The expectation (centre of light ≤ 0.6 of the fit's power)
   spectrum. The corrected theory also reproduces the flicker's spectrum, colour and airmass dependence without tuning.
 - **Open:** 40–55% of the wobble power above 45 Hz, and the weak dependence on sweep speed. The scan's exclusion of swept
   tilt alone (chi2 >= 107) rests on these and is unchanged. Exploratory until tested on unseen data.
+
+## Added 2026-12-24: OneWeb flicker, pre-registered and blind (`docs/prereg_oneweb_flicker.md`)
+- **Question:** does the flicker spectrum of OneWeb (slower sweep) fall more steeply than Starlink's on the same nights, by the
+  amount the corrected theory predicts? Rules and simulation committed before any OneWeb flicker was computed (66f3262).
+- **Result: follows the sweep.** Calibrated m = 1.66 [0.69, 2.63] (0: ignores the satellite's speed; 1: swept theory);
+  23 passes, 8 nights. First positive result of the project on unseen data.
+- **Weak point:** star light is as strong as the flicker, and the result depends on subtracting it. Star counts behind and
+  beside the streaks agree (bright 1.01 ± 0.03, faint 0.95 ± 0.07). Seven passes on other nights give a lower value.
+- **It concerns the flicker.** The weak dependence of the *wobble* on the sweep speed is unchanged.
