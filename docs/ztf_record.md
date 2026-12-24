@@ -213,3 +213,35 @@ inflate the wobble? The expectation (centre of light ≤ 0.6 of the fit's power)
 - **It does not explain the fast wobble:** the 45–90 Hz power is the same at all angles and stays (−4 to −8%) when the fit follows the shape.
 - **Vibration at 45–90 Hz:** no common motion of two satellites; at most ~25–30% of the power. The main candidate not excluded.
 - **Correction:** the brightness noise floor is 1.4 times photon noise, not 1.04–1.15.
+
+## Added 2026-12-24: review 4 (two independent reviewers, same brief) and what it changed
+Reports: `data/reviews/review4_2026-12-24/` (local). Models: Claude Fable 5.2 and Claude Opus 5.5; a third run on Opus 5.6 was
+started later on a snapshot of commit 0866fde. Every finding below was checked here unless marked otherwise.
+
+| Finding | Found by | Checked here | Consequence |
+|---|---|---|---|
+| OneWeb flicker: star strips were filtered differently from the streak; the blind simulation could not see it | both | re-extracted: m 1.60 → 0.60 | verdict "follows the sweep" withdrawn; corrected 0.89 [−0.14, 1.91], or 0.99 [0.02, 1.95] with the reference rebuilt (reviewer's run): **on the boundary of undecided** |
+| OneWeb: the subtracted star term is 1.6 to 3 times the flicker above 15 Hz | Opus 5.5 | confirmed (0.7, 1.6, 3.0 times at 5–10, 15–45, 45–70 Hz) | any result on these streaks is a small difference of larger terms |
+| Two satellites: the limit is on frequency-weighted power; slow and north–south-only motion hardly tested | Fable 5.2 | confirmed from our own logs | "common share ≲ 0.2 of the wobble power" **withdrawn**; see below |
+| Two satellites: the observed statistic lay below the no-signal expectation | Opus 5.5 | confirmed (60.9 against 64.5 ± 7.1) | sensitivity is a share of about 0.25–0.3, not 0.2 |
+| Starlink flicker's own speed dependence is weaker than predicted | Opus 5.5 | confirmed from our logs | the weak speed dependence is not a wobble-only problem |
+| Flicker/wobble ratio: the rate exponent alone mixes two directions | Opus 5.5 | confirmed (rate minus airmass −1.56 [−1.94, −1.22] against −2.0) | too weak by about 0.45, not by about 1 |
+| Theory note compared band values with single-frequency predictions | Fable 5.2 | confirmed (+1.14/+1.36 and +1.40/+1.53) | table corrected; reading unchanged |
+| Noise floor: origin stated as established; brightness dependence left out | Fable 5.2 | confirmed (exponent −0.37 ± 0.05) | origin downgraded to a hypothesis |
+| Wobble shares: a fitting profile left out; a tenth of the Starlink flicker is star light | Fable 5.2 | first confirmed (0.68); second not re-run | "0.73–0.96" becomes about 0.6–0.9 |
+| "Main source", "most of the wobble" depend on the choice of profiles | Opus 5.5 | confirmed (0.37–1.20 over all) | wording qualified |
+| Satellite-body motion: airmass exponent −1.7, not −1 | Opus 5.5 | confirmed | corrected; conclusion unchanged |
+
+**Both reviewers checked and confirmed:** the corrected flicker kernel (re-derived, and compared with the wave-optics run), the zero
+flicker–wobble cross-spectrum, the closure factor, the pre-registration timeline (blind file, commit, unblinding in that order) and the
+decision-rule arithmetic.
+
+**Where the project stands after review 4**
+- No test on unseen data has confirmed that the satellite's sweep shapes the wobble or the flicker. The OneWeb flicker test is on the
+  boundary of undecided, with a point estimate near the swept prediction.
+- Exploratory, on Starlink: the corrected flicker theory fits the flicker's spectrum, colour and airmass dependence; swept tilt from
+  that air gives about 0.6–0.9 of the 15–45 Hz wobble for the fitting profiles.
+- Against a simple swept picture: the speed dependence is too weak in the wobble, in the flicker and in their ratio.
+- **Two-satellite test, restated:** no common motion was found in 8 exposures. The test would have seen a common share of about
+  0.25–0.3 of the frequency-weighted power at 5–45 Hz and at 45–90 Hz. It says little about motion below 15 Hz and nothing about
+  motion along the north–south axis only.

@@ -141,3 +141,16 @@ third of the wobble".
 - A small bump at 80 Hz appears in flicker and wobble at the same frequency for slow and fast satellites, so it is probably
   instrumental. The simultaneous satellites are not sensitive enough to test it (common share ≲ 0.6).
 - All of this is exploratory, on data already seen. It needs a test on unseen flicker data.
+
+## Notes after review 4 (2026-12-24)
+- **Share range.** "0.73–0.96" should read **0.68–0.96**: the profile "8 km, L0 = 4 m" fits the flicker spectrum equally well (misfit
+  0.06 dex) and gives 0.68. The restriction to L0 = 8–25 m was not justified.
+- **Star light in the Starlink flicker.** The control strips had their own 101-bin running median removed and the streak did not, and
+  the control was the lower of two strips. A reviewer measured the mean of up to eight strips on 130 sections: 0.15 of the net at
+  15–45 Hz, where the frozen control removes 0.05. About a tenth of the flicker level is therefore star light, and the shares fall by
+  about a tenth (not re-run here). The colour stays inside the predicted range (−0.63 to −0.68 for the three treatments).
+- **Rate exponent at 5–15 Hz**, the statistic of rule 3: measured −0.09 [−0.85, +0.60]; the corrected theory predicts −0.71 to −0.88
+  for the fitting profiles. At 15–45 Hz: +0.11 [−0.34, +0.54] against −0.22 to −0.40. The flicker's own speed dependence is weaker than
+  predicted, at the edge of the intervals. The correction table above showed only the 15–45 Hz row.
+- "It has no outer scale" (section Why) holds for the flicker above about 15 Hz. At 5–15 Hz an outer scale of 8 m lowers the light
+  entering the aperture by 10–40%. The streak kernel takes the outer scale into account.

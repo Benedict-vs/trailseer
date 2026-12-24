@@ -9,8 +9,11 @@ left unexplained. Formulas checked by `scripts/theory_checks.py`; wave-optics ch
    phase screen, with no free constant between them.
 2. Flicker over wobble power is $g\,(2\pi f/\omega)^2$, with $\omega$ the satellite's angular speed and $g$ = 3–6 at 25 Hz for any layer between
    6 and 14 km. Turbulence strength cancels and height nearly does. The measured level agrees to 0–40%; air moved by the wind alone would be off by a factor of 40.
-3. Swept high-altitude air accounts for most of the wobble at 15–45 Hz and about half of it above 45 Hz.
-4. Unexplained: the weak dependence of the wobble on the sweep speed, and part of the fast wobble.
+3. If the air has one of the profiles that fit the flicker spectrum, swept high-altitude air gives about 0.6–0.9 of the wobble power at
+   15–45 Hz and about half of it above 45 Hz. Over all profiles tried the range is 0.4–1.2.
+4. Unexplained: the weak dependence on the satellite's speed, in the wobble **and** in the flicker, and part of the fast wobble.
+5. **No test on unseen data has confirmed the sweep.** The one pre-registered flicker test (OneWeb) is undecided after a correction
+   (section 6). Corrections of 2026-12-24 after two independent reviews are marked "review 4".
 
 ## 1. Geometry
 - The satellite moves at angular speed $\omega$ along $x$; $y$ is across the streak. A layer lies at distance $z = hX$ along the line
@@ -98,26 +101,37 @@ and 2.8 and 3.4 at 45 Hz (`figures/theory_weights.png`).
 |---|---|---|
 | Flicker spectrum of Starlink, shape | misfit 0.05–0.06 dex | agrees (exploratory) |
 | Flicker colour −0.53 to −0.69; airmass exponent +2.6 to +2.8 | −0.62; +2.70 | agrees (exploratory) |
-| **OneWeb flicker falls more steeply than Starlink's** ($m = 1$; 0 if speed is irrelevant) | $m = 1.66$ [0.69, 2.63] | **agrees (pre-registered, unseen data)** |
+| OneWeb flicker falls more steeply than Starlink's ($m = 1$; 0 if speed is irrelevant) | $m = 0.89$ [−0.14, 1.91] after correcting the star subtraction; 0.99 [0.02, 1.95] with the Starlink reference rebuilt too (reviewer's run). As pre-registered: 1.66 [0.69, 2.63], withdrawn | **undecided** (review 4; `docs/prereg_oneweb_flicker.md`) |
+| Starlink flicker falls with satellite speed, exponent −0.7 to −0.9 (5–15 Hz), −0.2 to −0.4 (15–45 Hz) | −0.09 [−0.85, +0.60]; +0.11 [−0.34, +0.54] | weaker than predicted, at the edge of the intervals (review 4) |
 | Flicker/wobble ratio, level at 15–45 Hz | measured / predicted 0.62–1.02 | agrees to 0–40%; wind-only air fails by a factor of 40 |
 | Wobble power at 45–90 Hz from the same air | 0.52–0.75 of the measured power | too weak |
-| Wobble grows with sweep speed, exponent +0.8 to +1.1 (15–45 Hz), about +2 (45–90 Hz) | +0.54 ± 0.16; +0.55 ± 0.20 | **too weak** |
-| Flicker/wobble ratio falls with satellite speed, exponent −1.1 to −1.7 (15–45 Hz) | −0.36 [−0.78, 0.00] | **too weak** |
+| Wobble grows with sweep speed, band exponent +1.1 to +1.4 (15–45 Hz), +1.4 to +1.5 (45–90 Hz) | +0.54 ± 0.16; +0.55 ± 0.20 | **too weak** |
+| Flicker/wobble ratio: exponent of rate minus exponent of airmass = −2.0 for every swept model | −1.56 [−1.94, −1.22] | **too weak by about 0.45** |
 
 The two ratio rows are new and exploratory (`scripts/ztf_closure_ratio.py`). Turbulence strength cancels in the ratio, so changing turbulence is
 not the reason for the weak speed dependence. The wind-only comparison uses the light entering the aperture for the flicker.
 
+**Corrections after review 4.**
+- **Band exponents.** An earlier version of this table quoted the local exponents at 25 and 64 Hz (+0.8 to +1.1, about +2) against measured band
+  values. The predictions for the band averages are the ones above.
+- **Ratio.** Within a satellite class, rate and airmass are correlated at −0.87, so the rate exponent alone (−0.36 [−0.78, 0.00] against −1.1 to
+  −1.7) mixes two directions. The combination above is the one every swept model predicts alike. The airmass exponent alone is too strong:
+  +1.20 [0.70, 1.72] against +0.4 to +0.9.
+- **Shares.** "0.73–0.96" left out an equally well fitting profile (8 km, L0 = 4 m: 0.68). A reviewer also found that the Starlink star control
+  removes too little: about a tenth of the flicker level is star light (130 sections, not re-run here), which lowers every share by about a tenth.
+- **The weak speed dependence is not a wobble-only problem.** The Starlink flicker shows it too (row above).
+
 ## 7. What causes the wobble? Candidates
 | Candidate | What it would look like | Evidence | Status |
 |---|---|---|---|
-| Swept air at 6–14 km | linked to flicker, level fixed by it | most of the power at 15–45 Hz | **main source** |
+| Swept air at 6–14 km | linked to flicker, level fixed by it | 0.6–0.9 of the power at 15–45 Hz for the profiles that fit the flicker; weak speed dependence unexplained | **leading candidate, not confirmed** |
 | Same air, carried by the wind only | flicker/wobble 40 times higher | level excludes it | excluded as the common source |
 | Air near the ground | no flicker, slow | too slow above 15 Hz; needs 3–4″ seeing at 1 km | at most a small part |
-| Telescope shake, dome air | same for two satellites at once | common share below ~20% at 5–45 Hz, below ~25–30% at 45–90 Hz | not the main source; may be part of the fast wobble |
+| Telescope shake, dome air | same for two satellites at once | two satellites at once: no common motion found. Sensitivity about 25–30% of the frequency-weighted power in each band; slow (5–15 Hz) and north–south-only motion are hardly tested (review 4) | probably not the main source above 15 Hz; may be part of the fast wobble |
 | Position fit | fit differs from centre of light | 0.98 of the power | excluded |
 | Changing image shape | faster than the tilt | about +10% in simulations with two or four layers; −4 to −8% when the fit follows the shape | too small |
 | Stars behind the streak | more wobble in starry fields, fast | injection: +1 ± 2% at 45–90 Hz; from the cleanest to the starriest quarter of the sections the 90–150 Hz power rises by 0.21 dex, the 45–90 Hz power by 0.06 dex | too small below 90 Hz; contributes at 90–150 Hz |
-| The satellite itself: centre of light wandering over the body | 1 m at 800 km is 0.26″, so size alone does not exclude it. Falls with distance, so airmass exponent about −1; no link to turbulence | airmass exponent +1.6; linked to the flicker (r = 0.55) | not the main source |
+| The satellite itself: centre of light wandering over the body | 1 m at 800 km is 0.26″, so size alone does not exclude it. Falls with distance, so airmass exponent about −1.7; no link to turbulence | airmass exponent +1.6; linked to the flicker (r = 0.55) | not the main source |
 
 **The fast wobble (45–90 Hz).** Swept air gives 0.52–0.75 of it. Image shape (+10%) and stars (+1%) do not close the gap, and the
 pipeline returns 0.92–0.96 of a known wobble in this band, so it does not create power. About 20–40% remains.
@@ -130,7 +144,8 @@ pipeline returns 0.92–0.96 of a known wobble in this band, so it does not crea
 ## 8. Open questions, and what would settle them
 1. **Why does the wobble follow the sweep speed so weakly?** Within a satellite class, speed and airmass are correlated at −0.87, so the
    two exponents trade against each other. The closure ratio on satellites with very different $\omega$ (OneWeb against Starlink) is the
-   cleanest test available. The OneWeb data are now seen, so it needs new passes to count as confirmation.
+   cleanest test available. The OneWeb data are now seen, so it needs new passes to count as confirmation. On OneWeb streaks the star light is
+   1.6 to 3 times the flicker above 15 Hz, so brighter satellites or darker fields are needed.
 2. **The rest of the fast wobble** (45–90 Hz). It is real motion of the centre of light. Stars, image shape and the pixel grid are ruled out as
    the main cause; telescope vibration is not. More exposures with two satellites, or the ZTF star test, would decide it.
 3. **The 80 Hz bump:** at a fixed frequency for all satellites, probably the instrument.

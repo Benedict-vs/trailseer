@@ -3,8 +3,9 @@
 **Question.** Above about 400 Hz, real streaks jitter 2.6 times more (in power) than synthetic ones with photon and read noise. Where
 does it come from, and does it explain the 20–40% of the wobble at 45–90 Hz that swept air does not give?
 
-**Answer.** It comes from the changing shape of the image, turned into jitter by the pixel grid. **It does not explain the fast
-wobble.** All data here had been seen before; nothing was pre-registered.
+**Answer.** **It does not explain the fast wobble.** Its origin is not established. The leading idea is the changing shape of the image,
+turned into jitter by the pixel grid, but the simulation of that idea does not reproduce the size (see "Not understood", and the
+correction after review 4 at the end). All data here had been seen before; nothing was pre-registered.
 
 ## What the extra noise is
 | Finding | Numbers |
@@ -18,8 +19,9 @@ wobble.** All data here had been seen before; nothing was pre-registered.
 
 - **The shape changes are mostly atmospheric.** They are stronger when the wobble is stronger (ρ = 0.53–0.68), and their spectrum has the
   shape of simulated turbulence.
-- **Not understood:** the lean of the real profile has 3–5 times the simulated power, and the simulation gives 20 times less extra
-  floor at 45°. The exact way from shape to jitter is therefore not reproduced, only its dependence on the angle.
+- **Not understood:** the lean of the real profile has 3–5 times the simulated power. The simulated extra floor is −4e-8, −2e-8 and
+  +5e-8 arcsec²/Hz at 3°, 15° and 45° (16 streaks each, no uncertainty computed), against 5e-8, 3e-7 and 1e-6 in the data. So the
+  simulation reproduces neither the size nor, with any confidence, the trend with angle.
 
 ## Why it does not explain the fast wobble (45–90 Hz)
 1. The power at 45–90 Hz relative to 15–45 Hz is the same at all angles (0.92–1.04), while the extra noise changes fourfold.
@@ -45,3 +47,12 @@ The test with two satellites in the same exposure (8 pairs), repeated in this ba
 ## Scripts
 `ztf_noise_floor.py`, `ztf_pixel_phase.py`, `ztf_streak_residuals.py`, `ztf_shape_fit.py`, `sim_streak_pixels.py`, `sim_streak_layers.py`,
 `ztf_simul_common_motion.py --band 45 90`. Logs in `data/ztf/`.
+
+## Correction after review 4 (2026-12-24)
+- An independent reviewer pointed out that the first version of this note stated the origin as established. It is a hypothesis.
+- **Against a pure image-shape origin:** in a joint fit the extra floor also falls with streak brightness (exponent −0.37 ± 0.05 here,
+  −0.45 ± 0.03 in the reviewer's fit) and it correlates with the photon-noise floor of the synthetic streak. A shape term at fixed
+  turbulence would not depend on brightness. A noise-model or detector contribution is therefore not excluded.
+- The numbers of the first table come from `data/ztf/noise_floor.csv`; `scripts/ztf_noise_floor_table.py` reproduces them.
+- The two-satellite limit at 45–90 Hz is a limit on frequency-weighted power (the test correlates the time derivative of the wobble),
+  and motion along one sky axis only is hardly tested. See `docs/ztf_record.md`, review 4.
