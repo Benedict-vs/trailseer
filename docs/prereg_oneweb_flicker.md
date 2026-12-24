@@ -117,3 +117,36 @@ lower value; the size of the effect is known to about ±50%. This shows that the
 the open point that the *wobble* follows the sweep speed only weakly.
 
 Scripts: `ztf_oneweb_flicker_posthoc.py`, `ztf_oneweb_star_skew.py`, `ztf_oneweb_flicker_null.py`.
+
+---
+
+## CORRECTION after review 4 (2026-12-24, post hoc): the star correction was not symmetric
+**Fault.** Found by an independent reviewer and confirmed here (`scripts/ztf_oneweb_flicker_sym.py`, `data/ztf/oneweb_flicker_sym.log`).
+- Each strip beside the streak had its own 101-bin running median removed. The streak had only the sky from its annulus and a cubic
+  trend removed.
+- Slow star light (5–10 Hz) under the streak was therefore kept, while the strips' was filtered out. Too little was subtracted at low
+  frequencies, which makes the net spectrum look steeper and raises m.
+- The blind simulation, the dry runs and the swap test could not see this: their synthetic streaks sat on the already filtered strips.
+
+**Repair.** Every strip gets the streak's treatment (sky from its own annulus, then a cubic trend). The streak series is unchanged
+(identical to the pre-registered extraction). Same estimator and rule; calibration from a new simulation on the new strips.
+
+| | Pre-registered analysis | Strips treated like the streak |
+|---|---|---|
+| Star-light spectrum at 5 Hz (mean over 5–90 Hz = 1) | 1.70 | 2.80 |
+| m, 5–90 Hz | +1.60 | +0.60 |
+| m without the 5 Hz bin / 15–90 Hz only | +1.40 / +1.00 | +0.70 / +0.70 |
+| Simulation: mean estimate for truth 0 / truth 1 (SD) | +0.22 / +1.05 (0.26) | −0.01 / +0.68 (0.28–0.31) |
+| **Calibrated m, 95% interval** | **+1.66 [+0.69, +2.63]** | **+0.89 [−0.14, +1.91]** |
+| Verdict by the fixed rule | follows the sweep | **undecided** |
+
+**Reading.**
+- The pre-registered verdict stands as computed, but it rested on a faulty star correction and is **withdrawn as evidence**.
+- With the repair, the estimate is still close to the swept prediction (0.89 against 1), but the interval contains 0. The test is
+  undecided. It does not show that the flicker follows the sweep, and it does not show the opposite.
+- The star term is 0.7 times the net flicker at 5–10 Hz, 1.6 times at 15–45 Hz and about 3 times at 45–70 Hz (pre-registered
+  strips). Any result on these OneWeb streaks is a small difference of larger terms.
+- The post hoc checks above (star counts behind and beside the streak, swap test, null samples) tested compact stars and equal
+  treatment of streak and strips. They did not test this.
+- The Starlink flicker check used the same strip treatment. There the star term is about 5% of the net flicker, so the effect on
+  its spectrum is about 0.01 dex (estimate from that ratio, not re-run).
