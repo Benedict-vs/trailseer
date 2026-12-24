@@ -206,3 +206,10 @@ inflate the wobble? The expectation (centre of light ≤ 0.6 of the fit's power)
 - **Fast wobble (45–90 Hz), about 20–40% unexplained.** Rejected as the main reason: image distortion by air near the ground (+10 ± 3%,
   simulated) and stars behind the streak (+1 ± 2%, injected streaks, 18 of 64 passes usable).
 - **New clue:** above 400 Hz real streaks have 2.6 times the noise floor of synthetic ones. Origin unknown.
+
+## Added 2026-12-24: the extra noise floor (`docs/noise_floor.md`; exploratory)
+- **Origin:** the changing shape of the image, turned into jitter by the pixel grid (four times larger for diagonal streaks, in every
+  satellite group). The simulation reproduces the angle trend but not the size.
+- **It does not explain the fast wobble:** the 45–90 Hz power is the same at all angles and stays (−4 to −8%) when the fit follows the shape.
+- **Vibration at 45–90 Hz:** no common motion of two satellites; at most ~25–30% of the power. The main candidate not excluded.
+- **Correction:** the brightness noise floor is 1.4 times photon noise, not 1.04–1.15.

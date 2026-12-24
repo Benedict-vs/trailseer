@@ -91,7 +91,7 @@ and 2.8 and 3.4 at 45 Hz (`figures/theory_weights.png`).
 | Photon noise | white | subtracted |
 | Changing image shape from turbulence near the ground (2″ seeing) | +12 ± 3% at 15–45 Hz, +10 ± 3% at 45–90 Hz, +7 ± 2% at 90–150 Hz | simulated; includes the ground layer's own tilt |
 | Stars behind the streak | 0 ± 1% at 15–45 Hz, +1 ± 2% at 45–90 Hz, +13 ± 7% at 90–150 Hz of the measured power | injected streaks on real star fields (18 passes) |
-| Extra broadband jitter | real white floor 2.6 times that of a synthetic streak with photon noise: +1.0e-6 arcsec²/Hz | **origin unknown** (section 7) |
+| Extra broadband jitter | real white floor 2.6 times that of a synthetic streak with photon noise: +1.0e-6 arcsec²/Hz | changing image shape sampled by the pixel grid (`docs/noise_floor.md`); no effect at 45–90 Hz |
 
 ## 6. Predictions against data
 | Prediction for swept air | Measured | Verdict |
@@ -113,18 +113,17 @@ not the reason for the weak speed dependence. The wind-only comparison uses the 
 | Swept air at 6–14 km | linked to flicker, level fixed by it | most of the power at 15–45 Hz | **main source** |
 | Same air, carried by the wind only | flicker/wobble 40 times higher | level excludes it | excluded as the common source |
 | Air near the ground | no flicker, slow | too slow above 15 Hz; needs 3–4″ seeing at 1 km | at most a small part |
-| Telescope shake, dome air | same for two satellites at once | common share below ~20% at 5–45 Hz | not the main source; 80 Hz bump open |
+| Telescope shake, dome air | same for two satellites at once | common share below ~20% at 5–45 Hz, below ~25–30% at 45–90 Hz | not the main source; may be part of the fast wobble |
 | Position fit | fit differs from centre of light | 0.98 of the power | excluded |
-| Changing image shape | faster than the tilt | about +10% | too small |
+| Changing image shape | faster than the tilt | about +10% in simulations with two or four layers; −4 to −8% when the fit follows the shape | too small |
 | Stars behind the streak | more wobble in starry fields, fast | injection: +1 ± 2% at 45–90 Hz; from the cleanest to the starriest quarter of the sections the 90–150 Hz power rises by 0.21 dex, the 45–90 Hz power by 0.06 dex | too small below 90 Hz; contributes at 90–150 Hz |
 | The satellite itself: centre of light wandering over the body | 1 m at 800 km is 0.26″, so size alone does not exclude it. Falls with distance, so airmass exponent about −1; no link to turbulence | airmass exponent +1.6; linked to the flicker (r = 0.55) | not the main source |
 
 **The fast wobble (45–90 Hz).** Swept air gives 0.52–0.75 of it. Image shape (+10%) and stars (+1%) do not close the gap, and the
 pipeline returns 0.92–0.96 of a known wobble in this band, so it does not create power. About 20–40% remains.
-- **A clue:** above 400 Hz, real streaks jitter more than photon noise allows, by about 1.0e-6 arcsec²/Hz. Stars add about 0.2e-6 and
-  the simulated speckle images 0.02–0.06e-6. If this unknown jitter is about 3 times stronger at 45–90 Hz than at 400 Hz, it is the
-  missing part. Candidates to test: detector effects that depend on brightness, small-scale turbulence inside the dome, and an error in the
-  noise model of the fit.
+- **The extra jitter above 400 Hz is not the cause** (`docs/noise_floor.md`). It comes from the changing image shape on the pixel grid.
+  The power at 45–90 Hz does not depend on the streak's angle to the pixels, and a fit that follows the shape gives 0.92–0.96 of it.
+- **Telescope vibration** in this band is below about 25–30% of the power (two satellites at once), so it can still be part of it.
 - `scripts/ztf_star_wobble.py`, `ztf_star_wobble_split.py`, `sim_streak_ground.py`. Limit of the injection: only 18 of 64 passes had room for a
   second streak inside the image.
 
@@ -132,8 +131,8 @@ pipeline returns 0.92–0.96 of a known wobble in this band, so it does not crea
 1. **Why does the wobble follow the sweep speed so weakly?** Within a satellite class, speed and airmass are correlated at −0.87, so the
    two exponents trade against each other. The closure ratio on satellites with very different $\omega$ (OneWeb against Starlink) is the
    cleanest test available. The OneWeb data are now seen, so it needs new passes to count as confirmation.
-2. **The rest of the fast wobble** above 45 Hz and the extra jitter above 400 Hz: do they share a cause? A first step costs nothing:
-   how the extra floor depends on streak brightness, detector and position on the chip.
+2. **The rest of the fast wobble** (45–90 Hz). It is real motion of the centre of light. Stars, image shape and the pixel grid are ruled out as
+   the main cause; telescope vibration is not. More exposures with two satellites, or the ZTF star test, would decide it.
 3. **The 80 Hz bump:** at a fixed frequency for all satellites, probably the instrument.
 4. **Method:** a small telescope (20–30 cm) with a star in the same field remains the decisive test. The flicker should be recorded with
    the wobble, since their ratio needs no knowledge of the turbulence.
