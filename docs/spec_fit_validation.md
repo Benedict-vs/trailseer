@@ -71,3 +71,30 @@ The smoke runs exposed three faults of the test itself. Criteria K1–K6 are unc
    window 0.82–0.93 (one section, old truth). On real streaks the linear fit and the cached frozen analysis agree at all angles
    (power ratio 0.96–1.01, `data/ztf/shape_fit.pkl`). **The reference for K1, K2 and K4 is therefore the frozen algorithm on the lit
    window.** The literal `extract` is run and reported as well; a deficit there is a finding about partly lit lines, not a criterion.
+
+## RESULT (2026-12-24; `data/ztf/fit_validation.log`): neither linear fit is adopted
+29 sections in Test A, 36 speckle streaks in Test B. The reference behaves as it should: the frozen fit on the lit window has a gain of
+0.99–1.02 from 5 to 300 Hz and 0.95 above. The median section is lit over 3191 of 3275 bins.
+
+| Criterion | Two-step fit | One-step fit |
+|---|---|---|
+| K1 signal, 15–150 Hz | met: 0.992, 0.985, 1.023; within 0.010 of the frozen fit | **not met:** 1.069 at 90–150 Hz |
+| K2 no shrinkage, above 150 Hz | met: 0.987, 0.976; within 0.029 of the frozen fit | **not met:** 1.12, 1.10 |
+| K3 linearity | **not met:** at 90–150 Hz the gain falls from 1.023 (×1) to 0.995 (×2) and 0.978 (×4), a change of −0.045 where 0.03 is allowed. Met at 15–45 and 45–90 Hz (−0.002, −0.016) | met (at most 0.018) |
+| K4 noise | met: 0.83–0.89 of the frozen fit's incoherent power in every band | **not met:** 1.06 above 300 Hz |
+| K5 speckle streaks | met: within 0.014 of the frozen fit at every angle and band | met at the limit (largest difference 0.030) |
+| K6 missing bins | met: 0.22% | met: 0.17% |
+
+**Outcome by the fixed rule: neither fit is adopted. The frozen fit stays in use, also for the planned two-satellite test.**
+
+Not part of the rule:
+- **What the two-step fit would offer:** 11–17% less noise at the real wobble amplitude and 15–38% in the speckle streaks, with the
+  same signal, and a fit that takes seconds. The earlier "23%" compared against cached spectra and was too high.
+- **A gap in this specification:** the frozen fit was run at ×1 only. Whether it would itself meet K3 is unknown, so the one failed
+  criterion cannot be compared with the reference. A fair repeat needs the frozen fit at ×2 and ×4 on the same images, with the
+  criterion fixed before that run.
+- **Fit against centre of light:** in the speckle streaks every fit responds 2–5% more strongly than the centre of light moves (gain
+  1.02–1.055 at 15–150 Hz). That agrees with the 4–8% lower power of the lean-following fit (`docs/noise_floor.md`).
+- **Partly lit lines:** the deficit of the literal `extract` in the smoke section (amendment 1, point 3) did not recur. In the full run
+  it equals the lit-window version (0.988, 0.992, 1.013). On real streaks 3% of the sections are lit over less than 0.7 of the line,
+  and there the linear fit and the cached frozen analysis agree (power ratio 1.00 at 15–45 Hz, 1.05 at 45–90 Hz; 10 sections).

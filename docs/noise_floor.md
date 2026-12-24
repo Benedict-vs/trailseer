@@ -56,3 +56,7 @@ The test with two satellites in the same exposure (8 pairs), repeated in this ba
 - The numbers of the first table come from `data/ztf/noise_floor.csv`; `scripts/ztf_noise_floor_table.py` reproduces them.
 - The two-satellite limit at 45–90 Hz is a limit on frequency-weighted power (the test correlates the time derivative of the wobble),
   and motion along one sky axis only is hardly tested. See `docs/ztf_record.md`, review 4.
+- **"In every satellite group" was too strong for the size.** The extra floor at 30–45° over that within 5° is 5.9 (Starlink 2019–21),
+  5.3 (Starlink 2022, exploratory) and 1.7 (Starlink 2022, confirmation sample). It grows with the angle in every sample, but not by
+  the same factor; OneWeb has too few sections at either end.
+- The faster fit of this note was tested against known answers and **not adopted** (`docs/spec_fit_validation.md`).

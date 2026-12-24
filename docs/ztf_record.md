@@ -215,8 +215,9 @@ inflate the wobble? The expectation (centre of light ≤ 0.6 of the fit's power)
 - **Correction:** the brightness noise floor is 1.4 times photon noise, not 1.04–1.15.
 
 ## Added 2026-12-24: review 4 (two independent reviewers, same brief) and what it changed
-Reports: `data/reviews/review4_2026-12-24/` (local). Models: Claude Fable 5.2 and Claude Opus 5.5; a third run on Opus 5.6 was
-started later on a snapshot of commit 0866fde. Every finding below was checked here unless marked otherwise.
+Reports: `data/reviews/review4_2026-12-24/` (local). Models: Claude Fable 5.2 and Claude Opus 5.5, and later Claude Opus 5.6 on a
+snapshot of commit 0866fde. The Opus 5.6 run saw the title of the commit that corrects the OneWeb result, so it is not independent
+on that point (it says so itself). Every finding below was checked here unless marked otherwise.
 
 | Finding | Found by | Checked here | Consequence |
 |---|---|---|---|
@@ -245,3 +246,23 @@ decision-rule arithmetic.
 - **Two-satellite test, restated:** no common motion was found in 8 exposures. The test would have seen a common share of about
   0.25–0.3 of the frequency-weighted power at 5–45 Hz and at 45–90 Hz. It says little about motion below 15 Hz and nothing about
   motion along the north–south axis only.
+
+**Added by the Opus 5.6 run** (all checked here):
+- Two satellites at 45–90 Hz by direction: east–west-only motion is excluded only at a share of 0.5; north–south-only motion not at all.
+- Speed exponents of the wobble: the like-for-like prediction is the scan's regression coefficient (+1.1 to +1.7 at 45–90 Hz), not the
+  local exponent "about +2".
+- The 45–90 Hz share for the profiles that fit the flicker is 0.52–0.65, not 0.52–0.75.
+- Noise floor: the growth with angle is a factor of 1.7 in the confirmation sample, against 5–6 in the other two.
+- Its repaired OneWeb value (m = +0.90 to +1.00) differs from Fable's and ours (+0.60) because it left the strips' slow trend in. With a
+  cubic trend removed, as for the streak, its own strips give +0.50 to +0.60.
+
+## Added 2026-12-24: validation of the faster position fit (`docs/spec_fit_validation.md`)
+- Criteria fixed and committed before the run. **Outcome: not adopted.** The two-step version met five of six criteria; its gain at
+  90–150 Hz fell by 0.045 when the wobble was made four times larger (0.03 allowed). The one-step version over-responds by 7–12%
+  above 90 Hz.
+- The frozen fit recovers known wobble with a gain of 0.99–1.02 from 5 to 300 Hz on real images. It stays in use.
+- Partly lit streaks (3% of sections) show no problem on real data.
+
+## Added 2026-12-24: count of exposures with two satellites (`scripts/ztf_count_pairs.py`, draft `docs/prereg_two_satellite_45_90.md`)
+119 pairs not yet analysed overlap for at least 1 s on the cached nights. Expected sensitivity after losses: 6 to 8 times the present
+one; reach about a common share of 0.2 at 45–90 Hz. Nothing has been fetched; the test design is a draft.
