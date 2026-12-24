@@ -199,3 +199,10 @@ inflate the wobble? The expectation (centre of light ≤ 0.6 of the fit's power)
 - **Weak point:** star light is as strong as the flicker, and the result depends on subtracting it. Star counts behind and
   beside the streaks agree (bright 1.01 ± 0.03, faint 0.95 ± 0.07). Seven passes on other nights give a lower value.
 - **It concerns the flicker.** The weak dependence of the *wobble* on the sweep speed is unchanged.
+
+## Added 2026-12-24: theory note and three checks on the wobble (`docs/theory.md`; exploratory)
+- **Flicker/wobble ratio:** turbulence strength cancels. Its level agrees with swept air to 0–40%; air moved by the wind only would be off by a
+  factor of 40. But it falls with satellite speed only as −0.36 [−0.78, 0.00], where swept air predicts −1.1 to −1.7.
+- **Fast wobble (45–90 Hz), about 20–40% unexplained.** Rejected as the main reason: image distortion by air near the ground (+10 ± 3%,
+  simulated) and stars behind the streak (+1 ± 2%, injected streaks, 18 of 64 passes usable).
+- **New clue:** above 400 Hz real streaks have 2.6 times the noise floor of synthetic ones. Origin unknown.
