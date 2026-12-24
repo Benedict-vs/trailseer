@@ -79,6 +79,8 @@ outcome counts as exploratory and needs confirmation on other passes.
   bump at 80 Hz is not explained.
 - **Level:** the free-atmosphere seeing needed is 0.38″ (HV-5/7 shape), a plausible value.
 
+**SUPERSEDED by the correction at the end of this file: the shares in the next section used the wrong flicker theory.**
+
 ## Post hoc: flicker against wobble on the same passes (`ztf_flicker_vs_wobble.py`, `ztf_flicker_robustness.py`)
 - **Share of the wobble explained.** The flicker fixes the strength of the high-altitude turbulence. The swept-tilt model
   then gives 0.32 of the observed 25 Hz wobble power for HV-5/7 with L0 = 8 m, and 0.14–0.47 over all profiles (single
@@ -99,3 +101,43 @@ outcome counts as exploratory and needs confirmation on other passes.
 - **Depends on:** weak-scintillation theory, the tilt model's absolute level, and the assumed profile shapes.
 - **Update, same day:** the first candidate (fit following image shape) is rejected: the plain centre of light wobbles as much
   as the fit (0.98 of its power, 647 quadrants; `docs/ztf_record.md`).
+
+## CORRECTION: wrong quantity in the flicker theory (found by a fresh-context brainstorm agent; verified independently)
+**Error.** The predictions above are for the light entering the aperture. The measurement is light per unit *streak length*.
+Along-track focusing brightens the satellite but also speeds up its image by the same factor, so in static air the two cancel
+(a streak is a photograph of a uniform line through a fixed screen; surface brightness is conserved). Only cross-track
+focusing is left: dF/F = z d(theta_y)/dy + (w . grad) theta_x / omega.
+
+**Independent check** (`scripts/sim_streak_waveoptics.py`, `data/ztf/sim_streak.log`): waves through a von Karman screen,
+Fresnel propagation, a true speckle image for every source direction, summed into a streak; no tilt or placement formula.
+- Weak lens, z/f = 0.020. Along-track: aperture light +2.04%, streak light +0.04%. Cross-track: +2.04% and +2.04%.
+- Turbulence: streak light / aperture light = 0.42 ± 0.03 at 15–45 Hz (for 100 m/s).
+- The wobble of the simulated streak matches `tilt_psd` to about 10% (0.94 ± 0.04 at 15–45 Hz, 0.89 ± 0.03 at 45–90 Hz).
+  So the level of the tilt theory is right.
+
+**Redone with the corrected kernel** (`scintillation.streak_flux_psd`), ERA5 winds and the same outer scale in both models
+(`scripts/ztf_flicker_vs_wobble2.py`, `data/ztf/flicker_vs_wobble2.log`), 299 passes, nothing tuned:
+
+| | Before | Corrected | Measured |
+|---|---|---|---|
+| Flicker spectrum, rms misfit 5–100 Hz (best profiles) | 0.11–0.13 dex | 0.05–0.06 dex | |
+| Colour, log P(45–90) − log P(5–15) | −0.21 to −0.52 | −0.53 to −0.69 | −0.62 [−0.66, −0.58] |
+| Airmass exponent of the flicker, 15–45 Hz | +2.1 to +2.8 | +2.6 to +2.8 | +2.70 [+2.14, +3.21] |
+| Rate exponent of the flicker, 15–45 Hz | −0.20 to −0.85 | −0.2 to −0.4 | +0.11 [−0.34, +0.54] |
+| **Share of the 25 Hz wobble power from swept tilt** | 0.14–0.47 | **0.73–0.96** | 1 = all |
+
+"Corrected" lists the profiles that fit the flicker spectrum (misfit ≤ 0.06 dex: 8 and 10 km, HV-5/7; L0 = 8–25 m). Over all
+profiles the share is 0.37–1.20. The misfits remove the mean level only.
+
+**Retracted:** "swept tilt from the air seen in the flicker is too weak by a factor of 2–7" and "accounts for only about a
+third of the wobble".
+
+**Still open:**
+- Above 45 Hz the same models give only 0.52–0.60 (45–90 Hz) and 0.45–0.56 (90–150 Hz) of the wobble power. The agent
+  suspects noise from image-shape changes. Against that: for bright streaks the centre of light has 0.98 of the fit's power
+  at 45–90 Hz.
+- The wobble depends on the sweep speed more weakly than swept tilt predicts (+0.54 ± 0.16 against about 1). Unchanged; the
+  lever arm within nights is small (rate and airmass correlate at −0.87).
+- A small bump at 80 Hz appears in flicker and wobble at the same frequency for slow and fast satellites, so it is probably
+  instrumental. The simultaneous satellites are not sensitive enough to test it (common share ≲ 0.6).
+- All of this is exploratory, on data already seen. It needs a test on unseen flicker data.

@@ -181,3 +181,12 @@ inflate the wobble? The expectation (centre of light ≤ 0.6 of the fit's power)
   random bins can do (−9% for half of them). Selecting by brightness changes it by ~1%.
 - **Consequence:** the wobble is real motion of the centre of light, the quantity the tilt model describes. Remaining
   candidates for the missing ~2/3: the level of the tilt or flicker theory, or a second source of motion.
+
+## Added 2026-12-24: correction to the flicker result (`docs/spec_flicker_check.md`, last section)
+- **Retracted:** "the turbulence seen in the flicker accounts for only about a third of the wobble". The flicker theory
+  described the light entering the telescope, not the light per unit streak length. Found by an independent agent, confirmed
+  by our own wave-optics simulation, which also confirms the level of the tilt theory to about 10%.
+- **Corrected:** swept tilt of the same air gives 0.73–0.96 of the 25 Hz wobble power for the profiles that fit the flicker
+  spectrum. The corrected theory also reproduces the flicker's spectrum, colour and airmass dependence without tuning.
+- **Open:** 40–55% of the wobble power above 45 Hz, and the weak dependence on sweep speed. The scan's exclusion of swept
+  tilt alone (chi2 >= 107) rests on these and is unchanged. Exploratory until tested on unseen data.

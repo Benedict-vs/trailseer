@@ -28,3 +28,15 @@ def test_low_frequency_plateau_scales_inversely_with_speed():
     L = LayerFlux(1.5e4, 1.2446, 0.47)
     f = np.array([5.0, 10.0])
     assert np.allclose(np.log(L(f, 130.0) / L(f, 100.0)) / np.log(1.3), -1.0, atol=0.05)
+
+
+def test_streak_kernel_against_wave_optics():
+    """Static air: light per streak length / light into the aperture = 0.42 +- 0.03 at k = 0.15-0.45 /m (wave-optics run, L0 = 8 m)."""
+    from trailseer.scintillation import streak_flux_psd
+    D, e, z, V = 1.2446, 0.47, 1e4, 100.0
+    f = np.arange(15.0, 45.1, 2.5)
+    one = np.ones(1)
+    s = streak_flux_psd(f, V * one, V * one, one, z * one, one, D, e, 8.0)
+    a = streak_flux_psd(f, V * one, 1e12 * one, one, z * one, one, D, e, 8.0)      # beam -> infinity removes the cancellation
+    assert 0.36 < s.mean() / a.mean() < 0.50
+    assert np.isclose(streak_flux_psd(f, V * one, 1e12 * one, one, z * one, one, D, e).mean() / LayerFlux(z, D, e)(f, V).mean(), 1.0, rtol=0.05)
