@@ -53,7 +53,8 @@ calibrated on one quadrant, then followed through every quadrant the streak cros
   the flicker of OneWeb falls more steeply with frequency than Starlink's on the same nights. It first came out as
   "follows the sweep" (m = 1.66 [0.69, 2.63]; 0 = satellite speed irrelevant, 1 = theory). Two independent reviews then
   found that background stars had been subtracted with a different filter than the streak. Corrected, the result is
-  m = 0.89 [−0.14, 1.91] to 0.99 [0.02, 1.95]: on the boundary of undecided
+  m = 0.89 [−0.14, 1.91] (0.99 [0.02, 1.95] in a reviewer's variant that also rebuilds the Starlink reference; not re-run
+  by us): on the boundary of undecided
   ([`docs/prereg_oneweb_flicker.md`](docs/prereg_oneweb_flicker.md)). The air seen in the flicker would give about 0.6–0.9
   of the wobble at 15–45 Hz, but the weak dependence on satellite speed, in wobble and flicker alike, is unexplained
   ([`docs/theory.md`](docs/theory.md)).

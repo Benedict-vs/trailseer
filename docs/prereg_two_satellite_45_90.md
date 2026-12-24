@@ -16,11 +16,19 @@ together. Two satellites crossing at the same time see different air, so motion 
   time, from the local element sets and the focal-plane layout measured on image headers (corners repeat to 47″).
 - 141 pairs in 92 exposures on 29 nights. 11 pairs lie in the 8 exposures already analysed and are **excluded from the primary
   sample**. 119 of the rest overlap for at least 1 s (median 4.3 s; 77 exposures, 26 nights).
-- Predicted sensitivity (overlap × (n₁·n₂)²): 444 s, against 17.7 s realised in the 8 analysed exposures.
+- **Predicted against realised.** For the 8 analysed pairs the same prediction gives 39 s of sensitivity (overlap × (n₁·n₂)²); 17.7 s
+  were realised (0.45), because not every quadrant of the overlap had been fetched or was usable. The overlaps on disk agree with
+  the predicted geometry quadrant by quadrant (2.45, 1.45, 1.65, 7.2, 1.35, 2.75, 4.8, 3.1 s against 2.4, 1.4, 1.0, 7.1, 1.4, 2.7, 4.7,
+  2.9 s in the analysis).
+- The 119 new pairs have a predicted sensitivity of 444 s. **Expected after losses: roughly 100–150 s, 6 to 8 times what we have.**
+  Losses: in earlier fetches 42% of such satellites were detected (19% of pairs had both; an underestimate, since not all listed
+  nights were fetched), and about 90% of fetched Starlink quadrants were usable.
+- **Eleven further pairs are on disk with both satellites usable but without any overlap in time** (one quadrant per pass was
+  fetched). Their cross-correlation has never been computed, so they count as unseen and stay in the list.
 - **Fetch list (proposal): the 60 pairs with the largest predicted sensitivity.** 82% of the total, 526 quadrants, about 30 GB, about
   13 hours on one IRSA stream. Only quadrants on which one of the two satellites lies during the overlap. The list is fixed by the
   committed table; no pair is added or dropped after a look at its images, except by the pipeline's usual quality cuts.
-- Expected yield: 38–57% of candidate passes reached the manifest in earlier fetches, and 90% of fetched Starlink quadrants were usable.
+- The row "share of pairs usable 0.3" of the table below is the one that matches these losses.
 
 ## Design calculation (`scripts/ztf_pair_power.py`, `data/ztf/pair_power_45_90.log`)
 Real wobble series placed in each candidate pair's predicted geometry, common motion injected, existing statistic.
@@ -33,7 +41,8 @@ Real wobble series placed in each candidate pair's predicted geometry, common mo
 
 **These numbers are optimistic.** For the 8 analysed pairs the same simulator gives a shift of +20 for a share of 0.3, where the real
 test's own injection gives +12 (noise 5.7 against 8.3). Reasons: one unbroken series per satellite, and a timing error of at most
-0.5 s instead of 1 s. Allowing for that, the realistic reach is a share of about 0.15–0.2.
+0.5 s instead of 1 s. Allowing for that and for the losses above, **the realistic reach is a common share of about 0.2**, against
+0.25–0.3 now. That would cover most of the range in which vibration could explain the gap (0.2–0.4), but not all of it.
 
 ## Still to fix before freezing (review 4 named the first three)
 1. **What the share means.** The existing statistic correlates the time derivative, so it weights the top of the band four times more
