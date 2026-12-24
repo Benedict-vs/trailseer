@@ -50,7 +50,7 @@ test's own injection gives +12 (noise 5.7 against 8.3). Reasons: one unbroken se
 2. **Direction of the motion.** The existing weights assume the same motion in all directions and are blind to north–south-only
    motion. Fix: a statistic that does not assume the direction (two-sided per pair), plus a fit of the 2×2 covariance over pairs.
 3. **Sensitivity quoted in advance** from the no-signal distribution, not from where the observed value happens to fall.
-4. **Position fit:** the one chosen by `docs/spec_fit_validation.md` (run in progress).
+4. **Position fit:** the frozen fit. The faster fit was not adopted (`docs/spec_fit_validation.md`, result).
 5. **Positive control on the real geometry:** a share of 0.2 injected into the fetched series must be found in at least 80% of trials.
    Otherwise no verdict.
 6. Decision rule with numbers, after 1–3 are implemented and simulated on the 8 analysed exposures (already seen, so usable for

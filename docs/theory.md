@@ -104,16 +104,18 @@ and 2.8 and 3.4 at 45 Hz (`figures/theory_weights.png`).
 | OneWeb flicker falls more steeply than Starlink's ($m = 1$; 0 if speed is irrelevant) | $m = 0.89$ [−0.14, 1.91] after correcting the star subtraction; 0.99 [0.02, 1.95] with the Starlink reference rebuilt too (reviewer's run). As pre-registered: 1.66 [0.69, 2.63], withdrawn | **undecided** (review 4; `docs/prereg_oneweb_flicker.md`) |
 | Starlink flicker falls with satellite speed, exponent −0.7 to −0.9 (5–15 Hz), −0.2 to −0.4 (15–45 Hz) | −0.09 [−0.85, +0.60]; +0.11 [−0.34, +0.54] | weaker than predicted, at the edge of the intervals (review 4) |
 | Flicker/wobble ratio, level at 15–45 Hz | measured / predicted 0.62–1.02 | agrees to 0–40%; wind-only air fails by a factor of 40 |
-| Wobble power at 45–90 Hz from the same air | 0.52–0.75 of the measured power | too weak |
-| Wobble grows with sweep speed, band exponent +1.1 to +1.4 (15–45 Hz), +1.4 to +1.5 (45–90 Hz) | +0.54 ± 0.16; +0.55 ± 0.20 | **too weak** |
+| Wobble power at 45–90 Hz from the same air | 0.52–0.65 of the measured power (profiles that fit the flicker) | too weak |
+| Wobble grows with the satellite's rate; regression exponent through the real estimator, from the scan: +0.9 to +1.4 (15–45 Hz), +1.1 to +1.7 (45–90 Hz) | +0.54 ± 0.16; +0.55 ± 0.20 | **too weak**, least so for an 8 km layer (+1.1 at 45–90 Hz) |
 | Flicker/wobble ratio: exponent of rate minus exponent of airmass = −2.0 for every swept model | −1.56 [−1.94, −1.22] | **too weak by about 0.45** |
 
 The two ratio rows are new and exploratory (`scripts/ztf_closure_ratio.py`). Turbulence strength cancels in the ratio, so changing turbulence is
 not the reason for the weak speed dependence. The wind-only comparison uses the light entering the aperture for the flicker.
 
 **Corrections after review 4.**
-- **Band exponents.** An earlier version of this table quoted the local exponents at 25 and 64 Hz (+0.8 to +1.1, about +2) against measured band
-  values. The predictions for the band averages are the ones above.
+- **Speed exponents.** An earlier version of this table quoted the exponents of the layer speed at 25 and 64 Hz (+0.8 to +1.1, about +2)
+  against measured regression coefficients on the satellite's rate. The like-for-like predictions are those of the consistency scan
+  (models without a non-scaling term), now in the table. For one 10 km layer the band exponents of the layer speed are +1.1 to +1.4
+  and +1.4 to +1.5.
 - **Ratio.** Within a satellite class, rate and airmass are correlated at −0.87, so the rate exponent alone (−0.36 [−0.78, 0.00] against −1.1 to
   −1.7) mixes two directions. The combination above is the one every swept model predicts alike. The airmass exponent alone is too strong:
   +1.20 [0.70, 1.72] against +0.4 to +0.9.
@@ -133,8 +135,8 @@ not the reason for the weak speed dependence. The wind-only comparison uses the 
 | Stars behind the streak | more wobble in starry fields, fast | injection: +1 ± 2% at 45–90 Hz; from the cleanest to the starriest quarter of the sections the 90–150 Hz power rises by 0.21 dex, the 45–90 Hz power by 0.06 dex | too small below 90 Hz; contributes at 90–150 Hz |
 | The satellite itself: centre of light wandering over the body | 1 m at 800 km is 0.26″, so size alone does not exclude it. Falls with distance, so airmass exponent about −1.7; no link to turbulence | airmass exponent +1.6; linked to the flicker (r = 0.55) | not the main source |
 
-**The fast wobble (45–90 Hz).** Swept air gives 0.52–0.75 of it. Image shape (+10%) and stars (+1%) do not close the gap, and the
-pipeline returns 0.92–0.96 of a known wobble in this band, so it does not create power. About 20–40% remains.
+**The fast wobble (45–90 Hz).** Swept air gives 0.52–0.65 of it. Image shape (+10%) and stars (+1%) do not close the gap, and the
+pipeline returns 0.92–0.96 of a known wobble in this band, so it does not create power. About 25–40% remains.
 - **The extra jitter above 400 Hz is not the cause** (`docs/noise_floor.md`). It comes from the changing image shape on the pixel grid.
   The power at 45–90 Hz does not depend on the streak's angle to the pixels, and a fit that follows the shape gives 0.92–0.96 of it.
 - **Telescope vibration** in this band is below about 25–30% of the power (two satellites at once), so it can still be part of it.
