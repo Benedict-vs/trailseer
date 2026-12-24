@@ -267,3 +267,11 @@ decision-rule arithmetic.
 ## Added 2026-12-24: count of exposures with two satellites (`scripts/ztf_count_pairs.py`, draft `docs/prereg_two_satellite_45_90.md`)
 119 pairs not yet analysed overlap for at least 1 s on the cached nights. Expected sensitivity after losses: 6 to 8 times the present
 one; reach about a common share of 0.2 at 45–90 Hz. Nothing has been fetched; the test design is a draft.
+
+## Added 2026-12-25: the larger two-satellite test was dropped before any download (`docs/prereg_two_satellite_45_90.md`)
+- The count of 2026-12-24 (119 pairs, reach about 0.2) did not survive a proper plan: 79 of 118 candidate pairs contain a satellite
+  that an earlier fetch had already found unusable, the yields are lower than assumed, and most remaining pairs are not parallel.
+- Simulated with the real test's machinery, the 36 remaining pairs detect a common share of 0.4 with a chance of at most 0.46, where
+  the 8 analysed pairs reach 1.00. Nothing was fetched.
+- Existing limit at 45–90 Hz in terms of the wobble itself: about 0.28–0.33 (noise floor 10% of the tested power). The unexplained
+  25–40% of the fast wobble may or may not be vibration.
