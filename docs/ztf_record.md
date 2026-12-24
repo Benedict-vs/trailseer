@@ -238,8 +238,8 @@ flicker–wobble cross-spectrum, the closure factor, the pre-registration timeli
 decision-rule arithmetic.
 
 **Where the project stands after review 4**
-- No test on unseen data has confirmed that the satellite's sweep shapes the wobble or the flicker. The OneWeb flicker test is on the
-  boundary of undecided, with a point estimate near the swept prediction.
+- No test on unseen data has confirmed that the satellite's sweep shapes the wobble or the flicker. The OneWeb flicker test is
+  undecided: 0.89 with an uncertainty of about 0.5, and sensitive to how the star strips' slow trend is handled.
 - Exploratory, on Starlink: the corrected flicker theory fits the flicker's spectrum, colour and airmass dependence; swept tilt from
   that air gives about 0.6–0.9 of the 15–45 Hz wobble for the fitting profiles.
 - Against a simple swept picture: the speed dependence is too weak in the wobble, in the flicker and in their ratio.
@@ -254,7 +254,8 @@ decision-rule arithmetic.
 - The 45–90 Hz share for the profiles that fit the flicker is 0.52–0.65, not 0.52–0.75.
 - Noise floor: the growth with angle is a factor of 1.7 in the confirmation sample, against 5–6 in the other two.
 - Its repaired OneWeb value (m = +0.90 to +1.00) differs from Fable's and ours (+0.60) because it left the strips' slow trend in. With a
-  cubic trend removed, as for the streak, its own strips give +0.50 to +0.60.
+  cubic trend fitted as for the streak, its own strips give +0.60. A cubic fitted without replacing outliers gives −0.10, so the
+  low-frequency end of this result is fragile (`docs/prereg_oneweb_flicker.md`, last table).
 
 ## Added 2026-12-24: validation of the faster position fit (`docs/spec_fit_validation.md`)
 - Criteria fixed and committed before the run. **Outcome: not adopted.** The two-step version met five of six criteria; its gain at
