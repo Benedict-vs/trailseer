@@ -176,7 +176,8 @@ $$\frac{\delta F}{F} = -\frac{1}{\omega}\frac{d\theta_\parallel}{dt}, \qquad \fr
   2.8, 1.0, 0.7 (10⁻⁶ /Hz; north–south, intermediate, east–west streaks). This is the first check of the brightness kernel
   against a motion of known size.
 - **Not the pixel grid:** the peak is at 81 Hz for all three thirds of pixel rate (0.57 to 0.91 ms per pixel) and remains when
-  streaks with a pixel-grid line at 70–95 Hz are left out. Weak in April 2022; not seen at this frequency in 2019–21.
+  streaks with a pixel-grid line at 70–95 Hz are left out. Weak in April 2022. For 2019–21 the outside agent found no line in
+  the power of 95 streaks but a quadrature term of the same sign (+3.1 ± 0.6); not re-measured here.
 - **Consequences:** bands now end at 75 Hz. With 0.2 s segments the 75 Hz bin receives 5.5% of the line's power, the 70 Hz bin
   none. The line is a ready positive control for the star test: every star should show it at once, north–south.
 
@@ -229,17 +230,23 @@ returns, relative to the tilt formula of the two layers:
 (High layer at the strength the real flicker implies, $r_0$ = 0.218 m. With the 1.5 times stronger layer of the table above:
 1.23, 1.01, 1.02 at 15–45 Hz and 1.15, 1.00, 0.94 at 45–75 Hz.)
 
-- **Speed:** the chain responds more for slow sweeps. Against the tilt formula the wobble's rate exponent is lower by
-  0.33 ± 0.17 at 15–45 Hz, 0.32 ± 0.18 at 45–75 Hz and 0.8 ± 0.1 at 90–150 Hz. The outside agent's independent runs gave
-  0.29 ± 0.10, 0.42 ± 0.11 and 0.97 ± 0.12. This is about half of the wobble's missing rate dependence at 15–45 Hz (measured
-  +0.5 to +0.6 against +0.9 to +1.5 for layers at 6–10 km and HV-5/7).
-- **Level:** at the median speed the chain returns about 10% more than the formula below 90 Hz. The shares of section 9d rise
-  by about a tenth; the gap of the fast wobble stays.
-- **Above 90 Hz** the chain returns 1.6 to 2.4 times the formula. Nothing in that band should be compared with the tilt formula.
-- **Limits:** one high and one ground layer; three speeds at one distance; about two standard errors per band from our runs.
-  The dependence on airmass has not been run end to end here (the agent found −0.3). On real streaks the fit exceeds the ±6 px
-  centroid by 1.04 ± 0.02 in the slowest quarter (0.94 ms per pixel); the simulation gives 1.11 ± 0.02 at 1.03 ms. So the
-  simulated pixel stage may overstate the trend.
+- **Speed: a trend, not established.** In these runs the chain returns more for slow sweeps: the ratio falls with speed as
+  the power −0.33 ± 0.17 (15–45 Hz), −0.32 ± 0.18 (45–75 Hz) and −0.8 ± 0.1 (90–150 Hz). The outside agent's runs gave −0.29 ± 0.10,
+  −0.42 ± 0.11 and −0.97 ± 0.12, but they use the same pixel and fit code with other random screens, so they do not test that code.
+  - The paired centre-of-light runs show **no** such trend below 75 Hz: both layers over the formula is 0.93, 0.90, 0.92 at
+    15–45 Hz and 0.92, 0.90, 0.91 at 45–75 Hz for 90, 119, 157 m/s. The non-additive part grows for slow sweeps, and the
+    tilt of the high layer falls short by a similar amount.
+  - So below 75 Hz the trend comes from the pixel and fit stage alone (fit over the fine centre of light at 15–45 Hz: 1.21,
+    1.07, 1.12).
+  - Real streaks show less of it: the fit exceeds the ±6 px centroid by 1.035 ± 0.037 in the slowest tenth (1.04 ms per
+    pixel), where the simulation gives 1.10 ± 0.03.
+  - If real, it would lower the wobble's predicted rate exponent by about 0.3, against a shortfall of 0.3 to 0.9 at 15–45 Hz.
+- **Level:** at the median speed the chain returns 1.0 to 1.1 times the formula below 90 Hz (1.09 ± 0.04 at the calibrated
+  strength, 1.01 ± 0.05 at the stronger one). The gap of the fast wobble stays.
+- **Above 90 Hz** the chain returns 1.6 to 2.4 times the formula, and there the trend with speed is strong. Nothing in that band
+  should be compared with the tilt formula.
+- **Limits:** one high and one ground layer; three speeds at one distance. The dependence on airmass has not been run end to
+  end here (the agent found −0.3).
 
 ### 9c. A correlation between wobble and brightness whose sign follows the wind
 - **Prediction** (`trailseer.scintillation.streak_cross_psd`): with $x$ along the streak in the direction of motion, $y$ the positive
@@ -253,8 +260,9 @@ returns, relative to the tilt formula of the two layers:
   at 6 km, +0.22 ± 0.09 at 10 km. With the wind profiles swapped between nights the signal vanishes: none of 200 swaps reaches
   the true value. 21 of 26 nights have the predicted sign.
 - **Reading:** part of the wobble and part of the flicker come from the same wind-carried air. The signal is a fifth to a third
-  of what one frozen layer carrying all the flicker would give, which is not explained. On two nights where the winds at 4 and
-  10 km differ, the data follow the lower wind. The test says nothing about the sweep speed.
+  of what one frozen layer carrying all the flicker would give, which is not explained. Low-level winds fit better than
+  jet-level winds, but that rests mostly on two nights where the winds at 4 and 10 km differ; heights of 2, 4 and 6 km are not
+  told apart (gains 205, 234, 185). The test says nothing about the sweep speed.
 - A draft pre-registration for unseen nights is in `docs/prereg_wind_sign.md`.
 
 ### 9d. The Starlink flicker with the star control repaired
@@ -270,4 +278,5 @@ flicker change as follows.
 | Ratio level, measured / predicted | 0.54–0.91 (15–45 Hz), 0.43–0.65 (45–75 Hz) | more wobble than the flicker's air gives |
 
 The sentence "the weak speed dependence is not a wobble-only problem" of the corrections after review 4 is withdrawn: with the
-repaired star control the flicker's own exponents agree with swept air. The misfit sits in the wobble.
+repaired star control the flicker's own exponents agree with swept air. On central values the misfit then sits in the wobble;
+the flicker's error of ±0.25 could still hide 0.3 to 0.4 of it.
