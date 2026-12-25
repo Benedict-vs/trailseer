@@ -73,3 +73,34 @@ def streak_flux_psd(f: np.ndarray, V: np.ndarray, beam: np.ndarray, cos_a: np.nd
         phi = 4 * 0.0229 * 0.423 * 4 * np.pi ** 2 * (k2 + L0 ** -2) ** (-11 / 6) * (np.pi * zi) ** 2 * wt      # wavelength cancels
         out += 2 / v * Ji * np.trapezoid(phi * np.interp(k2 ** .5, kk, A2, right=0.0), kp, axis=1)
     return out
+
+
+def streak_cross_psd(f: np.ndarray, V: np.ndarray, beam: np.ndarray, cos_a: np.ndarray, sin_a: np.ndarray, z: np.ndarray, J: np.ndarray,
+                     D: float, eps: float = 0.0, L0: float = np.inf, n: int = 500) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Wobble PSD [rad^2/Hz], PSD of the light per unit streak length [1/Hz] and their quadrature cross-spectrum
+    Im <W* F> [rad/Hz] (all one-sided), summed over frozen layers. Arrays V, beam, z, J as in `streak_flux_psd`.
+
+    Frame: x along the streak in the direction of the satellite's motion, y the positive direction of the wobble W.
+    (cos_a, sin_a) is the direction of v_rel = beam * x_hat - wind, the path of the line of sight through the layer. With
+    theta = (lam / 2 pi) grad(phi) the apparent image displacement (a common sign drops out of every spectrum here):
+        W = theta_y,    dF/F = z d(theta_y)/dy + (w . grad) theta_x / omega
+    so for a Fourier component k of the screen, seen at f = k . v_rel:
+        W ~ i k_y,      F ~ -(k_y^2 + k_x (k . w) / beam) z,      W* F ~ +i k_y (k_y^2 + ...) z
+    The wobble is odd in k_y and the flicker even, so without cross-track wind (sin_a = 0) the cross-spectrum vanishes. With
+    it the line f = k . v_rel is tilted and one sign of k_y carries more power: Im <W* F> has the sign of sin_a, which is
+    the sign of MINUS the wind component along +y. The real part vanishes for a frozen layer.
+    Geometric optics as `streak_flux_psd` (D >> sqrt(lam z)); wavelength cancels.
+    """
+    kp = np.r_[-np.logspace(1.2, -3.5, n // 2), np.logspace(-3.5, 1.2, n // 2)]
+    kk = np.logspace(-4, 1.4, 1500)
+    A2 = ((_jinc(D * kk) - eps ** 2 * _jinc(eps * D * kk)) / (1 - eps ** 2)) ** 2
+    f = np.asarray(f, float); PW, PF, QI = np.zeros(len(f)), np.zeros(len(f)), np.zeros(len(f))
+    for v, b, c, s, zi, Ji in zip(V, beam, cos_a, sin_a, z, J):
+        kl = f[:, None] / v
+        kx, ky, k2 = kl * c - kp[None] * s, kl * s + kp[None] * c, kl ** 2 + kp[None] ** 2
+        wt = k2 - kx * f[:, None] / b
+        base = 0.0229 * 0.423 * (k2 + L0 ** -2) ** (-11 / 6) * np.interp(k2 ** .5, kk, A2, right=0.0)     # phase spectrum / ((2 pi / lam)^2 J)
+        PW += 2 / v * Ji * np.trapezoid(base * (2 * np.pi) ** 2 * ky ** 2, kp, axis=1)
+        PF += 2 / v * Ji * np.trapezoid(base * (2 * np.pi) ** 4 * zi ** 2 * wt ** 2, kp, axis=1)
+        QI += 2 / v * Ji * np.trapezoid(base * (2 * np.pi) ** 3 * zi * ky * wt, kp, axis=1)
+    return PW, PF, QI
