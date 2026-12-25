@@ -275,3 +275,71 @@ one; reach about a common share of 0.2 at 45–90 Hz. Nothing has been fetched; 
   the 8 analysed pairs reach 1.00. Nothing was fetched.
 - Existing limit at 45–90 Hz in terms of the wobble itself: about 0.28–0.33 (noise floor 10% of the tested power). The unexplained
   25–40% of the fast wobble may or may not be vibration.
+
+## Added 2026-12-25: an outside agent's explanations, checked, and four follow-ups (`docs/theory.md` section 9)
+An agent with a fresh context (Claude Opus 5.6; report and work files kept locally in `data/reviews/ideas_2026-12-25/`) was asked to
+explain two open findings: the weak dependence on satellite speed, and the unexplained part of the fast wobble. Its main claims were
+checked against its own logs and then redone with our own code. Everything here is exploratory: the data had been seen.
+
+**1. The "80 Hz bump" is a line at 81–82 Hz from north–south image motion. Confirmed.** (`scripts/ztf_line81.py`,
+`figures/ztf_line81.png`)
+- Wobble of east–west streaks 3.3 times the neighbouring frequencies, north–south streaks 1.4 times; brightness the reverse (2.3, 1.4).
+- About 6 mas rms north–south; east–west motion has 0.18 of that power.
+- The brightness excess predicted from the wobble excess, with no free parameter, is 2.5, 1.1, 0.8 against measured 2.8, 1.0,
+  0.7 (10⁻⁶ /Hz). First check of the brightness theory against a motion of known size.
+- Same frequency at all pixel rates, so not a pixel-grid line. Weak in April 2022, not seen at this frequency in 2019–21.
+- **Bands end at 75 Hz from now on.** The pre-specified scan and the frozen results keep their 45–90 Hz band; the line is inside it.
+
+**2. Star control of the Starlink flicker repaired, validated and adopted.** (`docs/spec_flicker_star_control.md`, criteria fixed
+before the run)
+- The published control removed too little star light: strips high-pass filtered, a lower outlier threshold than the streak's,
+  and the lower of two strips. Repaired, the star term is 0.16 of the net flicker, not 0.05, and the flicker level is 10% lower.
+- Validation on real star backgrounds (synthetic streaks on strips, 20 realisations): no flicker in gives none out (within 0.4%);
+  two known speed laws are recovered to 0.03 in the rate exponent and come out 0.56 apart (0.60 put in).
+- Flicker's rate exponent: −0.67 ± 0.57 at 5–15 Hz, −0.22 ± 0.25 at 15–45 Hz; airmass exponent +2.63 ± 0.35. All agree with
+  swept air. The earlier values (−0.09, +0.11) were biased at 5–15 Hz by the filter and within the error at 15–45 Hz.
+- **Withdrawn:** "the weak speed dependence is in the flicker too" (review 4).
+- **Unchanged:** the flicker/wobble ratio at 15–45 Hz depends on the rate too weakly for layers at 6–10 km (−0.70 [−1.15, −0.31]
+  against −1.3 to −1.7). The agent's "rate minus airmass = −1.9, repaired" is reproduced (−1.83), but that difference improved
+  because the airmass exponent moved away from its prediction. The misfit is in the wobble.
+- Shares of the wobble that swept tilt from the flicker's air explains: 0.54–0.91 at 15–45 Hz, 0.43–0.65 at 45–75 Hz.
+
+**3. Simulations at the sample's real geometry.** (`scripts/sim_streak_checks.py`)
+- The earlier wave-optics checks used a layer 10 km away; the sample's median is 19 km.
+- **Confirmed in mechanism:** the two layers together produce image motion that neither produces alone, about 2.5e-6 arcsec²/Hz at
+  45–75 Hz for the median geometry, scaling as (distance)² × (strength of each layer) / (sweep speed). In paired runs it is
+  +26%, +19%, +7% of the high layer's tilt at 90, 119 and 157 m/s.
+- **Too small to explain the fast wobble:** scaled to the real flicker it is about 10% of the measured wobble at 45–75 Hz.
+- The fit and the ±6 px centroid agree on simulated images (1.03 ± 0.03) as on real ones (1.02).
+- **End to end** (pixels, noise, fit, floor subtraction), at the strength the real flicker implies, the simulated chain returns
+  1.25, 1.09, 1.04 times the tilt formula at 15–45 Hz for sweeps of 90, 119 and 157 m/s; 1.22, 1.08, 1.02 at 45–75 Hz; 2.4, 1.6,
+  1.6 at 90–150 Hz.
+- **Speed dependence, reproduced:** the chain responds more for slow sweeps, which lowers the wobble's predicted rate exponent by
+  0.33 ± 0.17 (15–45 Hz) and 0.32 ± 0.18 (45–75 Hz). The agent's independent runs gave 0.29 ± 0.10 and 0.42 ± 0.11. This is about
+  half of the wobble's missing speed dependence. Promising, not secured: two standard errors per band from our runs, one high
+  layer, and the airmass dependence of the response was not run by us.
+- **Levels:** about 10% above the formula at the median speed, so the shares in item 2 rise by about a tenth and the gap of
+  the fast wobble stays. Above 90 Hz the chain returns 1.6 to 2.4 times the formula; that band cannot be compared with it.
+- **Open:** the simulated tilt of the high layer alone is below the formula (0.88 at 19 km, 0.97 when half as strong); cause
+  not identified.
+
+**4. A correlation between wobble and brightness whose sign follows the wind. Confirmed with our own derivation and code.**
+(`trailseer.scintillation.streak_cross_psd`, `scripts/sim_streak_crosswind.py`, `scripts/ztf_wind_cross.py`)
+- Prediction: air drifting across the streak makes wobble and brightness correlated in quadrature, with the sign of the wind's
+  cross-track component. Wave optics reproduces sign and size (0.8 to 1.0 of the formula; nothing without drift).
+- Data, 564 sections on 26 nights, ERA5 winds at a fixed height, nothing fitted: measured / predicted +0.19 ± 0.03 (layer 4 km
+  above the telescope), +0.24 ± 0.04 (6 km), +0.22 ± 0.09 (10 km). None of 200 swaps of the wind profiles between nights reaches
+  the true value. 21 of 26 nights have the predicted sign.
+- The signal is a fifth to a third of what one frozen layer carrying all the flicker would give. Not explained.
+- It links part of the wobble and of the flicker to wind-carried air and prefers winds at 4–6 km. It does not test the sweep speed.
+- Draft pre-registration for eight unseen nights: `docs/prereg_wind_sign.md` (about 27 GB; not frozen, nothing fetched).
+- Unexplained by-product: a small in-phase term (coherency +0.03, positive on 24 of 26 nights).
+
+**The agent's other claims, as they stand after checking**
+- "Star light explains the flicker's weak speed dependence": the fault is real and now repaired (item 2). At 15–45 Hz the exponent
+  moved by about one standard error, and only when other strips were used.
+- "With the simulated pipeline one 10 km layer fits the wobble exponents": the speed part of its correction is reproduced
+  (item 3). The airmass part, which its fit also needs, is not yet checked.
+- Faults it found, confirmed by reading the code: the star control (item 2); simulations at 10 km distance (item 3); the
+  injection behind "the pipeline does not create power" shifts a profile of fixed shape; "near-zero coherence required by
+  symmetry" holds only without cross-track wind; the 45–90 Hz band contains the line. All corrected in `docs/theory.md`.
