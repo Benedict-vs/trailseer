@@ -217,10 +217,29 @@ earlier "the fit does not inflate the wobble" stands for what it tested: fit and
 of light of the finely sampled streak the fit has 1.06 ± 0.03 (15–45 Hz) and 1.17 ± 0.03 (45–90 Hz) of the power. Part of that is
 the window: the fine centre of light is taken within ±6″ without correcting for the light outside.
 
-**End to end.** At the median geometry (19 km, 119 m/s) the full chain (pixels, noise, fit, floor subtraction, blur correction)
-returns 1.01 ± 0.05, 1.00 ± 0.06, 1.03 ± 0.05 and 1.50 ± 0.07 times the tilt formula at 15–45, 45–75, 45–90 and 90–150 Hz. Below
-90 Hz the deficit of the tilt and the two additions cancel, so the shares quoted against the tilt formula stand at the median
-geometry. Above 90 Hz the chain reports half as much again as the formula.
+**End to end.** The full chain (pixels, noise, fit, floor subtraction, blur correction; 16 streaks at two angles per case)
+returns, relative to the tilt formula of the two layers:
+
+| Sweep speed at 19 km | 15–45 Hz | 45–75 Hz | 90–150 Hz |
+|---|---|---|---|
+| 90 m/s | 1.25 ± 0.09 | 1.22 ± 0.09 | 2.43 ± 0.10 |
+| 119 m/s | 1.09 ± 0.04 | 1.08 ± 0.07 | 1.58 ± 0.06 |
+| 157 m/s | 1.04 ± 0.06 | 1.02 ± 0.07 | 1.57 ± 0.09 |
+
+(High layer at the strength the real flicker implies, $r_0$ = 0.218 m. With the 1.5 times stronger layer of the table above:
+1.23, 1.01, 1.02 at 15–45 Hz and 1.15, 1.00, 0.94 at 45–75 Hz.)
+
+- **Speed:** the chain responds more for slow sweeps. Against the tilt formula the wobble's rate exponent is lower by
+  0.33 ± 0.17 at 15–45 Hz, 0.32 ± 0.18 at 45–75 Hz and 0.8 ± 0.1 at 90–150 Hz. The outside agent's independent runs gave
+  0.29 ± 0.10, 0.42 ± 0.11 and 0.97 ± 0.12. This is about half of the wobble's missing rate dependence at 15–45 Hz (measured
+  +0.5 to +0.6 against +0.9 to +1.5 for layers at 6–10 km and HV-5/7).
+- **Level:** at the median speed the chain returns about 10% more than the formula below 90 Hz. The shares of section 9d rise
+  by about a tenth; the gap of the fast wobble stays.
+- **Above 90 Hz** the chain returns 1.6 to 2.4 times the formula. Nothing in that band should be compared with the tilt formula.
+- **Limits:** one high and one ground layer; three speeds at one distance; about two standard errors per band from our runs.
+  The dependence on airmass has not been run end to end here (the agent found −0.3). On real streaks the fit exceeds the ±6 px
+  centroid by 1.04 ± 0.02 in the slowest quarter (0.94 ms per pixel); the simulation gives 1.11 ± 0.02 at 1.03 ms. So the
+  simulated pixel stage may overstate the trend.
 
 ### 9c. A correlation between wobble and brightness whose sign follows the wind
 - **Prediction** (`trailseer.scintillation.streak_cross_psd`): with $x$ along the streak in the direction of motion, $y$ the positive
