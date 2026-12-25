@@ -336,7 +336,10 @@ before the run)
 - The signal is a fifth to a third of what one frozen layer carrying all the flicker would give. Not explained.
 - It links part of the wobble and of the flicker to wind-carried air. Low-level winds fit better than jet-level winds, mostly on
   the strength of two nights. It does not test the sweep speed.
-- Draft pre-registration for eight unseen nights: `docs/prereg_wind_sign.md` (35–40 GB on disk; not frozen, nothing fetched).
+- **Pre-registered on 2026-12-25** (`docs/prereg_wind_sign.md`), frozen before any image of the new nights was requested: eight
+  unseen nights, 402 candidate passes, all quadrants, layer 4 km above the telescope, verdict from 2000 swaps of the nights'
+  wind profiles. The fixed chain (`scripts/ztf_wind_sign_test.py`) was rehearsed on the two seen samples as if they were new:
+  401 sections, +0.156 ± 0.037, 1 of 2000 swaps reaches the true value; 190 sections, +0.202 ± 0.046, 0 of 2000. Result pending.
 - Unexplained by-product: a small in-phase term (coherency +0.03, positive on 24 of 26 nights).
 
 **The agent's other claims, as they stand after checking**
