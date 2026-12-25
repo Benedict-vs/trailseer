@@ -66,8 +66,8 @@ calibrated on one quadrant, then followed through every quadrant the streak cros
   theory predicts from the wobble with no free parameter ([`figures/ztf_line81.png`](figures/ztf_line81.png)). (2) Wobble
   and brightness are correlated with a quarter-period shift whose sign follows the ERA5 wind across the streak, as frozen
   wind-carried air predicts; with the winds of other nights the signal vanishes (0 of 200 swaps). Its size is a fifth to a
-  third of the prediction. A test on unseen nights is drafted, not yet run
-  ([`docs/prereg_wind_sign.md`](docs/prereg_wind_sign.md)).
+  third of the prediction. A test on eight unseen nights was pre-registered on 25 December 2026, before any of their images
+  was requested ([`docs/prereg_wind_sign.md`](docs/prereg_wind_sign.md)); result pending.
 - **The ZTF pilot is frozen** (December 2026): [`docs/ztf_record.md`](docs/ztf_record.md) lists every test, its
   pre-registration status and result, the post-hoc findings, and what the data do and do not establish. ZTF cannot
   deliver a C_n²(h) profile (one usable half-decade in frequency, no choice of passes).

@@ -43,8 +43,10 @@ def sky_frame(p: dict, hdr) -> dict:
     from astropy.coordinates import AltAz, EarthLocation, SkyCoord
     from astropy.time import Time
     from astropy.wcs import WCS
-    w = WCS(hdr); c0 = w.pixel_to_world(1536., 1540.); d = 20 * u.arcsec; px = lambda c: np.array([float(v) for v in w.world_to_pixel(c)]); o = px(c0)
-    E, N = px(c0.spherical_offsets_by(d, 0 * u.arcsec)) - o, px(c0.spherical_offsets_by(0 * u.arcsec, d)) - o; E, N = E / np.hypot(*E), N / np.hypot(*N)
+    if hdr is None: E, N = np.array([1., 0.]), np.array([0., 1.])        # no image: work in sky axes (east, north); only scalar products matter
+    else:
+        w = WCS(hdr); c0 = w.pixel_to_world(1536., 1540.); d = 20 * u.arcsec; px = lambda c: np.array([float(v) for v in w.world_to_pixel(c)]); o = px(c0)
+        E, N = px(c0.spherical_offsets_by(d, 0 * u.arcsec)) - o, px(c0.spherical_offsets_by(0 * u.arcsec, d)) - o; E, N = E / np.hypot(*E), N / np.hypot(*N)
     aa = AltAz(obstime=Time(p["jd"], format="jd"), location=EarthLocation(lat=ztf.ZTF_LAT * u.deg, lon=ztf.ZTF_LON * u.deg, height=ztf.ZTF_ALT * u.m))
     a0 = SkyCoord(az=p["az"] * u.deg, alt=p["el"] * u.deg, frame=aa).icrs; a1 = SkyCoord(az=p["az"] * u.deg, alt=(p["el"] + .02) * u.deg, frame=aa).icrs
     dE, dN = a0.spherical_offsets_to(a1); up = np.array([dE.deg, dN.deg]); up /= np.hypot(*up); right = np.array([-up[1], up[0]])            # (east, north) components; north up -> right = west
@@ -86,6 +88,7 @@ def job(a: tuple) -> dict:
                    rate_pred=float(np.hypot(*b) / 1e4 / p["X"] * AS), rate=ztf.ZTF_PIXSCALE / dt)
         if n * dt >= 1.5:                                                    # 1 Hz bins for the 81-82 Hz line; stored order (no time reversal)
             n1 = int(round(1.0 / dt)); f1, S1 = csd(y, x, fs=1 / dt, nperseg=n1, noverlap=n1 // 2, detrend="linear"); k = (f1 >= 80.5) & (f1 <= 82.5); out["line"] = float(S1[k].imag.mean())
+            side = ((f1 >= 65.5) & (f1 <= 76.5)) | ((f1 >= 87.5) & (f1 <= 98.5)); out["line_net"] = out["line"] - float(S1[side].imag.mean())      # quadrature of the neighbouring bins removed
     except Exception as e:
         out["error"] = f"{type(e).__name__}: {e}"
     return out

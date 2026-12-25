@@ -1,7 +1,8 @@
-# Wind-signed link between wobble and brightness: draft pre-registration
+# Wind-signed link between wobble and brightness: pre-registration
 
-**Status: DRAFT of 2026-12-25. Not frozen, nothing fetched.** It becomes binding with a commit that freezes this text and the
-analysis code, made before any image of the new nights is downloaded.
+**Status: FROZEN on 2026-12-25 by the commit that adds this sentence, before any image of the new nights was requested.**
+Benedict approved the download of all quadrants and the layer height of 4 km on 2026-12-25. Winds for the new nights were
+fetched before the freeze; they are an input of the prediction and of the power calculation below, not data of the test.
 
 ## What is tested
 A frozen layer of air that drifts **across** a streak makes the streak's position (wobble $W$) and its brightness ($F$) correlated
@@ -54,49 +55,87 @@ The agent that proposed this observable found the same with its own code (`data/
 ## New data
 - **Nights:** the eight nights selected on 2026-12-12 for the amplitude confirmation and never fetched: 2022-04-24, 05-09, 06-10,
   06-17, 09-21, 10-06, 10-09, 12-22. They were chosen from 250 hPa winds and orbit geometry alone, before any image was seen, and
-  for another purpose.
-- **Passes:** all 402 candidate Starlink passes already listed for these nights (`data/ztf/crossings_starlink_confirm.csv`).
-- **Quadrants:** every quadrant the streak crosses.
-- **Expected size**, from the two earlier fetches (recounted 2026-12-25; an earlier figure of 27 GB counted analysed sections
-  instead of downloaded quadrants):
-  - passes with a usable quadrant: 160 to 200 of the 402 (earlier yields 0.39 and 0.57; 41 candidates belong to satellites that
-    were tried before and never usable, 93 to satellites usable before, 268 to satellites never tried);
-  - 3.65 quadrants kept per pass at 57 MB each, and 2.1 analysed sections per pass;
-  - **all quadrants: 330 to 410 sections, 33 to 42 GB on disk, about 45 to 55 GB transferred (failed candidates included),
-    19 to 24 hours** at IRSA's rate on one stream;
-  - **at most two quadrants per pass: 180 to 230 sections, 18 to 23 GB on disk, about 13 to 15 hours.**
+  for another purpose. No image of these nights is on disk and none of their passes is in any manifest (checked by
+  `scripts/ztf_wind_sign_prepare.py candidates`).
+- **Passes:** all 402 candidate Starlink passes listed for these nights on 2026-12-12 (`data/ztf/crossings_starlink_wind.csv`,
+  the rows of `crossings_starlink_confirm.csv` that were not in the 16-night fetch).
+- **Quadrants:** every quadrant the streak crosses (Benedict's decision of 2026-12-25).
+- **Fetch:** `scripts/fetch_supervised.py`, one stream, tag `windsign`, with the fetch's usual rules.
+- **Expected size**, from the two earlier fetches: 160 to 200 passes with a usable quadrant, 33 to 42 GB on disk, about 45 to
+  55 GB transferred, 19 to 24 hours.
 
 ## Analysis, fixed
-- Code at the freezing commit: `ztf_flicker_extract2.py`, `ztf_flicker_stars.py` (primary star control), `ztf_wind_cross.py`.
-- Layer 4 km above the telescope, outer scale 8 m. One ERA5 profile per night (the hour of the night's first pass), used for
-  the true and for the swapped winds alike. (In the seen data the pass's own hour gives a gain of 234, the night's first hour
-  264; the null was computed with the latter.)
-- Band 10–70 Hz; 5 Hz bins on pixel-grid lines are left out as in all analyses.
-- Sections: positive net brightness power at 15–45 Hz and star term at most 2.65e-6 /Hz (the value of the seen sample).
-- Statistic: signed χ² gain $G$ of the prediction. Null: 2000 night swaps among the new nights, no night left in place.
+One script runs the whole chain, `scripts/ztf_wind_sign_test.py new`, at the commit that freezes this text. It is run once,
+after the fetch has finished.
+
+1. Quadrant analysis as for every earlier sample (`ztf_v2_rerun.quadrant`); only quadrants it calls usable.
+2. Brightness series and the primary star control of `docs/spec_flicker_star_control.md`. A section is kept if its star term
+   is at most 2.65e-6 /Hz (the value of the seen sample) and its net brightness power at 15–45 Hz is positive.
+3. Cross-spectrum of wobble and brightness in time order, 0.2 s segments, at least three. Geometry from the orbit elements in
+   the manifest, at the quadrant's mid-time.
+4. Prediction: one frozen layer **4 km above the telescope**, outer scale 8 m, strength from the section's own net brightness
+   power at 15–45 Hz. **One ERA5 profile per night**, at the full hour nearest the median time of the night's candidate passes:
+
+   | Night | Hour (UT) | Wind at 4 km above the telescope (east, north) [m/s] | Wind at 10 km |
+   |---|---|---|---|
+   | 2022-04-24 | 12 | (+15.9, −13.7) | (+34.6, −7.2) |
+   | 2022-05-09 | 11 | (+30.6, +2.9) | (+34.0, +12.8) |
+   | 2022-06-10 | 09 | (−9.5, +1.8) | (−14.4, −9.4) |
+   | 2022-06-17 | 09 | (+8.0, +14.8) | (+14.6, +32.2) |
+   | 2022-09-21 | 12 | (+13.3, +20.2) | (+23.0, +30.1) |
+   | 2022-10-06 | 12 | (−1.1, −7.5) | (+9.1, −18.9) |
+   | 2022-10-09 | 12 | (−4.3, −3.4) | (+5.0, −7.0) |
+   | 2022-12-22 | 02 | (+8.3, −13.1) | (+15.8, −24.8) |
+
+   ERA5 on pressure levels from the Copernicus Climate Data Store, interpolated to the site, as for the confirmation sample
+   (`scripts/ztf_wind_sign_prepare.py winds`).
+
+5. Band 10–70 Hz in 5 Hz bins; bins on pixel-grid lines are left out as in all analyses.
+6. Statistic: signed χ² gain $G$ of the prediction, with weights from the measured spectra. Null: 2000 swaps of the nights'
+   wind profiles, no night left in place.
 
 ## Decision rule
 - **Confirmed:** $m > 0$ and at most 1% of the night swaps reach $G$.
 - **Not confirmed:** more than 5% reach it.
 - Between the two: undecided.
-- **Void:** fewer than 150 sections or fewer than 6 nights after all cuts, or a failed check of the sign conventions (median
-  |cos| below 0.99, or the 81–82 Hz quadrature term wrong in sign by at least 2 SD; the line is weak in spring 2022, so a
-  term consistent with zero does not void the test). The cause is then reported instead of a verdict.
+- **Void:** fewer than 150 sections or fewer than 6 nights after all cuts; or the direction of motion from the orbit disagrees
+  with the streak (median |cos| below 0.99); or the 81–82 Hz quadrature term, with the neighbouring bins subtracted, has the
+  wrong sign by at least 2 SD. The script prints these checks before the statistic. The cause is then reported instead of a
+  verdict.
 
 Reported as well, without weight in the verdict: $m$ with its night bootstrap; the share of nights with the predicted sign; the
 same for a layer at 10 km; the in-phase term.
 
-## Power
-The same procedure on eight nights drawn at random from the 26 seen ones (300 draws; median 173 sections) gives p ≤ 0.01 in 91%
-of the draws and p ≤ 0.05 in 99%. This is optimistic, because the effect was found in these data, and it is not yet a
-calculation for the planned nights: two of them are in June, and the night swap only discriminates if the eight wind profiles
-differ enough. The planned sample should hold one to two times as many sections as a typical draw.
+## Rehearsal of the fixed chain on the seen samples
+The chain has no access to the pass tables of earlier analyses, so it was run on each seen sample as if it were new
+(`data/ztf/wind_sign_expl.log`, `wind_sign_conf.log`). For these nights only the passes' own hours of ERA5 are on disk, so the
+cached hour nearest to the rule's hour was used.
 
-## Open before freezing
-1. Benedict's approval of the download, and the choice between all quadrants and two per pass.
-2. ERA5 profiles for the eight nights (public ARCO-ERA5, a few small requests, as for all earlier nights). With them, before
-   freezing: the predicted signal and the night swaps on the planned geometry (median flicker and noise of the seen sample), to
-   replace the power figure above and to check that the eight profiles differ enough.
-3. The height: 4 km is proposed (largest gain, smallest error in the seen data; 2 and 6 km are equally far outside the null).
-4. In the check of the 81–82 Hz term, subtract the quadrature of the neighbouring bins. Uncorrected it gives 2.2e-5 against
-   1.5e-5 from the powers.
+| Seen sample | Sections, nights | $m$ at 4 km | $G$ | Night swaps reaching $G$ | Nights with the predicted sign |
+|---|---|---|---|---|---|
+| First Starlink 2022 sample (all quadrants) | 401, 11 | +0.156 ± 0.037 | 84 | 1 of 2000 | 9 of 11 |
+| Confirmation sample (one quadrant per pass) | 190, 15 | +0.202 ± 0.046 | 133 | 0 of 2000 | 11 of 15 |
+
+Both checks of the sign conventions hold in both samples (median |cos| 1.0000; 81–82 Hz term +9.0 and +6.4 SD).
+
+## Power on the planned nights
+Two estimates, both made before the freeze and without any image of the new nights.
+
+- **On the planned geometry** (`scripts/ztf_wind_sign_prepare.py power`, `data/ztf/wind_sign_power.log`): every candidate's
+  predicted signal for its own night's wind and for the other nights' winds; noise from the seen sections (their measured
+  cross-spectra minus their own fitted signal, with their weights). For a true $m$ of 0.20, 0.15 and 0.10 the test confirms in
+  100%, 100% and 97 to 100% of 300 simulated samples of 310 to 580 sections. With no signal it confirms in 1 to 3% and at most
+  5% of the swaps reach $G$ in 6 to 7%.
+- This is optimistic: each section's noise is drawn independently, while in the seen data $m$ scatters from night to night by
+  0.15.
+- **On seen nights** (`scripts/ztf_wind_cross.py`): the same procedure on eight nights drawn at random from the 26 seen ones
+  (median 173 sections) confirms in 91% of 300 draws. This contains the real scatter between nights, but the effect was found in
+  these data.
+- **The eight wind profiles differ enough for the swaps.** The predicted signals of different nights correlate between −0.97 and
+  +0.99. Two pairs of nights have nearly the same wind direction (06-17 with 09-21, 04-24 with 12-22) and do not discriminate
+  between each other.
+- On 10-06 and 10-09 the wind at 4 km is weak (6 to 8 m/s), so these nights carry little weight.
+
+## Candidate list
+`docs/prereg_wind_sign_candidates.csv` lists the 402 candidate passes (night, exposure, satellite), committed with this text.
+
