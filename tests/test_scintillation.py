@@ -40,3 +40,20 @@ def test_streak_kernel_against_wave_optics():
     a = streak_flux_psd(f, V * one, 1e12 * one, one, z * one, one, D, e, 8.0)      # beam -> infinity removes the cancellation
     assert 0.36 < s.mean() / a.mean() < 0.50
     assert np.isclose(streak_flux_psd(f, V * one, 1e12 * one, one, z * one, one, D, e).mean() / LayerFlux(z, D, e)(f, V).mean(), 1.0, rtol=0.05)
+
+
+def test_cross_spectrum_consistency():
+    """streak_cross_psd: its two auto-spectra equal the existing functions, the cross-spectrum is odd in the cross-track
+    motion, zero without it, and respects the Cauchy-Schwarz bound."""
+    from trailseer import forward_model as FM
+    from trailseer.scintillation import streak_cross_psd, streak_flux_psd
+    f = np.array([10., 25., 60., 120.]); D, eps, L0, lam, r0, z, V = 1.2446, 0.47, 8.0, 600e-9, 0.2, 1.9e4, 120.0
+    J = r0 ** (-5 / 3) / (0.423 * (2 * np.pi / lam) ** 2); a = lambda *x: [np.array([v]) for v in x]
+    for ang in (0.0, 0.25, -0.25):
+        c, s = np.cos(ang), np.sin(ang); beam = V * c                      # cross-track wind only: v_rel = (beam, beam tan(ang))
+        PW, PF, QI = streak_cross_psd(f, *a(V, beam, c, s, z, J), D, eps, L0)
+        assert np.allclose(PF, streak_flux_psd(f, *a(V, beam, c, z, J), D, eps, L0), rtol=1e-6)
+        assert np.allclose(PW, FM.tilt_psd(f, r0, V, ang, D, lam=lam, L0=L0, ns=80001, eps=eps), rtol=0.03)
+        assert np.all(QI ** 2 <= PW * PF)
+        if ang == 0: assert np.all(np.abs(QI) < 1e-6 * np.sqrt(PW * PF))
+        else: assert np.all(np.sign(QI) == np.sign(ang)) and np.all(np.abs(QI) > 0.02 * np.sqrt(PW * PF))
