@@ -72,8 +72,10 @@ $$P_F(f) = \frac{2}{V}\int d\kappa_\perp\; 4\,\Phi_\varphi(\kappa)\,|A|^2\,(\pi\
 - Valid for scales above $\sqrt{\lambda z} \approx 8$ cm, that is $f \lesssim V/\sqrt{\lambda z}$ (above 1 kHz here), and weak scintillation.
 
 ## 4. Two relations between flicker and wobble
-**4a. No correlation in time.** The wobble is odd in $\kappa_y$, the flicker is even. Their cross-spectrum vanishes for a layer without
-cross-track wind. The measured near-zero coherence is therefore required by symmetry. It is not evidence for two sources.
+**4a. Correlation in time only through cross-track wind.** The wobble is odd in $\kappa_y$, the flicker is even. Their cross-spectrum
+vanishes for a layer without cross-track wind. With such wind a quadrature term appears whose sign follows the wind (section 9c).
+*Corrected 2026-12-25: an earlier version called the near-zero coherence "required by symmetry". That holds only without cross-track
+wind.*
 
 **4b. Closure.** The same screen produces both, so turbulence strength cancels in the ratio:
 
@@ -90,9 +92,9 @@ and 2.8 and 3.4 at 45 Hz (`figures/theory_weights.png`).
 | Effect | Size | Status |
 |---|---|---|
 | Blur along the streak | factor $H(f)$, 0.83 at 90 Hz for Starlink | corrected |
-| Fit against centre of light | 0.98 of the power | measured, negligible |
+| Fit against centre of light | 0.98 of the power for a window of ±6 px (fit / centroid 1.09, 1.02, 0.85 for ±4, 6, 9 px at 15–45 Hz) | measured, negligible; a simulation gives the same 1.03 ± 0.03 (section 9b) |
 | Photon noise | white | subtracted |
-| Changing image shape from turbulence near the ground (2″ seeing) | +12 ± 3% at 15–45 Hz, +10 ± 3% at 45–90 Hz, +7 ± 2% at 90–150 Hz | simulated; includes the ground layer's own tilt |
+| Changing image shape from turbulence near the ground (2″ seeing) | +12 ± 3% at 15–45 Hz, +10 ± 3% at 45–90 Hz, +7 ± 2% at 90–150 Hz | simulated for a layer at 10 km distance, includes the ground layer's own tilt. The sample's median distance is 19 km: section 9b |
 | Stars behind the streak | 0 ± 1% at 15–45 Hz, +1 ± 2% at 45–90 Hz, +13 ± 7% at 90–150 Hz of the measured power | injected streaks on real star fields (18 passes) |
 | Extra broadband jitter | real white floor 2.6 times that of a synthetic streak with photon noise: +1.0e-6 arcsec²/Hz | changing image shape sampled by the pixel grid (`docs/noise_floor.md`); no effect at 45–90 Hz |
 
@@ -136,7 +138,8 @@ not the reason for the weak speed dependence. The wind-only comparison uses the 
 | The satellite itself: centre of light wandering over the body | 1 m at 800 km is 0.26″, so size alone does not exclude it. Falls with distance, so airmass exponent about −1.7; no link to turbulence | airmass exponent +1.6; linked to the flicker (r = 0.55) | not the main source |
 
 **The fast wobble (45–90 Hz).** Swept air gives 0.52–0.65 of it. Image shape (+10%) and stars (+1%) do not close the gap, and the
-pipeline returns 0.92–0.96 of a known wobble in this band, so it does not create power. About 25–40% remains.
+pipeline returns 0.92–0.96 of a known wobble in this band. About 25–40% remains. *Corrected 2026-12-25: that test shifts a profile of
+fixed shape, so it cannot show whether a changing image shape creates power. Section 9b does that test.*
 - **The extra jitter above 400 Hz is not the cause** (`docs/noise_floor.md`). It comes from the changing image shape on the pixel grid.
   The power at 45–90 Hz does not depend on the streak's angle to the pixels, and a fit that follows the shape gives 0.92–0.96 of it.
 - **Telescope vibration** in this band is below about 25–30% of the power (two satellites at once), so it can still be part of it.
@@ -150,6 +153,102 @@ pipeline returns 0.92–0.96 of a known wobble in this band, so it does not crea
    1.6 to 3 times the flicker above 15 Hz, so brighter satellites or darker fields are needed.
 2. **The rest of the fast wobble** (45–90 Hz). It is real motion of the centre of light. Stars, image shape and the pixel grid are ruled out as
    the main cause; telescope vibration is not. More exposures with two satellites, or the ZTF star test, would decide it.
-3. **The 80 Hz bump:** at a fixed frequency for all satellites, probably the instrument.
+3. **The 80 Hz bump** is a line at 81–82 Hz from north–south image motion of about 6 mas rms (section 9a).
 4. **Method:** a small telescope (20–30 cm) with a star in the same field remains the decisive test. The flicker should be recorded with
    the wobble, since their ratio needs no knowledge of the turbulence.
+
+## 9. Additions of 2026-12-25
+Prompted by an outside agent's report (`data/reviews/ideas_2026-12-25/`, not in the repository) and re-derived or re-measured here.
+All of it is exploratory: the data had been seen.
+
+### 9a. A line at 81–82 Hz: north–south image motion
+![81–82 Hz line](../figures/ztf_line81.png)
+
+- **What is seen** (`scripts/ztf_line81.py`, 743 streak sections of at least 1.5 s, 1 Hz bins): the wobble of east–west streaks
+  is 3.3 times the neighbouring frequencies at 81 Hz, that of north–south streaks 1.4 times. The brightness shows the reverse,
+  2.3 against 1.4.
+- **Why:** motion across a streak moves it. Motion along a streak changes the image speed and so the light per unit length:
+
+$$\frac{\delta F}{F} = -\frac{1}{\omega}\frac{d\theta_\parallel}{dt}, \qquad \frac{P_F}{P_\theta} = \left(\frac{2\pi f}{\omega}\right)^2$$
+
+- **Size:** north–south 1.84 ± 0.14, east–west 0.33 ± 0.05 (10⁻⁵ arcsec²/Hz in the two bins), about 6 mas rms.
+- **The brightness excess follows from the wobble excess with no free parameter:** predicted 2.5, 1.1, 0.8 against measured
+  2.8, 1.0, 0.7 (10⁻⁶ /Hz; north–south, intermediate, east–west streaks). This is the first check of the brightness kernel
+  against a motion of known size.
+- **Not the pixel grid:** the peak is at 81 Hz for all three thirds of pixel rate (0.57 to 0.91 ms per pixel) and remains when
+  streaks with a pixel-grid line at 70–95 Hz are left out. Weak in April 2022; not seen at this frequency in 2019–21.
+- **Consequences:** bands now end at 75 Hz. With 0.2 s segments the 75 Hz bin receives 5.5% of the line's power, the 70 Hz bin
+  none. The line is a ready positive control for the star test: every star should show it at once, north–south.
+
+### 9b. Simulations at the sample's own geometry
+The earlier wave-optics checks put the high layer at 10 km distance. The Starlink sample has a median airmass of 1.94, so a layer
+10 km above the telescope is 19 km away (`scripts/sim_streak_checks.py`, `data/ztf/sim_checks.log`).
+
+**A part of the image motion that is not a tilt.** The same phase screens were run three times: high layer only, ground layer
+only, both. The difference $r = y_{\rm both} - y_{\rm high} - y_{\rm ground}$ is what the two layers produce only together:
+the high layer lights the pupil unevenly, and the centre of light then weights the ground layer's local slopes.
+
+| Case (12 or 8 paired runs) | $P_r$ at 5–15 Hz | 45–75 Hz | 90–150 Hz | $P_r$ / tilt formula of the high layer at 45–75 Hz |
+|---|---|---|---|---|
+| 19 km, 90 m/s | 5.7 | 2.4 | 1.2 | +26 ± 1% |
+| 19 km, 119 m/s | 3.5 | 2.5 | 1.3 | +19 ± 1% |
+| 19 km, 157 m/s | 3.0 | 1.8 | 1.3 | +7 ± 1% |
+| 12 km, 75 m/s (airmass 1.2 at the same angular rate) | 1.1 | 0.6 | 0.3 | +11 ± 0.4% |
+| 26 km, 163 m/s (airmass 2.6) | 8.9 | 5.4 | 3.0 | +15 ± 1% |
+| 19 km, 119 m/s, ground layer half as strong | 1.8 | 1.4 | 0.8 | +10 ± 1% |
+| 19 km, 119 m/s, high layer half as strong | 1.9 | 1.4 | 0.8 | +20 ± 2% |
+| 10 km, 100 m/s (the earlier geometry) | 1.4 | 0.7 | 0.4 | +9 ± 0.4% |
+
+($P_r$ in 10⁻⁶ arcsec²/Hz. Strengths: $r_0$ = 0.168 m for the high layer and 0.061 m for the ground layer at 600 nm along the line
+of sight, which gives the observed image size; scaled with airmass in the second block.)
+
+- It scales as $z^2 J_{\rm high} J_{\rm ground} / V$: from 19 km to 26 km the rule predicts a factor 2.6 at low frequency and
+  the runs give 2.5; halving either layer halves it. It is nearly flat up to about 90 Hz and is not correlated with the tilts.
+- The ground layer alone adds little beyond its own tilt: under 0.5% of the high layer's tilt at 45–75 Hz, 1–5% at 15–45 Hz.
+- **The tilt formula is too high for the simulated high layer alone:** 0.92 of it at 12 km, about 0.88 at 19 km, 0.80 at 26 km,
+  roughly the same at all frequencies, and 0.97 at 19 km when the layer is half as strong. The deficit grows with the strength
+  of the scintillation. First-order diffraction does not explain it (under 1% below 90 Hz). The cause is not identified.
+- The simulated high layer is 1.5 to 1.7 times stronger than the flicker of the real sample implies. Scaled to the real flicker,
+  the non-additive part is about 3% of the measured wobble at 15–45 Hz and about 10% at 45–75 Hz.
+
+**The fit against the centre of light.** On the same simulated pixel images the fit's power is 1.03 ± 0.03 of the ±6 px
+centroid's at 15–45 Hz. The real streaks give 1.02 [0.99, 1.04]. So the simulation reproduces the real comparison, and the
+earlier "the fit does not inflate the wobble" stands for what it tested: fit and centroid agree. Against the noise-free centre
+of light of the finely sampled streak the fit has 1.06 ± 0.03 (15–45 Hz) and 1.17 ± 0.03 (45–90 Hz) of the power. Part of that is
+the window: the fine centre of light is taken within ±6″ without correcting for the light outside.
+
+**End to end.** At the median geometry (19 km, 119 m/s) the full chain (pixels, noise, fit, floor subtraction, blur correction)
+returns 1.01 ± 0.05, 1.00 ± 0.06, 1.03 ± 0.05 and 1.50 ± 0.07 times the tilt formula at 15–45, 45–75, 45–90 and 90–150 Hz. Below
+90 Hz the deficit of the tilt and the two additions cancel, so the shares quoted against the tilt formula stand at the median
+geometry. Above 90 Hz the chain reports half as much again as the formula.
+
+### 9c. A correlation between wobble and brightness whose sign follows the wind
+- **Prediction** (`trailseer.scintillation.streak_cross_psd`): with $x$ along the streak in the direction of motion, $y$ the positive
+  direction of the wobble and $\mathbf v_{\rm rel} = \omega z\,\hat x - \mathbf w$, the quadrature term $\mathrm{Im}\langle W^*F\rangle$ at
+  $f>0$ has the sign of $v_{{\rm rel},y}$, that is of minus the wind's cross-track component. For a drift of 11° against the
+  streak the quadrature coherency of one frozen layer is 0.12 to 0.35.
+- **Wave optics** (`scripts/sim_streak_crosswind.py`, 19 km, 8 runs): simulated / predicted 1.02 ± 0.16, 0.83 ± 0.11, 0.97 ± 0.07
+  (drift one way) and 1.27 ± 0.33, 0.66 ± 0.13, 0.85 ± 0.11 (the other way); nothing without drift.
+- **Data** (`scripts/ztf_wind_cross.py`, 564 sections, 26 nights; prediction from ERA5 winds at a fixed height, strength from each
+  section's own flicker, nothing fitted): measured / predicted = +0.19 ± 0.03 for a layer 4 km above the telescope, +0.24 ± 0.04
+  at 6 km, +0.22 ± 0.09 at 10 km. With the wind profiles swapped between nights the signal vanishes: none of 200 swaps reaches
+  the true value. 21 of 26 nights have the predicted sign.
+- **Reading:** part of the wobble and part of the flicker come from the same wind-carried air. The signal is a fifth to a third
+  of what one frozen layer carrying all the flicker would give, which is not explained. On two nights where the winds at 4 and
+  10 km differ, the data follow the lower wind. The test says nothing about the sweep speed.
+- A draft pre-registration for unseen nights is in `docs/prereg_wind_sign.md`.
+
+### 9d. The Starlink flicker with the star control repaired
+`docs/spec_flicker_star_control.md` (criteria fixed before the run, all met). The rows of section 6 that used the Starlink
+flicker change as follows.
+
+| Prediction for swept air | Measured, repaired | Verdict |
+|---|---|---|
+| Flicker falls with satellite speed: −0.7 to −0.9 (5–15 Hz), −0.13 to −0.50 (15–45 Hz) | −0.67 ± 0.57; −0.22 ± 0.25 | agrees within large errors |
+| Flicker airmass exponent +2.5 to +2.9 (15–45 Hz) | +2.63 ± 0.35 | agrees |
+| Flicker/wobble ratio at 15–45 Hz: rate −1.1 to −1.7, airmass +0.3 to +0.9 | −0.70 [−1.15, −0.31]; +1.13 [+0.53, +1.72] | rate **too weak** for 6–10 km and HV-5/7 |
+| Flicker/wobble ratio at 45–75 Hz: rate −0.7 to −2.0, airmass 0.0 to +1.3 | −0.89 [−1.52, −0.13]; +0.72 [+0.12, +1.44] | inside the range of the models |
+| Ratio level, measured / predicted | 0.54–0.91 (15–45 Hz), 0.43–0.65 (45–75 Hz) | more wobble than the flicker's air gives |
+
+The sentence "the weak speed dependence is not a wobble-only problem" of the corrections after review 4 is withdrawn: with the
+repaired star control the flicker's own exponents agree with swept air. The misfit sits in the wobble.
