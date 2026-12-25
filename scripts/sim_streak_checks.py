@@ -110,10 +110,22 @@ def summary_fit(R: list[dict], par: dict) -> None:
             q = np.array([band(r["f"], r["P"]["fit"], lo, hi, r["lat"]) / band(r["f"], r["P"][k], lo, hi, r["lat"]) for r in R]); q = q[np.isfinite(q) & (q > 0)]
             row.append(f"{k} {np.median(q):.2f} ± {boot(q, np.median):.2f}")
         print(f"   {lo:3d}-{hi:3d} Hz: " + " | ".join(row))
+    # end to end: what the pipeline reports (noise floor subtracted, blur corrected) against the tilt formula for the two layers
+    kw = dict(lam=W.LAM, L0=W.L0, ns=80001, eps=W.EPS); e = lambda q: q.std(ddof=1) / np.sqrt(len(q)); sd = sorted({r["seed"] for r in R}); row = []
+    for lo, hi in ((15, 45), (45, 75), (45, 90), (90, 150)):
+        v = []
+        for sdd in sd:
+            rs = [r for r in R if r["seed"] == sdd]; f = rs[0]["f"]; th = (FM.tilt_psd(f, par["r0h"], par["v"], 0.0, W.D, **kw) + FM.tilt_psd(f, par["r0g"], SG.WG, (sdd % 2) * np.pi / 2, W.D, **kw)) * W.AS ** 2
+            v.append(np.mean([band(r["f"], r["P"]["fit"] * SP.PX ** 2, lo, hi, r["lat"]) for r in rs]) / band(f, th, lo, hi))
+        v = np.array(v); row.append(f"{lo}-{hi} Hz {v.mean():.2f} ± {e(v):.2f}")
+    print("   pipeline / tilt formula (high + ground layer): " + " | ".join(row))
 
 
 if __name__ == "__main__":
-    a = sys.argv; mode, tag, z, v, r0h, r0g, N = a[1], a[2], float(a[3]) * 1e3, float(a[4]), float(a[5]), float(a[6]), int(a[7]); nw = int(a[8]) if len(a) > 8 else 6; amp = float(a[9]) if len(a) > 9 else SP.AMP
+    a = sys.argv
+    if a[1] == "show":                                   # re-print the summary of a finished run: show col|fit <tag>
+        d = pickle.load(open(ROOT / f"data/ztf/sim_checks_{a[2]}_{a[3]}.pkl", "rb")); setup(d["par"]["z"], d["par"]["v"], d["par"]["r0h"], d["par"]["r0g"]); (summary_col if a[2] == "col" else summary_fit)(d["R"], d["par"]); sys.exit()
+    mode, tag, z, v, r0h, r0g, N = a[1], a[2], float(a[3]) * 1e3, float(a[4]), float(a[5]), float(a[6]), int(a[7]); nw = int(a[8]) if len(a) > 8 else 6; amp = float(a[9]) if len(a) > 9 else SP.AMP
     par = dict(tag=tag, z=z, v=v, r0h=r0h, r0g=r0g, amp=amp); setup(z, v, r0h, r0g); out = ROOT / f"data/ztf/sim_checks_{mode}_{tag}.pkl"
     with ProcessPoolExecutor(nw) as ex:
         if mode == "col": R = list(ex.map(col, [(s, z, v, r0h, r0g) for s in range(N)]))

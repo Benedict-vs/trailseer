@@ -82,10 +82,10 @@ def quadrant(r: dict) -> dict:
             if (c0, filt, own) not in cache: q = FE.psd(strip_series(r, IX[c0], tr, thr, filt, own), r["dt"], .2)[1]; cache[c0, filt, own] = q - np.median(q[fr["w"]]) * fr["sh"]
             return cache[c0, filt, own]
         for name, (pos, filt, own, how) in {**STEPS, **VARIANTS}.items():
-            use = [c for c in pos if ok[IX[c]]]
+            use = [c for c in pos if ok[IX[c]] or pos == PUB]            # the published analysis did not ask whether its two strips lay on the chip
             if len(use) < min(MIN_STRIPS, len(pos)): out[name] = None; continue
             star = combine([strip(c, filt, own) for c in use], how); out[name] = dict(net_bands(fr, P, star), nstrip=len(use))
-            if name.startswith("4 PRIMARY"): out["spec"] = ((P - np.median(P[fr["w"]]) * fr["sh"] - star) / fr["H"])[:80].astype(np.float32); out["lat80"] = fr["lat"][:80]
+            if name.startswith("4 PRIMARY"): sp = np.full(80, np.nan, np.float32); q = ((P - np.median(P[fr["w"]]) * fr["sh"] - star) / fr["H"])[:80]; sp[:len(q)] = q; out["spec"] = sp; out["lat80"] = np.r_[fr["lat"][:80], np.zeros(80 - len(q), bool)]
         out.update(counts=float(np.median(tr) * r["gain"]), nvalid=int(ok[[IX[c] for c in PRIMARY]].sum()))
     except Exception as e:
         out["error"] = f"{type(e).__name__}: {e}"
@@ -102,7 +102,9 @@ def pseudo(a: tuple) -> dict:
     r, j, iq, shape, lev = a; warnings.simplefilter("ignore"); key = (r["pass_id"], r["ccd"], r["qid"]); out = dict(key=key)
     vk = [c for c in PRIMARY if r["on_chip"][IX[c]] > .98]
     if len(vk) < MIN_STRIPS + 1: return out
-    fr = frame(r); _, tr, _ = streak_series(r["R0"].astype(float) - r["npix"] * r["sky0"].astype(float), r["dt"]); host = vk[(iq + j) % len(vk)]; n = r["n"]
+    try: fr = frame(r); _, tr, _ = streak_series(r["R0"].astype(float) - r["npix"] * r["sky0"].astype(float), r["dt"])
+    except ValueError: return out
+    host = vk[(iq + j) % len(vk)]; n = r["n"]
     rng = np.random.default_rng([SEED, j, iq]); G = r["R"][IX[host]].astype(float) - r["npix"] * r["sky"][IX[host]].astype(float); e = rng.normal(0, np.sqrt(np.maximum(tr, 1.) / r["gain"]))
     a0 = gp(n, r["dt"], lambda f: np.interp(f, shape[0], shape[1]) * spectra.transfer_along_track(np.maximum(f, 1e-3), r["dt"], r["sigma_px"]), rng)      # unit level at 15-45 Hz after the blur correction
     for law, L in lev.items():
@@ -131,7 +133,7 @@ def pass_values(vals: dict, P: dict) -> tuple[list[dict], dict]:
         d = {}
         for b in BANDS:
             lv = np.array([to_log(x[b]) for x in q]); nq[b][0] += int(np.isneginf(lv).sum()); nq[b][1] += int((~np.isnan(lv)).sum()); fin = np.isfinite(lv); d[b] = float(np.mean(lv[fin])) if fin.any() else np.nan
-        L.append(dict(p=P[pid], star=float(np.median([x["star"] for x in q])), lin={b: float(np.mean([x[b] for x in q])) for b in BANDS}, **d))
+        L.append(dict(p=P[pid], star=float(np.median([x["star"] for x in q])), lin={b: float(np.nanmean([x[b] for x in q])) for b in BANDS}, **d))
     return L, {b: nq[b][0] / max(nq[b][1], 1) for b in BANDS}
 
 
@@ -162,7 +164,7 @@ def report(name: str, vals: dict, P: dict, wob: dict, rng) -> dict:
 
 
 def main() -> None:
-    a = argparse.ArgumentParser(); a.add_argument("--workers", type=int, default=3); a.add_argument("--real", type=int, default=20); a.add_argument("--no-validation", action="store_true"); a = a.parse_args()
+    a = argparse.ArgumentParser(); a.add_argument("--workers", type=int, default=3); a.add_argument("--real", type=int, default=20); a.add_argument("--no-validation", action="store_true"); a.add_argument("--only-primary", action="store_true"); a = a.parse_args()
     rng = np.random.default_rng(SEED); R = pickle.load(open(D / "flicker_series2.pkl", "rb")); PUBF = pickle.load(open(D / "flicker_spectra.pkl", "rb"))
     P = {p["pass_id"]: p for p in CS.add_geometry(CS.load_passes())}; wob = {pid: {b: AT.amplitude(p["fs"], p["W"], BANDS[b], 2.0) for b in BANDS} for pid, p in P.items()}
     # generator check (a white input must come back at its level)
@@ -178,10 +180,10 @@ def main() -> None:
         if pubv[k]["star"] <= FC.CTRL_MAX: sel.add(k)
     print(f"published selection: {len(sel)} of {len(PUBF)} quadrants (control <= {FC.CTRL_MAX:.1e} /Hz)\n\n=== One change at a time, on the published selection")
     res = {"published file": report("published file", {k: v for k, v in pubv.items() if k in sel}, P, wob, rng)}
-    for name in {**STEPS, **VARIANTS}:
+    for name in ({} if a.only_primary else {**STEPS, **VARIANTS}):
         res[name] = report(name, {t["key"]: t[name] for t in T if t["key"] in sel}, P, wob, rng)
     # ---- primary treatment with its own cut: the 70% of quadrants with the lowest star term
-    prim = "4 PRIMARY: up to ten strips"; pv = {t["key"]: t[prim] for t in T if t[prim] is not None}; cut = float(np.quantile([v["star"] for v in pv.values()], len(sel) / len(PUBF)))
+    prim = "4 PRIMARY: up to ten strips"; pv = {t["key"]: t[prim] for t in T if t[prim] is not None and np.isfinite(t[prim]["star"])}; cut = float(np.quantile([v["star"] for v in pv.values()], len(sel) / len(PUBF)))
     print(f"\n=== Primary treatment, own cut: star term <= {cut:.2e} /Hz (the same fraction as the published cut, {100 * len(sel) / len(PUBF):.0f}%); {len(pv)} quadrants with at least {MIN_STRIPS} strips")
     keep = {k: v for k, v in pv.items() if v["star"] <= cut}; res["primary"] = rp = report("primary, own cut", keep, P, wob, rng); L = rp["L"]
     # V3 and V4
@@ -202,7 +204,7 @@ def main() -> None:
         # ---- validation on real backgrounds
         S = np.array([np.where(t["lat80"], t["spec"], np.nan) for t in T if t["key"] in keep and t.get("spec") is not None]); S = S[np.nanmean(S[:, 2:9], axis=1) > 0]; S = S / np.nanmean(S[:, 2:9], axis=1)[:, None]; st80 = np.nanmedian(S, axis=0); g = 5. * (np.arange(80) + 1)
         st80 = np.maximum(median_filter(np.where(np.isfinite(st80), st80, 0), 3, mode="nearest"), 1e-3); st80 /= st80[2:9].mean(); shape = (np.r_[0., g, 2000.], np.r_[st80[0], st80, st80[-1] * (g[-1] / 2000.) ** 2])
-        med = {b: float(np.median([l["lin"][b] for l in L])) for b in BANDS}; c0 = np.log10(med["15-45"]); print(f"\n=== Validation on real backgrounds: {a.real} realisations; real median net power {', '.join(f'{b} {med[b]:.2e}' for b in BANDS)} /Hz; synthetic spectrum shape at 10/30/60/100 Hz {st80[1]:.2f}/{st80[5]:.2f}/{st80[11]:.2f}/{st80[19]:.2f}")
+        med = {b: float(np.nanmedian([l["lin"][b] for l in L])) for b in BANDS}; c0 = np.log10(med["15-45"]); print(f"\n=== Validation on real backgrounds: {a.real} realisations; real median net power {', '.join(f'{b} {med[b]:.2e}' for b in BANDS)} /Hz; synthetic spectrum shape at 10/30/60/100 Hz {st80[1]:.2f}/{st80[5]:.2f}/{st80[11]:.2f}/{st80[19]:.2f}")
         pids = sorted({r["pass_id"] for r in R if r["pass_id"] in P}); nights = sorted({P[p]["night"] for p in pids}); mr, ma = np.mean([P[p]["lrate"] for p in pids]), np.mean([P[p]["lam"] for p in pids]); V = defaultdict(list)
         Rk = [(iq, r) for iq, r in enumerate(R) if r["pass_id"] in P]
         with ProcessPoolExecutor(a.workers) as ex:
@@ -212,7 +214,7 @@ def main() -> None:
                 Z = list(ex.map(pseudo, [(r, j, iq, shape, lev[r["pass_id"]]) for iq, r in Rk], chunksize=16))
                 for law, ab in LAWS.items():
                     vals = {z["key"]: z[law] for z in Z if z.get(law) is not None and z[law]["star"] <= cut}; Lp, negq = pass_values(vals, P)
-                    row = dict(n=len(Lp), neg=float(np.mean([not np.isfinite(l["15-45"]) for l in Lp])), lin={b: float(np.median([l["lin"][b] for l in Lp])) for b in BANDS})
+                    row = dict(n=len(Lp), neg=float(np.mean([not np.isfinite(l["15-45"]) for l in Lp])), lin={b: float(np.nanmedian([l["lin"][b] for l in Lp])) for b in BANDS})
                     if ab is not None:
                         for b in BANDS: row[b] = exponents(np.array([l[b] for l in Lp]), Lp)[0]
                     V[law].append(row)

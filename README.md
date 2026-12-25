@@ -55,9 +55,19 @@ calibrated on one quadrant, then followed through every quadrant the streak cros
   found that background stars had been subtracted with a different filter than the streak. Corrected, the result is
   m = 0.89 [−0.14, 1.91] (0.99 [0.02, 1.95] in a reviewer's variant that also rebuilds the Starlink reference; not re-run
   by us): on the boundary of undecided
-  ([`docs/prereg_oneweb_flicker.md`](docs/prereg_oneweb_flicker.md)). The air seen in the flicker would give about 0.6–0.9
-  of the wobble at 15–45 Hz, but the weak dependence on satellite speed, in wobble and flicker alike, is unexplained
+  ([`docs/prereg_oneweb_flicker.md`](docs/prereg_oneweb_flicker.md)). The same fault was then repaired for the Starlink
+  flicker, with rules fixed in advance and a validation on real star backgrounds
+  ([`docs/spec_flicker_star_control.md`](docs/spec_flicker_star_control.md)): the flicker's own dependence on satellite speed
+  and airmass now agrees with swept air, within large errors. The air seen in the flicker gives about 0.5–0.9 of the wobble
+  at 15–45 Hz and 0.4–0.65 at 45–75 Hz, and the wobble still follows the satellite's speed too weakly
   ([`docs/theory.md`](docs/theory.md)).
+- **Two findings of 25 December 2026 (exploratory).** (1) A line at 81–82 Hz is north–south image motion of about 6 mas:
+  it appears as wobble in east–west streaks and as brightness modulation in north–south streaks, at the size the brightness
+  theory predicts from the wobble with no free parameter ([`figures/ztf_line81.png`](figures/ztf_line81.png)). (2) Wobble
+  and brightness are correlated with a quarter-period shift whose sign follows the ERA5 wind across the streak, as frozen
+  wind-carried air predicts; with the winds of other nights the signal vanishes (0 of 200 swaps). Its size is a fifth to a
+  third of the prediction. A test on unseen nights is drafted, not yet run
+  ([`docs/prereg_wind_sign.md`](docs/prereg_wind_sign.md)).
 - **The ZTF pilot is frozen** (December 2026): [`docs/ztf_record.md`](docs/ztf_record.md) lists every test, its
   pre-registration status and result, the post-hoc findings, and what the data do and do not establish. ZTF cannot
   deliver a C_n²(h) profile (one usable half-decade in frequency, no choice of passes).
