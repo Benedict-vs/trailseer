@@ -81,7 +81,8 @@ def job(a: tuple) -> dict:
         g = dict(fr, vfp=np.asarray(p["vfp"], float), xhat=sig * u, yhat=nrm, beam10=float(np.hypot(*b)), X=p["X"])
         ns = int(round(.2 / dt)); kw = dict(fs=1 / dt, nperseg=ns, detrend="linear"); f, S = csd(y, x, **kw); f, S = f[1:], S[1:]; Py, Px = welch(y, **kw)[1][1:], welch(x, **kw)[1][1:]
         lat = Q.lattice_mask(f, dt, r["angle"]); i = np.round(G5 / (f[1] - f[0])).astype(int) - 1; H = spectra.transfer_along_track(f, dt, r["sigma_px"]); get = lambda v: np.where(lat[i], (v / H)[i], np.nan)
-        out.update(S=get(S) * (1 if sig > 0 else 1), Sim=sig * get(S.imag), Sre=get(S.real), Py=get(Py), Px=get(Px), K=2 * n // ns - 1, sig=sig, cosb=cosb, angle=r["angle"], dt=dt, g=g, parity=fr["parity"],
+        out.update(Sim=sig * get(S.imag), Sre=get(S.real),                       # time order: a reversed series has the opposite quadrature part
+                   Py=get(Py), Px=get(Px), K=2 * n // ns - 1, sig=sig, cosb=cosb, angle=r["angle"], dt=dt, g=g, parity=fr["parity"],
                    rate_pred=float(np.hypot(*b) / 1e4 / p["X"] * AS), rate=ztf.ZTF_PIXSCALE / dt)
         if n * dt >= 1.5:                                                    # 1 Hz bins for the 81-82 Hz line; stored order (no time reversal)
             n1 = int(round(1.0 / dt)); f1, S1 = csd(y, x, fs=1 / dt, nperseg=n1, noverlap=n1 // 2, detrend="linear"); k = (f1 >= 80.5) & (f1 <= 82.5); out["line"] = float(S1[k].imag.mean())
