@@ -49,7 +49,9 @@ def completed(log: Path, manifest: Path) -> set[str]:
 def healthy() -> bool:
     """Search service answers AND an image file is served (2026-12-04: searches passed while /data/ returned 503)."""
     try:
-        with urllib.request.urlopen(HEALTH, timeout=60) as r:
+        # same limit as one try of the fetch's own search (ztf._get): with 60 s a slow but correct search service
+        # (30-130 s per query on 2026-12-26) kept the fetch locked out for 13 hours
+        with urllib.request.urlopen(HEALTH, timeout=120) as r:
             if r.read(5) != b"field":
                 return False
         req = urllib.request.Request(HEALTH_FILE, method="HEAD")
