@@ -139,3 +139,9 @@ Two estimates, both made before the freeze and without any image of the new nigh
 ## Candidate list
 `docs/prereg_wind_sign_candidates.csv` lists the 402 candidate passes (night, exposure, satellite), committed with this text.
 
+## Notes after the freeze (fetch only; no new image analysed)
+- **2026-12-26, 12:25 UT.** IRSA's metadata search answers correctly but slowly (30 to 130 s per query instead of under one
+  second), and image transfers ran at 0.1 to 0.25 MB/s on the evening of 12-25 (usual 0.65 MB/s). One candidate pass had been
+  started (four quadrants read) when the supervisor's ten-minute stall rule stopped the run; after that its health check, which
+  allowed the search 60 s, failed 24 times in a row. Change: the health check now allows 120 s, the limit of one try of the
+  fetch's own search (`scripts/fetch_supervised.py`). Candidate list, quadrant selection and the analysis chain are unchanged.
