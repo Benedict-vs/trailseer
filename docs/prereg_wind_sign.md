@@ -145,3 +145,9 @@ Two estimates, both made before the freeze and without any image of the new nigh
   started (four quadrants read) when the supervisor's ten-minute stall rule stopped the run; after that its health check, which
   allowed the search 60 s, failed 24 times in a row. Change: the health check now allows 120 s, the limit of one try of the
   fetch's own search (`scripts/fetch_supervised.py`). Candidate list, quadrant selection and the analysis chain are unchanged.
+- **2026-12-27, 01:45 UT.** 132 of 402 candidates done (60 passes with a usable quadrant). IRSA's transfer rate changes by
+  the hour: 0.2 MB/s until midday on 12-26, 0.6 to 0.7 MB/s in the afternoon and evening, 0.13 MB/s since midnight. At
+  0.13 MB/s the calibration of one pass reads up to eight masks without writing a log line (19 minutes), and at 01:36 UT the
+  ten-minute stall rule stopped a working run. Change: stall limit 30 minutes, and the supervisor may run 1000 cycles instead
+  of 100 (`scripts/fetch_supervised.py`, option `--max-cycles`). Nothing else changes. The transfer is heading for about 64 GB
+  (45 to 55 GB expected above).

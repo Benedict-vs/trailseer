@@ -17,7 +17,9 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-STALL_S = 600
+# 30 min: when IRSA serves 0.13 MB/s (2026-12-27), a calibration reads up to 8 masks without a log line (19 min);
+# the earlier 10 min stopped a working run
+STALL_S = 1800
 BUSY_WAIT_S = 1800
 # shared across parallel supervisors: when any stream sees IRSA busy, all pause (and running fetches are stopped)
 FLAG = ROOT / "data/ztf/_irsa_busy.flag"
@@ -106,7 +108,7 @@ def main() -> None:
         if killed:
             # a stall before any candidate completed means IRSA itself is not answering: back off like a 503
             progressed = len(completed(log, manifest)) > len(done)
-            say("killed: no progress for 10 min" + ("" if progressed else " (nothing completed: treat as busy)"))
+            say(f"killed: no progress for {STALL_S // 60} min" + ("" if progressed else " (nothing completed: treat as busy)"))
             busy = not progressed
             if busy:
                 FLAG.touch()
