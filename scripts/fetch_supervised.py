@@ -6,6 +6,8 @@ Run from the repo root, e.g.
       --all-candidates data/ztf/crossings_starlink.csv --tag starlink2022 --log data/ztf/fetch_starlink2022.log
 Policy (IRSA): one stream only; on 'STOPPED: server busy' wait 30 min, then one health-check request per 30 min;
 never re-request candidates already completed (in the manifest, or finished — dropped or not — in the log).
+Ends only with 'all candidates completed' (every candidate finished) or 'halted' (a candidate failed twice with
+something other than a network error, or a run made no progress): candidates that failed are retried after a pause.
 """
 import argparse
 import csv
@@ -27,6 +29,16 @@ HEALTH_FILE = ("https://irsa.ipac.caltech.edu/ibe/data/ztf/products/sci/2022/101
                "ztf_20221019130938_000586_zi_c10_o_q4_mskimg.fits")
 HEALTH = ("https://irsa.ipac.caltech.edu/ibe/search/ztf/products/sci?WHERE=filefracday%3D20221022131331%20AND%20"
           "ccdid%3D1%20AND%20qid%3D1&COLUMNS=field&ct=csv")
+# the health check reads this much of HEALTH_FILE and wants it within HEALTH_READ_S (0.07 MB/s; below that a pass
+# cannot finish inside STALL_S)
+HEALTH_BYTES, HEALTH_READ_S = 2_000_000, 30.0
+HEADER = re.compile(r"^(\d{14}_\S+?): ")
+FAILED = re.compile(r"\s*FAILED (\d{14}_\S+?): (\w+)")
+# exception names (as ztf_fetch_crossings.py prints them) that mean the transfer broke; anything else is a fault of
+# the candidate itself and is not retried for ever
+NETWORK = {"ConnectionResetError", "ConnectionAbortedError", "ConnectionRefusedError", "BrokenPipeError", "TimeoutError",
+           "URLError", "IncompleteRead", "RemoteDisconnected", "SSLError", "SSLEOFError", "gaierror"}
+FAIL_RUN = 3     # candidates failing one after the other: the server is not delivering, stop asking
 
 
 def completed(log: Path, manifest: Path) -> set[str]:
@@ -36,29 +48,68 @@ def completed(log: Path, manifest: Path) -> set[str]:
         return done
     cur = None
     for line in log.read_text(errors="replace").splitlines():
-        m = re.match(r"^(\d{14}_\S+?): ", line)
+        m = HEADER.match(line)
         if m:
             if cur:
                 done.add(cur)
             cur = m.group(1); continue
-        if line.startswith(("STOPPED", "=== killed")) or re.match(r"\s*FAILED ", line):
+        f = FAILED.match(line)
+        if f:
+            if cur and cur != f.group(1):      # the failure belongs to the next candidate: the one before it finished
+                done.add(cur)
+            cur = None
+        elif line.startswith(("STOPPED", "=== killed")) or re.match(r"\s*FAILED ", line):
             cur = None
         elif line.startswith("done:") and cur:
             done.add(cur); cur = None
     return done
 
 
+def failed_in_a_row(lines: list[str]) -> int:
+    """Number of candidates that failed one after the other at the end of `lines` (the log lines of one run)."""
+    streak, pending = 0, None
+    for line in lines:
+        m = HEADER.match(line)
+        if m:
+            if pending:                        # the candidate before got past its header and did not fail
+                streak = 0
+            pending = m.group(1); continue
+        f = FAILED.match(line)
+        if f:
+            if pending and pending != f.group(1):
+                streak = 0
+            streak += 1; pending = None
+    return streak
+
+
+def faulty(log: Path) -> dict[str, list[str]]:
+    """Candidates that failed at least twice with something other than a network error: pass id -> error names."""
+    seen: dict[str, list[str]] = {}
+    for line in log.read_text(errors="replace").splitlines() if log.exists() else []:
+        f = FAILED.match(line)
+        if f and f.group(2) not in NETWORK:
+            seen.setdefault(f.group(1), []).append(f.group(2))
+    return {k: v for k, v in seen.items() if len(v) >= 2}
+
+
 def healthy() -> bool:
-    """Search service answers AND an image file is served (2026-12-04: searches passed while /data/ returned 503)."""
+    """Search service answers AND an image file is really transferred.
+    2026-12-04: searches passed while /data/ returned 503. 2026-12-27: a HEAD request on the file passed for hours
+    while every transfer was reset after about 0.2 MB, so the start of the file is read and must come at a usable rate."""
     try:
         # same limit as one try of the fetch's own search (ztf._get): with 60 s a slow but correct search service
         # (30-130 s per query on 2026-12-26) kept the fetch locked out for 13 hours
         with urllib.request.urlopen(HEALTH, timeout=120) as r:
             if r.read(5) != b"field":
                 return False
-        req = urllib.request.Request(HEALTH_FILE, method="HEAD")
-        with urllib.request.urlopen(req, timeout=60) as r:
-            return r.status == 200
+        with urllib.request.urlopen(HEALTH_FILE, timeout=60) as r:
+            t0, n = time.time(), 0
+            while n < HEALTH_BYTES:
+                b = r.read(65536)
+                if not b or time.time() - t0 > HEALTH_READ_S:
+                    return False
+                n += len(b)
+        return True
     except Exception:
         return False
 
@@ -88,23 +139,33 @@ def main() -> None:
         left = [r for r in rows if f"{r['filefracday']}_{r['name']}" not in done]
         if not left:
             say("all candidates completed"); return
+        bad = {k: v for k, v in faulty(log).items() if k in {f"{r['filefracday']}_{r['name']}" for r in left}}
+        if bad:
+            say("halted: failed twice without a network error: " + ", ".join(f"{k} ({v[-1]})" for k, v in bad.items())); return
         with open(todo_path, "w", newline="") as fh:
             w = csv.DictWriter(fh, fieldnames=list(rows[0])); w.writeheader(); w.writerows(left)
         say(f"run ({len(left)} left)")
+        n_run = len(log.read_text(errors="replace").splitlines())
         with open(log, "a") as fh:
             p = subprocess.Popen([sys.executable, "-u", str(ROOT / "scripts/ztf_fetch_crossings.py"), "--candidates",
                                   str(todo_path.relative_to(ROOT)), "--all-candidates", a.all_candidates, "--tag", a.tag,
                                   "--max-quadrants", str(a.max_quadrants)],
                                  cwd=ROOT, stdout=fh, stderr=subprocess.STDOUT)
-        killed, t_start = False, time.time()
+        run_lines = lambda: log.read_text(errors="replace").splitlines()[n_run:]
+        killed, failing, t_start = False, False, time.time()
         while p.poll() is None:
             time.sleep(30)
             if FLAG.exists() and FLAG.stat().st_mtime > t_start:
                 p.kill(); p.wait(); say("stopped: another stream flagged IRSA busy"); busy = True; break
+            if failed_in_a_row(run_lines()) >= FAIL_RUN:
+                p.kill(); p.wait(); failing = True; break
             if time.time() - log.stat().st_mtime > STALL_S:
                 p.kill(); p.wait(); killed = True
         if busy:
             continue
+        if failing:
+            # each failure writes a line, so the stall rule never sees this (2026-12-27: 17 candidates in 2.5 h)
+            say(f"killed: {FAIL_RUN} candidates failed in a row (treat as busy)"); busy = True; FLAG.touch(); continue
         if killed:
             # a stall before any candidate completed means IRSA itself is not answering: back off like a 503
             progressed = len(completed(log, manifest)) > len(done)
@@ -116,7 +177,12 @@ def main() -> None:
         tail = log.read_text(errors="replace").splitlines()[-3:]
         if any(t.startswith("STOPPED") for t in tail):
             busy = True; FLAG.touch(); continue
-        say("fetch finished"); return
+        # The run went through its list. Until 2026-12-27 the supervisor ended here with "fetch finished", also when
+        # candidates had failed in the run and were still missing. Now only the count at the top of the loop ends it.
+        if any(FAILED.match(l) for l in run_lines()):
+            say("run ended with failed candidates: retry after a pause"); busy = True; FLAG.touch()
+        elif len(completed(log, manifest)) == len(done):
+            say("halted: a run ended without completing a candidate"); return
     say("max cycles reached")
 
 
