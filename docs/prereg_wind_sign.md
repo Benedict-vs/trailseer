@@ -151,3 +151,16 @@ Two estimates, both made before the freeze and without any image of the new nigh
   ten-minute stall rule stopped a working run. Change: stall limit 30 minutes, and the supervisor may run 1000 cycles instead
   of 100 (`scripts/fetch_supervised.py`, option `--max-cycles`). Nothing else changes. The transfer is heading for about 64 GB
   (45 to 55 GB expected above).
+- **2026-12-27, 09:50 UT.** Since 07:05 UT IRSA resets every image transfer after about 0.2 MB; searches and header
+  requests still answer. The fetch failed 17 candidates one after the other until I stopped it at 09:42 UT. None of them is
+  counted as fetched. State: 145 of 402 candidates done, 68 passes with a usable quadrant, 243 quadrants. Changes to the
+  supervisor (`scripts/fetch_supervised.py`):
+  1. A candidate that fails with a network error is retried until it completes. Before, the supervisor ended with "fetch
+     finished" after one pass through its list, with the failed candidates missing. It now ends only when every candidate is
+     done, or halts for inspection when a candidate fails twice with another kind of error.
+  2. Three candidates failing in a row stop the run and start the 30-minute back-off.
+  3. The health check reads the first 2 MB of an image instead of asking for its header.
+
+  The test is run only after the log line "all candidates completed", a recount of 402 of 402 and a check that every file
+  in the pass table is on disk at full size. A candidate that cannot be fetched for a reason of its own is reported with
+  the result. Candidate list, quadrant selection and the analysis chain are unchanged.
