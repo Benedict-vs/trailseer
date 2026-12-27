@@ -92,26 +92,30 @@ def faulty(log: Path) -> dict[str, list[str]]:
     return {k: v for k, v in seen.items() if len(v) >= 2}
 
 
-def healthy() -> bool:
-    """Search service answers AND an image file is really transferred.
+def healthy() -> tuple[bool, str]:
+    """Search service answers AND an image file is really transferred. Returns (ok, what was measured).
     2026-12-04: searches passed while /data/ returned 503. 2026-12-27: a HEAD request on the file passed for hours
     while every transfer was reset after about 0.2 MB, so the start of the file is read and must come at a usable rate."""
+    t0 = time.time()
     try:
         # same limit as one try of the fetch's own search (ztf._get): with 60 s a slow but correct search service
         # (30-130 s per query on 2026-12-26) kept the fetch locked out for 13 hours
         with urllib.request.urlopen(HEALTH, timeout=120) as r:
             if r.read(5) != b"field":
-                return False
+                return False, "search answered with something else"
+    except Exception as e:
+        return False, f"search {type(e).__name__} after {time.time() - t0:.0f} s"
+    t_search, t0, n = time.time() - t0, time.time(), 0
+    try:
         with urllib.request.urlopen(HEALTH_FILE, timeout=60) as r:
-            t0, n = time.time(), 0
-            while n < HEALTH_BYTES:
+            while n < HEALTH_BYTES and time.time() - t0 <= HEALTH_READ_S:
                 b = r.read(65536)
-                if not b or time.time() - t0 > HEALTH_READ_S:
-                    return False
+                if not b:
+                    break
                 n += len(b)
-        return True
-    except Exception:
-        return False
+    except Exception as e:
+        return False, f"search {t_search:.0f} s, image {type(e).__name__} after {n / 1e6:.2f} MB"
+    return n >= HEALTH_BYTES, f"search {t_search:.0f} s, image {n / 1e6 / max(time.time() - t0, 1e-3):.2f} MB/s"
 
 
 def main() -> None:
@@ -130,7 +134,7 @@ def main() -> None:
             busy = True; say("another stream flagged IRSA busy: pausing")
         if busy:
             time.sleep(BUSY_WAIT_S)
-            ok = healthy(); say(f"health check: {'ok' if ok else 'busy'}")
+            ok, what = healthy(); say(f"health check: {'ok' if ok else 'busy'} ({what})")
             if not ok:
                 FLAG.touch(); continue
             FLAG.unlink(missing_ok=True); busy = False
