@@ -164,3 +164,18 @@ Two estimates, both made before the freeze and without any image of the new nigh
   The test is run only after the log line "all candidates completed", a recount of 402 of 402 and a check that every file
   in the pass table is on disk at full size. A candidate that cannot be fetched for a reason of its own is reported with
   the result. Candidate list, quadrant selection and the analysis chain are unchanged.
+- **2026-12-27, 12:30 UT.** The download moves from the laptop to a university server (compgpu10, IWR Heidelberg), with
+  Benedict's agreement. Reason: the laptop's own connection is the slow part. In the same minute the server read an IRSA
+  image at 0.60 MB/s and the laptop at 0.02 MB/s; from an unrelated server (a Berkeley mirror) the laptop got 0.10 to
+  0.23 MB/s against 7.0 MB/s, and 5% of its pings were lost. IRSA's slow search (30 to 40 s per query) is the same from
+  both machines. The slow and cut transfers of the two notes above were therefore probably the laptop's connection and not
+  IRSA; this was measured at 12:10 UT only, not for the earlier hours.
+  - **Unchanged:** the code (same commit), the candidate list, the tag and the pass table. The server continues the
+    laptop's log and pass table (145 of 402 candidates done). The laptop's fetch is stopped for good, so there is one stream.
+  - **Checks before the start:** Python 3.13 on both, identical versions of numpy, scipy, astropy with its Earth-rotation
+    tables, erfa, sgp4 and matplotlib. The orbit files are a full copy, and the store picks the same element set for all 402
+    candidates. Predicted tracks agree to 2e-5 arcsec. One completed pass (20220610172581_STARLINK-3204) fetched again on
+    the server gives the laptop's pass-table rows: every column identical except the two calibration offsets, which differ
+    by 1e-6 arcsec.
+  - **At the end** the images are brought together on one machine and every file is checked against the pass table before
+    the test is run.
