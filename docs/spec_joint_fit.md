@@ -188,8 +188,8 @@ Notes on single criteria:
 3. **One answer:** only the J fits give the same result on two machines. F1 does not.
 4. **Speed** (seconds per streak, first pass included, nine processes sharing the laptop's cores): J-hard 11 (A) and 5 (B),
    J-area 18 and 9, F1 53 and 15; the frozen fit takes about 110 s alone.
-5. **J-hard is not ready:** on sections with many stars it returns too many bins as missing (K6), and like F1 it loses 4% of gain
-   at four times the real wobble at 90–150 Hz.
+5. **J-hard is not ready:** in some sections it returns too many bins as missing (K6; why the two worst sections lose 17% and 21%
+   has not been examined), and like F1 it loses 4% of gain at four times the real wobble at 90–150 Hz.
 6. **Sharing pixels between bins (J-lin, J-area), as implemented, does not help at 5–90 Hz, and its joint solve is not robust.**
    The model is the right physics; what fails is my solver. On 6 of the 19 injected sections it lost nearly all bins, among them
    3 of the 5 streaks within 10° of a pixel axis; the Test A numbers above for those fits are therefore taken from the other 13
@@ -205,3 +205,15 @@ Notes on single criteria:
 
 **Not done, because no J fit passed:** response and noise colour applied to real spectra, usable-flag changes on the seen
 confirmation sample, rehearsals of the wind-sign test with a new fit.
+
+**K8 with the evaluated version** (the numbers in amendment 1 were measured before amendment 2 changed the fit; on the walk-through
+quadrant that change moved the centres by 0.0025 px in the median, which shows the same weak dependence on the first profile):
+- (a) last digit: largest change 7 × 10⁻¹² px. Met.
+- (b) start values: all start centres moved by 0.05 px: median change 3 × 10⁻⁵ px, 0.03% of bins above 10⁻³ px; start centres moved
+  at random by up to 0.05 px: median 5 × 10⁻⁴ px, 13% above 10⁻³ px. Not met.
+- (c) laptop against server, everything computed on each machine: median 1.6 × 10⁻⁹ px, every bin within 10⁻⁶ px, largest
+  2.1 × 10⁻⁸ px, the same bins fitted, for all three J fits. Met.
+- Missing bins on this quadrant: 0.12% (J-hard), 0.6% (J-lin), 0.5% (J-area). Time for the fit without the first pass: 2.6 s, 5.5 s
+  and 6.6 s on the laptop; the first pass takes 2.4 s.
+
+Pictures of the options and of these results: `scripts/ztf_fit_options.py`.
