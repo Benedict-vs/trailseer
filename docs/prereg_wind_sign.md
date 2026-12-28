@@ -179,3 +179,71 @@ Two estimates, both made before the freeze and without any image of the new nigh
     by 1e-6 arcsec.
   - **At the end** the images are brought together on one machine and every file is checked against the pass table before
     the test is run.
+- **2026-12-28, 20:25 UT. Before the run: the machine, a weakness found in the streak fit, and two further runs that
+  guard against it.** Up to this note no image of the eight nights has been analysed: the files were fetched, counted,
+  and checked by size and checksum.
+  - **Decision.** Benedict, 2026-12-28: the test is run now, on the university server (compgpu10), with the streak fit
+    as frozen. The server and not the laptop of the rehearsals, because most images were fetched there and the laptop
+    cannot stay connected for the hours a copy-back and the run would take. The laptop's files of the pass table (243
+    quadrants, 486 files, 13.8 GB) were copied to the server and match by sha256.
+  - **Download.** Finished 2026-12-28, 04:29 UT: 402 of 402 candidates, 174 passes with a usable quadrant (160 to 200
+    expected), 599 pass-table rows in 598 quadrants on all 8 nights (one quadrant holds two satellites), 34.0 GB (33 to
+    42 expected), about 60 GB transferred (45 to 55 expected). All 1196 files of the pass table are on disk at full
+    size.
+  - **Check on seen data.** The frozen script was run on the server on the whole seen confirmation sample (322
+    quadrants), with quadrant table and streak fits computed afresh, and compared with the laptop's rehearsal of
+    2026-12-25. Four criteria were fixed beforehand: (1) the same quality flags for every quadrant, (2) the same
+    sections kept, (3) the same wind hours and check outcomes, (4) m, G, the number of swaps reaching G and the verdict
+    equal as printed. **Criteria 1, 2 and 4 failed:** 2 of 322 "usable" flags differ, 188 of 190 sections are common,
+    m is +0.202 on both, G is +132.8 on the laptop and +133.2 on the server, 0 of 2000 swaps reach G on both, and the
+    10 km layer gives m +0.386 and +0.394. Criterion 3 held, and the verdict line is the same.
+  - **Cause: the last step of the frozen streak fit has no unique result** (`streak.fit_bins_template`;
+    `scripts/ztf_machine_check.py`, `docs/spec_joint_fit.md`). On one seen quadrant, stage by stage: track mask
+    identical, line geometry equal to 1e-11, first-pass positions equal to 2e-9 px. In the last step 27% of the
+    per-sample fits stop at the optimiser's evaluation limit, and the cost they search has several separate dips, made
+    by noise in the stacked streak profile. Laptop and server then differ by more than 0.001 px in 39% of the positions
+    and by more than 0.01 px in 12% (photon noise per position 0.022 px; wobble 0.44 px rms). **The same happens on one
+    machine** when the image is changed by 1e-9 DN: 39% and 12% on the laptop, 26% and 9% on the server. Each machine
+    repeats itself bit for bit. Neither result is wrong: a synthetic streak with a known wobble is recovered with the
+    same error (0.019 px rms) and gain (0.997) on both. So the fit adds numerical noise of about 0.011 px rms to real
+    streaks on any machine, and the two machines are two draws of it.
+  - **Not changed.** The streak fit stays as frozen. Other fits were built and tested on seen data on 2026-12-28
+    (`docs/spec_joint_fit.md`); none met the criteria set for it, none is used here, and none was run on an image of
+    the eight nights.
+  - **What is run.** Three runs of the frozen script, `scripts/ztf_wind_sign_test.py new`, at the commit of this note,
+    on the same machine and in the same environment, started together:
+    - **Run 0, the registered test:** the images as downloaded.
+    - **Runs 1 and 2:** copies of the science images in which every pixel value has Gaussian noise of 1e-9 DN added,
+      billions of times less than the noise of a pixel, with seeds 1 and 2 (`scripts/ztf_wind_sign_realisation.py`;
+      the copies are 64-bit files, because a 32-bit file cannot hold so small a change and the chain converts to
+      64 bits on reading). Each run has its own folders, so every streak fit is computed afresh. Masks, pass table,
+      candidate list, wind profiles and code are the same.
+  - **Rule for the three runs, fixed now.** The verdict of the registered test is that of run 0 under the decision
+    rule above, and the reported numbers are those of run 0. "Confirmed" or "not confirmed" is stated as the result
+    only if runs 1 and 2 return the same verdict. If one of them does not, the result is "undecided: the verdict
+    depends on the numerical noise of the streak fit". A void run 0 stays void. The numbers of all three runs are
+    reported. This addition can only weaken a verdict; it cannot produce one.
+  - **Night swaps.** The 2000 swaps use a fixed seed, but the same random stream first serves the check of the
+    81–82 Hz term, which draws according to the number of sections. Runs that keep a different number of sections
+    therefore draw different swaps. This was seen in the check above and is left as frozen.
+  - **No look in between.** The three runs are started together and detached. Until all three have ended, only the
+    process list, the number of fit files and the last line of each log are read.
+  - **Trial of the copy tool on seen data** (four quadrants of the confirmation sample on two nights, same frozen
+    script, on the server): 99.995% of the pixels changed, by at most
+    5.5e-9 DN; header values equal. The script ran through to its verdict line. Against the server's own fits of the
+    unchanged images, the wobble series differ by more than 0.001 of their rms in 47 to 86% of the samples and by more
+    than 0.1 rms in 0.2 to 5% (correlation 0.9988 to 0.9999; one series is one sample longer); the spectrum at 5–150 Hz
+    changes by 0.3 to 1.4% per bin in the median and the quadrants' signal-to-noise values by 1 to 7%. For the quadrant
+    that was compared between the machines the correlation is 0.9988 (laptop against server: 0.9984). All quality
+    flags and the four kept sections are the same. So a copy gives a fresh draw of the fit's numerical noise, of the
+    size seen between the machines.
+  - **Code and environment.** The files the chain runs are identical to the freeze commit b079f97
+    (`scripts/ztf_wind_sign_test.py`, `ztf_wind_cross.py`, `ztf_flicker_extract2.py`, `ztf_flicker_stars.py`,
+    `ztf_v2_rerun.py` and the modules they import). Added since and not imported by the chain:
+    `src/trailseer/streakfit.py`, the scripts of the fit study, and the copy tool. Python 3.13.18 (laptop 3.13.0) with
+    the 18 imported packages at the laptop's versions; 14 worker processes per run, one linear-algebra thread each (the
+    worker count does not enter any number). ERA5 profiles: 171 files equal to the laptop's by sha256; the eight night
+    hours and winds of the table above are reproduced on the server.
+  - **If a run dies before its verdict is printed:** its partial log and error file are kept, and the same command is
+    repeated unchanged in the same folder (fixed seed; streak fits already written are reused). Nothing else may
+    change, and the crash is reported with the result.
