@@ -307,6 +307,11 @@ def fit_bins(img: np.ndarray, geom: streak.StreakGeometry, *, mode: str = "area"
     inside = (s >= edges[0]) & (s < edges[-1]); s, p, v = s[inside], p[inside], v[inside]      # the pixels of the frozen fit's bins
     Fh = bin_weights(s, edges, geom.u, "hard"); kb = Fh.indices                                   # each pixel's own bin
     ok = np.isfinite(start.mu) & np.isfinite(start.amp) & np.isfinite(start.bkg) & np.isfinite(start.width) & (start.amp > 0)
+    # the first pass locks onto a bright star in some bins (heights of 1e5 DN at the band's edge); such bins would decide the
+    # first profile on their own. A bin is used as a start only if its first pass looks like the streak's other bins.
+    med = lambda a: float(np.median(a[ok]))
+    ok &= (start.amp < 5 * med(start.amp)) & (start.amp > 0.2 * med(start.amp)) & (np.abs(start.mu - med(start.mu)) < 3.0) \
+        & (start.width < 2 * med(start.width)) & (start.width > 0.5 * med(start.width))
     fill = lambda a: np.interp(centres, centres[ok], a[ok])
     g_amp, g_mu, g_bkg, g_sig = fill(start.amp), fill(start.mu), fill(start.bkg), fill(start.width)
     # stars: pixels far above the first pass, away from the streak's core; taken out once and for all
@@ -315,9 +320,9 @@ def fit_bins(img: np.ndarray, geom: streak.StreakGeometry, *, mode: str = "area"
     on = ~star; active = np.asarray(Fh.T @ on.astype(float)).ravel() >= MIN_PIXELS
 
     q = np.clip(np.stack([g_amp, g_mu + mu_shift, g_bkg, np.full(n, float(w_start))], 1), LO(half_width), HI(half_width))   # the first pass allows more
-    P = _Problem(p, v, Fh, gaussian_profile(float(np.nanmedian(start.width)), min(PROFILE_XMAX, half_width - 1.0)), gain, read_noise_e, on)
-    P.set_noise(P.model(q)[0]); use = active.copy(); sig0 = float(np.nanmedian(start.width))
-    info = dict(mode=mode, bins=n, pixels=int(len(p)), star_pixels=int(star.sum()), active=int(active.sum())); its = 0
+    P = _Problem(p, v, Fh, gaussian_profile(float(np.median(start.width[ok])), min(PROFILE_XMAX, half_width - 1.0)), gain, read_noise_e, on)
+    P.set_noise(P.model(q)[0]); use = active & ok; sig0 = float(np.median(start.width[ok]))
+    info = dict(mode=mode, bins=n, pixels=int(len(p)), star_pixels=int(star.sum()), active=int(active.sum()), first_pass_used=int(ok.sum())); its = 0
 
     def bin_step(q, tols):
         q, rep = _solve_separate(P, q, active, half_width, tols=tols); _solve_rest(P, Fh, q, rep, active, half_width)
@@ -325,6 +330,8 @@ def fit_bins(img: np.ndarray, geom: streak.StreakGeometry, *, mode: str = "area"
         return q, rep, chi2, rep["done"] & ~rep["held"].any(1) & (chi2 < CHI2_BAD)
 
     for rnd in range(ROUNDS):
+        if use.sum() < 50:
+            raise RuntimeError(f"only {int(use.sum())} bins fit for a profile in round {rnd + 1}")
         _conventions(P, q, use, sig0, kb); q, rep, chi2, use = bin_step(q, (1e-6, STEP_TOL, STEP_TOL)); its += rep["iterations"]
     good = rep["done"]
     info.update(iterations=its, in_profile=int(use.sum()), converged=int(good.sum()), held=int((good & rep["held"].any(1)).sum()))

@@ -136,3 +136,17 @@ of K8. Nothing below uses the validation set. K1–K9 and the choice rule are un
 **Consequence for the choice rule, stated now:** K8(b) is left as written. By rule 1 no J fit can then be adopted under the rule,
 and rule 3 points to the smoothed profile F1. F1 itself fails K8(a), the weaker property. I will report the rule's outcome and,
 separately and marked as such, what the measurements say. The decision is Benedict's.
+
+## Amendment 2 (2026-12-28, after a first evaluation attempt that failed on three sections; no result was looked at)
+The first evaluation of J-hard and J-area raised an error on 3 of the 19 seen sections (A 09, A 11, A 17) and was stopped before
+J-lin finished. Only the error messages and the count of evaluated streaks were read; the report was not run.
+
+- **Cause:** in those sections the Gaussian first pass locks onto a bright star at the edge of the band in some bins (heights up
+  to 176,000 DN, against about 1,000 DN for the streak). In the profile step a bin's weight grows with the square of its height,
+  so these bins decided the first profile on their own, and every later step failed.
+- **Change to J:** a bin's first pass is used as a start, and in the first profile step, only if it looks like the streak's other
+  bins: height between 0.2 and 5 times the median, centre within 3 px of the median, width between 0.5 and 2 times the median.
+  The other bins start from interpolated values and are fitted as before.
+- Seen on the three sections after the change (J-area, amplitude ×0 and ×1): the fit runs; between 0.3% and 13% of the bins are
+  returned as missing, most of them bins that the joint solve did not settle. K6 will show this.
+- K1–K9 and the choice rule are unchanged. All fits are evaluated again from the start with this version.
