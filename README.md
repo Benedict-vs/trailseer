@@ -2,6 +2,14 @@
 
 *Trail* + *seeing*: streak tomography. Full write-up of the idea, physics and prior art: [`docs/HANDOFF.md`](docs/HANDOFF.md).
 
+<p align="center">
+  <img src="figures/showcase/1_streak.png" width="49%" alt="A bright, straight Starlink trail crossing a star field in a 30-second ZTF exposure">
+  <img src="figures/showcase/2_wobble.png" width="49%" alt="The same trail straightened and stretched sideways, with the measured sideways shift in arcseconds against time below it">
+</p>
+
+*Left: a Starlink satellite crossing a 30 s ZTF exposure. Right: the same trail straightened and stretched 80× sideways,
+with its measured cross-track position below, for this pass one sample every 0.43 ms (`scripts/showcase_images.py`).*
+
 A satellite crossing a long exposure leaves a streak, and every pixel along that streak was exposed at a different
 instant (~0.3 ms apart for a Starlink satellite in ZTF). The streak's cross-track position is therefore a kHz-rate
 tip-tilt time series, recorded for free in an ordinary image. Because the satellite moves, the line of sight sweeps
