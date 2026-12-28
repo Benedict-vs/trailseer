@@ -161,11 +161,11 @@ criteria as well, so the rule's outcome says little by itself. Criterion by crit
 | | Frozen | F1 smoothed profile | J-hard | J-lin | J-area |
 |---|---|---|---|---|---|
 | K1 gain 5–150 Hz, Test A (0.97–1.03) | missed at 45–90 Hz: 0.947 ± 0.024 | missed: 0.943 ± 0.039 | missed: 0.950 ± 0.032 | missed | missed |
-| K2 gain 150–300 Hz, Test A (0.95–1.05) | missed: 0.870 | missed: 0.898 | missed: 0.892 | 1.00, scatter 0.22 | 1.00, scatter 0.22 |
-| K3 linearity (within 0.03) | met (largest 0.023) | missed: −0.041 ± 0.029 at ×4, 90–150 Hz | missed: −0.040 ± 0.021, same place | met | met |
-| K4 noise at equal response, 5–150 Hz | reference | 0.89–0.96 (A), 0.84–0.92 (B) | 0.87–0.94 (A), 0.83–0.92 (B) | not measurable in A; 0.84–0.98 (B) | as J-lin |
+| K2 gain 150–300 Hz, Test A (0.95–1.05) | missed: 0.870 | missed: 0.898 | missed: 0.892 | missed: 1.10 ± 0.06 where the joint solve worked | missed: 1.08 ± 0.05 there |
+| K3 linearity (within 0.03) | met (largest 0.023) | missed: −0.041 ± 0.029 at ×4, 90–150 Hz | missed: −0.040 ± 0.021, same place | not measurable: −0.07 ± 0.06 there | not measurable: −0.05 ± 0.06 |
+| K4 noise at equal response, 5–150 Hz | reference | 0.89–0.96 (A), 0.84–0.92 (B) | 0.87–0.94 (A), 0.83–0.92 (B) | 0.87–1.04 (A, where it worked), 0.84–0.98 (B) | 0.96–1.03 (A, where it worked), 0.84–0.98 (B) |
 | K5 gain against frozen per angle, Test B (within 0.03) | reference | met (largest 0.008) | met (largest 0.017) | missed: −0.10 below 10° | missed: −0.11 below 10° |
-| K6 missing bins (below 0.5%) | 0.003% | 0.005% | **missed: 2.8%** in Test A (median section 0.36%, one section 21%); 0.06% in B | missed: 34% in A, 2.1% in B | missed: 34% in A, 2.0% in B |
+| K6 missing bins (below 0.5%) | 0.003% | 0.005% | **missed: 2.8%** in Test A (median section 0.36%; above 0.5% in 8 of 19 sections; two sections 17% and 21%); 0.06% in B | missed: 34% in A (the joint solve failed outright on 6 of 19 sections; 3.6% in the median of the others), 2.1% in B | missed: 34% in A (same 6 sections; 3.4% otherwise), 2.0% in B |
 | K7 time offset 5–150 Hz (within 0.05 bin) | missed | missed | missed | missed | missed |
 | K8 one answer | (a) missed | (a) missed | (a) met, (b) missed, (c) met | as J-hard | as J-hard |
 | K9 pixel-grid lines against frozen | reference | 1.02 ± 0.02 | 1.00 ± 0.04 | 0.98 ± 0.03 | 1.01 ± 0.03 |
@@ -174,9 +174,10 @@ Notes on single criteria:
 - **K1, K2:** all fits that give each pixel to one bin (frozen, F1, J-hard) have the same gain within the errors in every band. The
   bootstrap error of a median over 19 sections is 0.02–0.04, as large as the window of K1; the window was too narrow for this test.
   The loss above 150 Hz against the bin truth (gain 0.87–0.90) is the wandering position of a bin's data.
-- **K7:** every fit, the frozen one included, shows the same offsets: −0.16 ± 0.09 bin at 15–45 Hz and −0.7 ± 0.2 bin at 5–15 Hz in
-  Test A, −0.11 ± 0.05 bin at 15–45 Hz in Test B. As a phase this is +0.02 to +0.04 rad (the fit leads). It does not separate the
-  fits. A window in bins cannot be tested at low frequencies; whether the phase is real or comes from the estimate is not settled.
+- **K7:** a window in bins cannot be tested at low frequencies (error 0.2–0.3 bin at 5–15 Hz), so "missed" says little. As a
+  phase, every fit, the frozen one included, shows +0.02 to +0.04 rad at 5–90 Hz in Test A (the fit leads; about 2 SD per band)
+  and −0.01 to +0.03 rad in Test B, with mixed sign. It does not separate the fits. Whether a phase of 0.02 rad is real is open;
+  it matters because the wind-sign statistic is a quadrature term.
 - **K8(c):** laptop against server, everything computed on each machine: median difference 1.6 × 10⁻⁹ px, 99.97% of the bins
   within 10⁻⁶ px, largest 1.2 × 10⁻⁶ px, the same bins fitted, for all three J fits.
 
@@ -189,11 +190,18 @@ Notes on single criteria:
    J-area 18 and 9, F1 53 and 15; the frozen fit takes about 110 s alone.
 5. **J-hard is not ready:** on sections with many stars it returns too many bins as missing (K6), and like F1 it loses 4% of gain
    at four times the real wobble at 90–150 Hz.
-6. **Sharing pixels between bins (J-lin, J-area) does what the model predicts, and it does not help at 5–90 Hz.** Above 150 Hz it
-   restores the response: gain 0.98 at 150–300 Hz and 1.02 above 300 Hz in Test B, against 0.95 and 0.83 for the fits that give
-   each pixel to one bin. The price is bluer noise: the control streak's floor above 300 Hz is 2.3–2.4 times the frozen fit's. At
-   5–90 Hz neither response nor noise improves, the pixel-grid lines in the control streak are unchanged (K9), streaks within 10°
-   of a pixel axis come out worse, and the joint solve as written loses a third of the bins on the injected sections.
+6. **Sharing pixels between bins (J-lin, J-area), as implemented, does not help at 5–90 Hz, and its joint solve is not robust.**
+   The model is the right physics; what fails is my solver. On 6 of the 19 injected sections it lost nearly all bins, among them
+   3 of the 5 streaks within 10° of a pixel axis; the Test A numbers above for those fits are therefore taken from the other 13
+   sections. What can be said:
+   - **Above 150 Hz it changes the response, as the model predicts.** Test B: gain 0.98 at 150–300 Hz and 1.02 above 300 Hz,
+     against 0.95 and 0.83 for the fits that give each pixel to one bin. Test A (13 sections): 1.08–1.10 and 1.2–1.3, so there it
+     over-responds. The price is bluer noise: the control streak's floor above 300 Hz is 2.3–2.4 times the frozen fit's.
+   - **At 5–90 Hz there is nothing to gain.** A pixel's footprint of 1.29 px along the streak lowers the power by 0.2% at 30 Hz,
+     1.0% at 75 Hz, 4% at 150 Hz and 15% at 300 Hz (walk-through quadrant). Response and noise at 5–90 Hz are not better than the
+     frozen fit's in Test A and not better than J-hard's in either test.
+   - **Near a pixel axis** (Test B, streaks at 3°) the gain is 0.03 to 0.11 lower than the frozen fit's at 15–150 Hz.
+   - **Pixel-grid lines** in the control streak are unchanged (K9).
 
 **Not done, because no J fit passed:** response and noise colour applied to real spectra, usable-flag changes on the seen
 confirmation sample, rehearsals of the wind-sign test with a new fit.
