@@ -150,3 +150,50 @@ J-lin finished. Only the error messages and the count of evaluated streaks were 
 - Seen on the three sections after the change (J-area, amplitude ×0 and ×1): the fit runs; between 0.3% and 13% of the bins are
   returned as missing, most of them bins that the joint solve did not settle. K6 will show this.
 - K1–K9 and the choice rule are unchanged. All fits are evaluated again from the start with this version.
+
+## RESULT (2026-12-28; `data/reviews/joint_fit_2026-12-28/cases/report.log`, not in the repository)
+19 seen sections (Test A, amplitudes ×0, ×1, ×2, ×4) and 27 wave-optics streaks (Test B). Fits: frozen, F1 (smoothed profile),
+J-hard, J-lin, J-area. No error in any evaluation. Gains are against the bin truth.
+
+**By the fixed rule: no J fit is adopted, and rule 3 points to the smoothed profile F1.** The frozen fit and F1 miss several of the
+criteria as well, so the rule's outcome says little by itself. Criterion by criterion:
+
+| | Frozen | F1 smoothed profile | J-hard | J-lin | J-area |
+|---|---|---|---|---|---|
+| K1 gain 5–150 Hz, Test A (0.97–1.03) | missed at 45–90 Hz: 0.947 ± 0.024 | missed: 0.943 ± 0.039 | missed: 0.950 ± 0.032 | missed | missed |
+| K2 gain 150–300 Hz, Test A (0.95–1.05) | missed: 0.870 | missed: 0.898 | missed: 0.892 | 1.00, scatter 0.22 | 1.00, scatter 0.22 |
+| K3 linearity (within 0.03) | met (largest 0.023) | missed: −0.041 ± 0.029 at ×4, 90–150 Hz | missed: −0.040 ± 0.021, same place | met | met |
+| K4 noise at equal response, 5–150 Hz | reference | 0.89–0.96 (A), 0.84–0.92 (B) | 0.87–0.94 (A), 0.83–0.92 (B) | not measurable in A; 0.84–0.98 (B) | as J-lin |
+| K5 gain against frozen per angle, Test B (within 0.03) | reference | met (largest 0.008) | met (largest 0.017) | missed: −0.10 below 10° | missed: −0.11 below 10° |
+| K6 missing bins (below 0.5%) | 0.003% | 0.005% | **missed: 2.8%** in Test A (median section 0.36%, one section 21%); 0.06% in B | missed: 34% in A, 2.1% in B | missed: 34% in A, 2.0% in B |
+| K7 time offset 5–150 Hz (within 0.05 bin) | missed | missed | missed | missed | missed |
+| K8 one answer | (a) missed | (a) missed | (a) met, (b) missed, (c) met | as J-hard | as J-hard |
+| K9 pixel-grid lines against frozen | reference | 1.02 ± 0.02 | 1.00 ± 0.04 | 0.98 ± 0.03 | 1.01 ± 0.03 |
+
+Notes on single criteria:
+- **K1, K2:** all fits that give each pixel to one bin (frozen, F1, J-hard) have the same gain within the errors in every band. The
+  bootstrap error of a median over 19 sections is 0.02–0.04, as large as the window of K1; the window was too narrow for this test.
+  The loss above 150 Hz against the bin truth (gain 0.87–0.90) is the wandering position of a bin's data.
+- **K7:** every fit, the frozen one included, shows the same offsets: −0.16 ± 0.09 bin at 15–45 Hz and −0.7 ± 0.2 bin at 5–15 Hz in
+  Test A, −0.11 ± 0.05 bin at 15–45 Hz in Test B. As a phase this is +0.02 to +0.04 rad (the fit leads). It does not separate the
+  fits. A window in bins cannot be tested at low frequencies; whether the phase is real or comes from the estimate is not settled.
+- **K8(c):** laptop against server, everything computed on each machine: median difference 1.6 × 10⁻⁹ px, 99.97% of the bins
+  within 10⁻⁶ px, largest 1.2 × 10⁻⁶ px, the same bins fitted, for all three J fits.
+
+**What the measurements say (my reading, outside the rule):**
+1. **Response at 5–90 Hz:** frozen, F1 and J-hard are equal within the errors (Test B, per angle: within 0.01).
+2. **Noise:** F1 and J-hard have 6–13% less noise than the frozen fit at 5–90 Hz in both tests (2–10 SD), and are equal to each
+   other within the errors. The gain comes from the smooth profile, not from the new solver.
+3. **One answer:** only the J fits give the same result on two machines. F1 does not.
+4. **Speed** (seconds per streak, first pass included, nine processes sharing the laptop's cores): J-hard 11 (A) and 5 (B),
+   J-area 18 and 9, F1 53 and 15; the frozen fit takes about 110 s alone.
+5. **J-hard is not ready:** on sections with many stars it returns too many bins as missing (K6), and like F1 it loses 4% of gain
+   at four times the real wobble at 90–150 Hz.
+6. **Sharing pixels between bins (J-lin, J-area) does what the model predicts, and it does not help at 5–90 Hz.** Above 150 Hz it
+   restores the response: gain 0.98 at 150–300 Hz and 1.02 above 300 Hz in Test B, against 0.95 and 0.83 for the fits that give
+   each pixel to one bin. The price is bluer noise: the control streak's floor above 300 Hz is 2.3–2.4 times the frozen fit's. At
+   5–90 Hz neither response nor noise improves, the pixel-grid lines in the control streak are unchanged (K9), streaks within 10°
+   of a pixel axis come out worse, and the joint solve as written loses a third of the bins on the injected sections.
+
+**Not done, because no J fit passed:** response and noise colour applied to real spectra, usable-flag changes on the seen
+confirmation sample, rehearsals of the wind-sign test with a new fit.
