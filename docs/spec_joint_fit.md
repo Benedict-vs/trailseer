@@ -102,3 +102,37 @@ with the fit chosen by the rule above, after the criteria are met.
 - **Speed** per quadrant, and how each fit ended.
 
 Code: `src/trailseer/streakfit.py` (the fit), `scripts/ztf_joint_fit_validation.py` (prepare, evaluate).
+
+## Amendment 1 (2026-12-28, after development on the walk-through quadrant, before any fit was evaluated on the validation set)
+The J fit was developed on the one seen quadrant of the walk-through (20220920516458_STARLINK-4349), which is also the quadrant
+of K8. Nothing below uses the validation set. K1–K9 and the choice rule are unchanged.
+
+**How J is built now** (`src/trailseer/streakfit.py`; where it differs from the text above):
+- **Profile:** a cubic spline on fixed knots, fitted by least squares to the same pixels, with the same weights and the same model
+  as the bins, together with the bins' backgrounds. There is no separate robust reweighting. Instead, pixels more than 6σ above the
+  Gaussian first pass and more than 4 px from its centre are taken out once, before the first step (stars beside the streak).
+- **Conventions** for what the cost cannot see: first moment of the profile under a Gaussian window of the first pass's width is
+  zero, its light under that window equals the Gaussian's own, median stretch is 1.
+- **Solver, J-hard:** each bin on its own pixels, damped Gauss-Newton with one damping per bin; a parameter that reaches its limit
+  is held there (this happens under stars, and the series' outlier rule then replaces the bin, as with the frozen fit).
+- **Solver, J-lin and J-area:** the J-hard result first. Then the bins are solved together with the shared pixels, on the J-hard
+  profile. Bins fitted poorly on their own (χ² per degree of freedom above 10, or a held parameter) stay out and keep their own
+  result. Bins that do not settle to 10⁻⁷ px in the joint solve are returned as missing.
+- **Two rounds** of (profile step, bin step), as specified.
+
+**What the development showed about K8** (it is the criterion's own quadrant, so this is its result, stated before the rest is run):
+- **K8(a), last digit:** met by all three J fits. Largest change 4 × 10⁻¹⁰ px (frozen fit: 12% of bins above 10⁻² px).
+- **K8(b), start values:** **not met, and this design cannot meet it.** Moving all start centres by 0.05 px changes the result by
+  about 10⁻³ px in the median. The reason: profile and bins are stepped in turn for two rounds, and further rounds keep changing
+  the centres by about 10⁻³ px per round, falling by only a fifth per round. The bins' scale, stretch and background can imitate
+  smooth changes of the profile, so the data hardly decide along those directions. Three ways to reach the common minimum were
+  tried and failed: more rounds (too slow), extrapolating the profile over the rounds (unstable), and one Newton solution for
+  profile and bins together (did not converge). The start values are the deterministic Gaussian first pass, which two machines
+  reproduce to 10⁻⁹ px, so this does not make results differ between machines or runs. It does mean that the result is "the fit
+  after two rounds from this first pass", as for the frozen fit, and not the minimum of a cost.
+- **K8(c), laptop against server:** still to be run.
+- **K6 on this quadrant:** missing bins 0.24% for J-hard, 1.5% for J-lin, 1.0% for J-area.
+
+**Consequence for the choice rule, stated now:** K8(b) is left as written. By rule 1 no J fit can then be adopted under the rule,
+and rule 3 points to the smoothed profile F1. F1 itself fails K8(a), the weaker property. I will report the rule's outcome and,
+separately and marked as such, what the measurements say. The decision is Benedict's.
