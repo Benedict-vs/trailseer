@@ -388,10 +388,9 @@ before the run)
   near the ground, air that is not frozen, and dome air were not tested. Models of the wobble here assume turbulence without a preferred axis.
 
 ## Added 2026-12-29: satellite positions from the streaks (exploratory, `docs/spec_satellite_positions.md`)
-- 495 Starlink passes of 2022: a streak gives the satellite's position across its motion to 0.7 m within a pass and to 7 m between
-  exposures; the published elements miss by 119 m (median). Along the motion 84 shutter ends were
-  measured; three pairs of ends of one satellite agree to 9 to 21 ms.
-- Header times and orbits disagree by 0.41 s (median). Pre-registered test with 46 trails of navigation
-  satellites (`docs/prereg_gnss_clock.md`): ZTF's header times of 2022 are late by 0.29 s, 95% [0.26, 0.31]; no common lag of the Starlink orbits is shown.
+- 495 Starlink passes of 2022. Across the motion the quadrants of a pass agree to 0.7 m, and exposures about 41 s apart to 7 m; the published elements miss by 119 m (median).
+- Pre-registered test with trails of navigation satellites on 21 nights (`docs/prereg_gnss_clock.md`): ZTF's header times of 2022 are late by 0.288 s, 95% [0.259, 0.305]; 0.299 s without one image
+  flagged bad (post hoc). The offset changed by 40 ms between October and November, together with the shutter. No common lag of the Starlink orbits is shown.
+- **The telescope oscillates at about 4 Hz for 2 to 3 s after the shutter opens** (post hoc): the Starlink wobble has 1.29 dex more power at 2.5 to 6 Hz in the first 0.8 s, and no excess from 5 to 75 Hz.
 - Fault found: `kinematics.altaz_track` gives directions wrong by 30 to 130″. Rates and footprint velocities change by less than
   0.1% (15 passes checked), so the results in this record stand; statements about streak-to-prediction offsets do not.

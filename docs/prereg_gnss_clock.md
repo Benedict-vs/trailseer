@@ -54,20 +54,42 @@ Download 17:13 to 17:47 CET, 46 of 46 images at full size, no retry. The test ra
   `src/trailseer/satpos.py` on the sky.
 - The two nights seen before give −0.290 ± 0.009 s and −0.311 ± 0.009 s with new images. They are not part of the test.
 
-## After the result (post hoc, no weight; `scripts/ztf_gnss_posthoc.py`, figure `figures/ztf_gnss_clock.png`)
-1. **One usable end is false.** 2022-11-24, G19, closing +0.765 s. In this image the trail stops after 14.5 s and every bright star has a one-sided trail along
-   its column, as if the detector had been read out with the shutter open (cause not established). At the fitted "end" there is no trail. The frozen criteria did not
-   catch this, because they test artificial trails beside the real one, not whether the real trail is lit up to its end. It is the reason for
-   that night's −0.037 s.
-2. **Without that end:** mean −0.299 s, extra scatter 16 ms, p = 2e-10. The variation is a step, not a nightly scatter: 17 nights from April to 13 October
-   agree on −0.306 s (p = 0.39), the four nights of November and December on −0.266 s (p = 0.83). The shutter's step in the Starlink streaks is wider in
-   November and December too (59 against 48 ms), so the shutter itself may have become slower. Not tested. The split was chosen after seeing the values.
-3. Single openings scatter by 29 ms and closings by 23 ms, much more than the measurement error of the bright trails (3 to 5 ms).
-4. **Starlink:** with each night's clock error removed, the published orbits have a median in-track error of −0.11 s, 95% [−0.18, +0.06]: no
+## After the result (post hoc, no weight; `scripts/ztf_gnss_posthoc.py`, log `docs/gnss_clock_result/posthoc.log`, figure `figures/ztf_gnss_clock.png`)
+_Corrected on the same evening after a review with fresh context; what was changed is listed at the end._
+
+1. **One usable end is false.** 2022-11-24, G19, closing +0.765 s. The trail stops after 14.5 s, and bright stars have one-sided trails along the columns, some up and
+   some down; the cause is not established. The image's own header carries INFOBITS 37748736, which contains bit 25: ZTF's notes advise against using such images. The false end is the
+   reason for that night's −0.037 s and for the p-value of 1e-72 in verdict 2.
+2. **Selection rule that was not written down.** Candidates also had to have INFOBITS 0, but the value used is that of ccd 1 quadrant 1 of the exposure, not
+   of the quadrant with the trail (`scripts/ztf_gnss_count.py`). A cut on the image's own value would have removed exactly the faulty image.
+3. **Without the flagged image:** mean −0.299 s, 95% [−0.306, −0.291], extra scatter 15 ms. The p-value for variation then depends on the assumed 15 ms floor: 3e-10 at 15 ms,
+   1e-4 at 20 ms, 0.03 at 25 ms, 0.2 at 30 ms. The mean does not depend on it.
+4. **The variation is one step.** 17 nights from April to 13 October have mean −0.306 s, the four nights of November and December −0.266 s; these four are the four highest
+   of the 21. In the Starlink streaks the shutter's step is 45 to 50 ms wide on every night up to 13 October and 58 to 59 ms on every later night. Closings moved
+   by +56 ± 7 ms, openings by +24 ± 6 ms, so the exposure became about 30 ms longer (29.968 to 30.000 s). The shutter changed between 13 October and 14 November; how is not
+   known. The reviewer found no dependence of the step on field position, elevation or temperature.
+5. **The telescope oscillates after the shutter opens** (found by the reviewer; `scripts/ztf_opening_oscillation.py`, `figures/ztf_opening_oscillation.png`). In some of the bright trails the brightness along the
+   trail swings by up to 50% at about 4 Hz and dies away within 2 to 3 s: image motion along the trail of a few tenths of an arcsecond. The Starlink wobble shows it
+   too: in the first 0.8 s after opening the power at 2.5 to 6 Hz is 1.29 dex higher than in ordinary sections, 95% [1.10, 1.47]. At 5 to 15, 15 to 45 and 45 to
+   75 Hz there is no excess (+0.01, −0.04, +0.05 dex, each within about 0.2).
+6. Single openings scatter by 29 ms and closings by 23 ms, more than the 3 to 5 ms scatter of the artificial trails, which contain no image motion.
+7. **Starlink:** with each night's offset removed, the published orbits have a median in-track error of −0.11 s, 95% [−0.18, +0.06]: no
    common lag is shown. Single satellites are off by 1.9 km along the motion (median).
 
 ## What it means
-- Header times of 2022 should be corrected by about −0.3 s. With that, a shutter end places a satellite along its motion to about 30 ms, or 0.2 km.
-- The mean lag of 0.31 s derived from the line offsets in `docs/spec_satellite_positions.md` is excluded by the ends. Those offsets come from a displacement of the
-  published orbits by about 120 m, not from timing.
-- No turbulence result is affected.
+- The header stamps of 2022 lag the shutter's half-light times by about 0.3 s. A wrong clock and a stamp written late are not separated.
+- With that taken out, a shutter end places a satellite along its motion to about 30 ms, or 0.2 km (1 sigma, 2022 only).
+- A mean in-track lag of 0.31 s, as derived from the line offsets in `docs/spec_satellite_positions.md`, is disfavoured by the ends: on the same 83 passes the two differ by 0.19 s,
+  95% [0.05, 0.40].
+- Turbulence results use no absolute header times to better than a second, so the offset does not change them. The oscillation lies below the bands used (5 Hz and up), where no excess is
+  seen; sections in the first seconds of an exposure should still be left out of anything below about 6 Hz.
+
+## Review of the pull request (2026-12-29, fresh context, same model family)
+The reviewer repeated the test with an orbit calculation and a photometry of their own and found the same offset (median difference 4 to 6 ms). They looked at all 46 light curves and found no
+second false end. Changed in the text above because of the review:
+- "As if the detector had been read out with the shutter open" is withdrawn: the column trails run in both directions.
+- "The frozen criteria did not catch this" stood without the header flag and without the unrecorded selection rule (items 1 and 2).
+- "The shutter itself may have become slower. Not tested" is replaced by item 4.
+- "Excluded by the ends" and "those offsets come from a displacement of about 120 m, not from timing" were too strong (now "disfavoured"; the displacement is discussed in the other
+  document).
+- "No turbulence result is affected" had not been checked for the oscillation, which was not known.

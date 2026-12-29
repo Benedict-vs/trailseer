@@ -62,13 +62,17 @@ wrong by 60 to 150″ (about 0.3 km) in the three cases checked. The effect on e
   exposures 41 s apart.
 
 ## 2. Header times: NOT SEPARATED from the orbits
+_(Superseded the same day: navigation satellites show the header times 0.29 s late, `docs/prereg_gnss_clock.md`.)_
 - The light starts and stops 0.41 s (median) before the header times, if the published orbits are taken as right
   (opening −0.44 ± 0.03 s, closing −0.26 ± 0.14 s). Pass to pass the scatter is 0.29 s. It follows the satellite, not the exposure
   (the pairs above), so it is mostly orbit error.
 - The planned separation through the line offsets does not work. They give a mean in-track lag of 0.31 ± 0.03 s, which
   would leave only about 0.1 s for the clock. But the same pattern arises if the published orbits are displaced by about
   120 m to the west at Palomar, and a displacement of that size exists: a 120 m northward shift, which no timing error
-  can produce, is seen as well. The site coordinates are not the cause (they agree with the Minor Planet Center and
+  can produce, is seen as well (−119 ± 13 m east, +118 ± 11 m north, −27 ± 14 m up; `scripts/ztf_satpos_displacement.py`).
+  Neither explains most of the offsets: their scatter falls only from 31.9″ to 26.6″.
+- Pass by pass the ends should predict the line offsets with slope 1 if they measure in-track orbit error. The slope is 0.49 ± 0.18, 2.8 standard deviations lower; not explained.
+- The site coordinates are not the cause (they agree with the Minor Planet Center and
   OpenStreetMap to about 5 m).
 - So **ZTF header times 0.4 s late, Starlink elements 0.4 s late, or a mixture** all remain possible. Halferty et al. 2022
   (arXiv:2208.03226) report 0.3 ± 0.28 s between Starlink elements and observed positions, without stating the sign.
@@ -80,8 +84,8 @@ wrong by 60 to 150″ (about 0.3 km) in the three cases checked. The effect on e
   0.41 s.
 - By age (all element sets within 6 days; pairs are not independent): across 115 to 160 m within half a day, 250 to 270 m at two
   days, 640 to 730 m at five days; along 1.5 to 2 km within half a day, 3 to 10 km at two days, 13 to 29 km at five days.
-- So across the motion a single streak fixes a Starlink satellite at least 15 times better than its published elements
-  (7 m against 119 m).
+- So across the motion the position is repeatable to 7 m, about 17 times less than the miss of the published elements (119 m). Repeatability is not accuracy, see 1. The navigation
+  satellites measured later (below) lie within 0.13″ of their orbits, which limits common errors of site and frame to a few metres.
 
 ## 4. The fault in `kinematics.altaz_track`
 - 15 passes: directions wrong by 78″ (median; 29 to 132″). With the exact prediction the scatter of the measured offsets falls from 51″ to
@@ -102,7 +106,7 @@ wrong by 60 to 150″ (about 0.3 km) in the three cases checked. The effect on e
 
 **Count, metadata only** (`scripts/ztf_gnss_count.py`; ESA final orbits, one IRSA metadata query per night, no image fetched): on the same 24
 nights 1182 trails of GPS, Galileo, BeiDou and GLONASS satellites cross ZTF exposures above 25° elevation. 429 of GPS, Galileo and BeiDou lie
-wholly inside one good image (trail length about 1000 px, 28 to 37″/s), 301 of them GPS or Galileo.
+wholly inside one image (trail length about 1000 px, 28 to 37″/s), 301 of them GPS or Galileo. The quality flag used is that of ccd 1 quadrant 1, so the quality of the image itself was not checked.
 
 **Three images on disk already hold such trails** and were measured (`scripts/ztf_gnss_measure.py`):
 
@@ -125,3 +129,6 @@ of 16 ms or less.
 
 **Update, same evening:** the 46 images were fetched after a pre-registration and the test was run (`docs/prereg_gnss_clock.md`): header times late by
 0.29 s, 95% [0.26, 0.31]. The remaining −0.11 s of the Starlink orbits is not significant, 95% [−0.18, +0.06]; the sentence above that they run late by about 0.1 s is withdrawn.
+
+**After the review of the pull request (same evening):** the slope of 0.49 and the size of the displacement were added, "at least 15 times better" was replaced, and the
+displacement script was committed; the two displacement numbers had come from an uncommitted script.
