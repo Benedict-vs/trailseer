@@ -98,3 +98,31 @@ images were still being made. No fit had been run on any of them; the images do 
   noise are those of the committed version (gain within 0.001, noise 0.996-1.002), and on the old simulated streaks the noise is
   0.97-1.00 of the smoothed profile's at every angle.
 - One of the 60 sections (n = 14) has too little room beside the streak for the injection and drops out: 59 sections.
+
+## RESULT, first round (2026-12-29, commit 05ed16d; log unedited in `docs/own_bins_validation/report_round1.log`)
+59 fresh sections and 20 x 3 simulated streaks, no error in any evaluation. **Not passed: V1, V3 and V8 are missed. By the choice
+rule nothing is recommended:** the own-bins fit misses three criteria, and the smoothed profile does not stay within V3 itself.
+The frozen fit stays the standard, and the exploratory rerun of the wind-sign data was not started.
+
+| | Own-bins fit |
+|---|---|
+| V1 missing bins | **missed**: mean 0.37% (limit 0.5%), but two sections above 2%: 8.7% (n = 45) and 5.1% (n = 59). Simulated streaks 0.000% |
+| V2 response without noise | met: 1.0000-1.0010 in every band at x1, x2 and x4, rule off; 0.996-1.000 at x1 with the rule on |
+| V3 gain against frozen | **missed on precision only**: differences between -0.005 and +0.018 (limit 0.03), but the SD at 45 degrees, 90-150 Hz is 0.0168 (limit 0.015) with 20 streaks. The smoothed profile misses the same entry (0.0174) |
+| V4 noise | met: 0.86-0.92 of the frozen fit's on real images, 0.80-0.91 at 3 and 15 degrees, 0.57-0.68 at 45 degrees. V4b met: 0.96-1.00 of the smoothed profile's |
+| V5 linearity | met: x2 minus x1 within 0.013 |
+| V6 one answer | met: (a) 12 of 12 sections, largest change 5e-9 px; (b) laptop against server, 20 of 20 sections, every bin within 1e-7 px |
+| V7 phase | met: noise-free within 0.0004 rad; on real images 0.004 rad or less, all within 1.1 SD of zero. The +0.02 to +0.04 rad of 2026-12-28 is not seen, for any of the three fits |
+| V8 pixel-grid lines | **missed**: 1.14 +- 0.04 times the frozen fit's (smoothed profile 1.02 +- 0.01) |
+
+Median time per streak with 24 processes: 22 s, against 244 s (smoothed profile) and 534 s (frozen).
+
+The outlier rule of the chain costs more than 1% of the response at x1 in 17 of 59 sections at 45-90 Hz (worst 12%), without noise.
+
+**Why the criteria were missed (examined after the result):**
+- **V1, both sections: the line is off, not the bins.** `streak.refine_geometry` fits the line through all coarse bins, and stars pull
+  it. In n = 45 the streak runs 6.0-6.2 px beside the line at one end, outside the limit of 6 px for a bin's centre (the frozen fit
+  has the same limit and returns 0.79 of the motion at 45-90 Hz there). In n = 59 the streak drifts more than 3 px from the
+  section's median centre, my start values were screened against that median, and the streak's own pixels were then taken for stars.
+- **V8:** the coarser profile knots of item 4 are the suspect: with the finer knots the ratio was 1.00 +- 0.04 on 2026-12-28. I
+  did not repeat that check when I changed them.
