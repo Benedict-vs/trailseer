@@ -21,7 +21,8 @@ import ztf_wind_test_2 as T2
 from ztf_wind_test_2 import WC
 
 MSEEN, YIELD, FETCHED, CAP = 0.37, {1: 0.28, 9: 0.32}, 0.43, 25
-SIG = (("as seen", 1.0, 0.), ("half", .5, 0.), ("quarter", .25, 0.), ("none", 0., 0.), ("as seen, 60% scatter between nights", 1., .6), ("half, 60% scatter", .5, .6), ("full size, random sign per night", 1., -1.))
+SIG = (("as seen", 1.0, 0.), ("half", .5, 0.), ("quarter", .25, 0.), ("none", 0., 0.), ("as seen, 60% scatter between nights", 1., .6), ("half, 60% scatter", .5, .6), ("full size, random sign per night", 1., -1.),
+       ("SEASONAL, size as seen but the mean wind of the half-year instead of the night's own", 1., None))
 
 
 def pred(a: tuple) -> np.ndarray:
@@ -39,7 +40,7 @@ def trials(a: tuple) -> tuple[dict, list, list]:
         s, i0 = np.concatenate(pick), np.concatenate(iN); U, iN = np.unique(i0, return_inverse=True); ns.append(len(s)); own = V[s, i0]
         e = rng.standard_normal(n); z = rng.choice([-1, 1], n)
         for lab, size, sc in SIG:
-            f = size * (z if sc < 0 else 1 + sc * e)[i0]; F = T2.Fit(RES[s] + MSEEN * f[:, None] * own, W[s], V[s][:, U], C[s], iN, len(U)); m = F.G()[0]; hit[lab].append(F.p(rng, 2000) if m > 0 else 1.)
+            f = np.full(len(s), size) if sc is None else size * (z if sc < 0 else 1 + sc * e)[i0]; F = T2.Fit(RES[s] + MSEEN * f[:, None] * (own if sc is not None else VHALF[HALF[i0], s]), W[s], V[s][:, U], C[s], iN, len(U)); m = F.G()[0]; hit[lab].append(F.p(rng, 2000) if m > 0 else 1.)
             if lab == "as seen": second.append(int(((F.cy - m * F.C[F.I, F.I]) < 0).sum()) >= next(k for k in range(len(U) + 1) if T2.tail(len(U), k) <= T2.P2_CONFIRM))
     return hit, ns, second
 
@@ -57,6 +58,7 @@ if __name__ == "__main__":
     q, w, Fq = np.concatenate(q)[:, T2.BAND], np.concatenate(w)[:, T2.BAND], np.concatenate(Fq); prof = {k: T2.profile(k) for k in set(own)}
     with ProcessPoolExecutor(a.workers) as ex:
         V = np.array(list(ex.map(pred, [(x, planned[p]) for x, p in zip(g, part)], chunksize=16))) * Fq[:, None, None]; P0 = np.array(list(ex.map(pred, [(x, [prof[k]]) for x, k in zip(g, own)], chunksize=16)))[:, 0] * Fq[:, None]
+    HALF = np.array([int(4 <= int(n[4:6]) <= 9) for n in N]); VHALF = np.array([V[:, HALF == h].mean(1) if (HALF == h).any() else V.mean(1) for h in (0, 1)])
     RES, W, C = q - MSEEN * P0, w, T2.axis_column(g)[:, T2.BAND]; pid = np.array(pid); PASS = {}
     for p in np.unique(pid): PASS.setdefault(p[:8], []).append(np.flatnonzero(pid == p))
     SRC = [n for n, v in PASS.items() if len(v) >= 6 and (a.quadrants == 1 or np.mean([len(x) for x in v]) > 1.5)]; ncan = [nc[n] for n in N]
