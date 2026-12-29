@@ -210,3 +210,13 @@ the frozen script's own line "VERDICT (pre-registered test)"; that wording is th
   the quality cuts; 1 and 6 no longer do. No section is dropped at the alignment guard (11 and 8 before).
 - m is not closer to 1, and no more even between nights: +0.06 to +1.15. What was open about the size stays open.
 - The errors of m from the pass bootstrap in the lines on the second signal are smaller than those from the night bootstrap.
+
+## Correction after the exploratory rerun (2026-12-29): the fit is now used on the lit part of the line
+**Found by the rehearsals of the next wind test:** 2 of the 322 quadrants of the confirmation sample and 1 of the 599 of the wind-sign nights stopped with "only 40 / 48 / 0
+bins fit for a profile"; the frozen fit handles them. **Cause:** in the two examined, the streak covers less than half of its line (the shutter opens or closes
+inside the image). The fit compares each bin with the median bin, and there the median bin is dark. The validation had always
+given the fit the lit part of the line and 60 px on either side; `streakfit.extract`, which the chain uses, gave it the whole line. So the rerun above
+used the fit in a way the validation had not covered.
+
+**Change:** `streakfit.extract` now finds the lit part from the first pass (`quality.lit_window`, as the validation did) and fits that
+part with a margin of 60 px. `fit_bins`, which was validated, is unchanged. The rerun is repeated in new folders; both are reported.

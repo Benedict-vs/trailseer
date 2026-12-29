@@ -413,8 +413,18 @@ def fit_bins(img: np.ndarray, geom: streak.StreakGeometry, *, mode: str = "area"
     return fits_, P.prof, info
 
 
+LIT_MARGIN = 60.0            # px: bins kept beyond each end of the lit part, as in the validation
+
+
 def extract(img: np.ndarray, mask: np.ndarray, *, mode: str = "area", gain: float = 6.0, read_noise_e: float = 8.7):
-    """Counterpart of `streak.extract`: the same line (mask geometry, refined), then the fit of this module."""
+    """Counterpart of `streak.extract`: the same line (mask geometry, refined), then the fit of this module on the lit part of
+    the line (longest run with streak light in the first pass, `quality.lit_window`) and LIT_MARGIN px on either side. The
+    fit compares bins with the median bin, so it needs most of its bins to hold the streak."""
+    from . import quality
     geom = streak.refine_geometry(img, streak.geometry_from_mask(mask), gain=gain, read_noise_e=read_noise_e)
-    fits_, prof, info = fit_bins(img, geom, mode=mode, gain=gain, read_noise_e=read_noise_e)
+    first = streak.fit_bins_gaussian(img, geom, gain=gain, read_noise_e=read_noise_e); win = quality.lit_window(first.s, first.amp)
+    keep = np.ones(len(first.s), bool) if win is None else (first.s >= win[0] - LIT_MARGIN) & (first.s <= win[1] + LIT_MARGIN)
+    first = streak.BinFits(*(getattr(first, k)[keep] for k in streak.BinFits.__dataclass_fields__))
+    # bin edges are integers: from the first kept bin's lower edge to the last one's upper edge
+    fits_, prof, info = fit_bins(img, geom, mode=mode, gain=gain, read_noise_e=read_noise_e, start=first, s_range=(first.s[0] - 0.5, first.s[-1] + 0.75))
     return geom, fits_, prof, info
