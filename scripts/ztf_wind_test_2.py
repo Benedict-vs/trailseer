@@ -34,7 +34,7 @@ SAMPLES = {"wind2": dict(man=["manifest_wind2.csv"], cand="crossings_starlink_wi
            "conf": dict(man=["manifest_starlink2022c.csv", "manifest_starlink2022c_iwr.csv"], cand="crossings_starlink_confirm16.csv")}
 ERA5 = ROOT / "data/cache/era5_public"
 HEIGHTS = (6e3, 8e3, 1e4); F = np.arange(10., 71., 5.); BAND = F >= 15; OPENING = 0.29                 # true opening of the shutter: header time minus 0.29 s
-MIN_PER_NIGHT, MIN_NIGHTS, MIN_SECTIONS, MIN_COS, MAX_PASSES = 6, 12, 120, 0.99, 25
+MIN_PER_NIGHT, MIN_NIGHTS, MIN_SECTIONS, MIN_COS = 6, 12, 250, 0.99
 P_CONFIRM, P_REJECT, P2_CONFIRM, P2_REJECT = 0.001, 0.05, 0.01, 0.05
 NPERM, NB, SEED = 1_000_000, 2000, 20261230
 SLOPES = (1.97, 0.73)                                                                                  # seen nights: 15-45 Hz wobble power ~ airmass^, rate^ (report without weight only)
@@ -71,23 +71,19 @@ def sections(tag: str, workers: int) -> None:
     b = (WC.G5 >= F[0]) & (WC.G5 <= F[-1]); b15 = (WC.G5 >= 15) & (WC.G5 <= 45); out = []
     for t, (r, jd) in zip(T, use):
         if t["error"]: continue
-        out.append(dict(key=t["key"], jd=jd, t0=min(float(r["t_in_s"]), float(r["t_out_s"])) + OPENING, track=float(r["track_px"]), q=t["Sim"][b], w=(2 * t["K"] / (t["Py"] * t["Px"]))[b], re=t["Sre"][b], F15=t["F15"], g=t["g"],
+        out.append(dict(key=t["key"], jd=jd, t0=min(float(r["t_in_s"]), float(r["t_out_s"])) + OPENING, q=t["Sim"][b], w=(2 * t["K"] / (t["Py"] * t["Px"]))[b], re=t["Sre"][b], F15=t["F15"], g=t["g"],
                         cosb=t["cosb"], rate=t["rate"], angle=t["angle"], line_net=t["line_net"], logP=float(np.log10(np.nanmean(t["Py"][b15])))))
     pickle.dump(dict(tag=tag, T=out, n_rows=len(rows), n_use=len(use), lost=dict(Counter((t["stage"], t["error"].split(":")[0]) for t in T if t["error"]))), open(D / f"wind2_sections_{tag}.pkl", "wb"))
     print(f"sections written: {len(out)} of {len(use)} usable quadrants, {len(rows)} in the pass table")
 
 
 def from_first(tag: str, path: str, power: str) -> dict:
-    """Rehearsal: sections of a result file of the first test, cut to what the second test would fetch (longest quadrant of a pass, at most MAX_PASSES a night in random order)."""
+    """Rehearsal: the sections of a result file of the first test (every usable quadrant of a pass, as the second test fetches them)."""
     r = pickle.load(open(path, "rb")); M = {(x["pass_id"], x["ccd"], x["qid"]): x for m in SAMPLES[tag]["man"] for x in csv.DictReader(open(D / m))}; T = []
     lp = pickle.load(open(power, "rb")) if power else {}
     for i, k in enumerate(r["keys"]):
-        m = M[tuple(k)]; T.append(dict(key=tuple(k), jd=float(m["jd"]), t0=min(float(m["t_in_s"]), float(m["t_out_s"])) + OPENING, track=float(m["track_px"]), q=r["q"][i], w=r["w"][i], re=r["re"][i], F15=r["Fq"][i], g=r["g"][i], cosb=np.nan, rate=np.nan, angle=np.nan, line_net=np.nan, logP=lp.get(tuple(map(str, k)), np.nan)))
-    rng = np.random.default_rng(SEED); best: dict = {}
-    for t in sorted(T, key=lambda t: -t["track"]): best.setdefault(t["key"][0], t)
-    keep = []
-    for n in sorted({p[:8] for p in best}): keep += list(rng.permutation(sorted(p for p in best if p[:8] == n))[:MAX_PASSES])
-    return dict(tag=tag, T=[best[p] for p in keep], n_rows=len(M), n_use=len(T), lost={}, checks=r["checks"])
+        m = M[tuple(k)]; T.append(dict(key=tuple(k), jd=float(m["jd"]), t0=min(float(m["t_in_s"]), float(m["t_out_s"])) + OPENING, q=r["q"][i], w=r["w"][i], re=r["re"][i], F15=r["Fq"][i], g=r["g"][i], cosb=np.nan, rate=np.nan, angle=np.nan, line_net=np.nan, logP=lp.get(tuple(map(str, k)), np.nan)))
+    return dict(tag=tag, T=T, n_rows=len(M), n_use=len(T), lost={}, checks=r["checks"])
 
 
 # ---------------------------------------------------------------- step 2

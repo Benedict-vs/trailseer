@@ -5,10 +5,10 @@
                   prints what is missing there; --write adds the missing nights ('seen') and their neighbours ('near') to the table.
   --stage orbits  writes the Starlink element sets of 2022 from the Space-Track file (--bulk) to one smaller file in the git-ignored data folder.
   --stage nights  follows the rule of select_wind_nights.py: dates are checked one at a time; a date without 30 s images or with fewer than MIN_CAND candidate
-                  passes is removed and the choice is worked out again without it, until N nights stand. Candidates: Starlink satellites within 6 deg of the
+                  passes is removed and the choice is worked out again without it, until --n nights stand. Candidates: Starlink satellites within 6 deg of the
                   field centre, sunlit, above 25 deg (ztf_find_crossings.search_night, as for the first test), one line per exposure and satellite.
                   Writes data/ztf/crossings_starlink_wind2.csv: night after night in the order of the choice, each night's candidates in random order (SEED).
-usage: prepare_wind_test_2.py --stage pool --files LIST [LIST ...] [--write] | --stage orbits --bulk FILE | --stage nights"""
+usage: prepare_wind_test_2.py --stage pool --files LIST [LIST ...] [--write] | --stage orbits --bulk FILE | --stage nights [--n 20]"""
 import argparse
 import csv
 import re
@@ -24,7 +24,7 @@ import select_wind_nights as SW  # noqa: E402
 from trailseer import orbits  # noqa: E402
 
 TABLE, OUT, TLE = ROOT / "docs/draft_wind_test_2_winds.csv", ROOT / "data/ztf/crossings_starlink_wind2.csv", ROOT / "data/cache/orbits/tle/bulk2022_starlink_all.tle"
-N, MIN_CAND, SEED, MAX_AGE = 16, 25, 20261231, 3.0
+MIN_CAND, SEED, MAX_AGE = 25, 20261231, 3.0
 day = lambda n: date(int(n[:4]), int(n[4:6]), int(n[6:8]))
 
 
@@ -51,12 +51,12 @@ def extract(bulk: str) -> None:
     tmp.rename(TLE); print(f"{n} Starlink element sets -> {TLE.relative_to(ROOT)}")
 
 
-def nights() -> None:
+def nights(n_nights: int) -> None:
     import ztf_find_crossings as FC
     names = orbits.norad_ids("STARLINK-"); store = orbits.TLEStore([TLE], keep=set(names)); near = lambda jd: {i: t for i in names if (t := store.near(i, jd, MAX_AGE))}
     W = {r["date"]: np.array([float(r["east"]), float(r["north"])]) for r in csv.DictReader(open(TABLE)) if not r["excluded"]}; good: dict[str, list] = {}
     while True:
-        o = SW.order(W, N); k = next((n for n in o if n not in good), None)
+        o = SW.order(W, n_nights); k = next((n for n in o if n not in good), None)
         if k is None: break
         r = FC.search_night(k, near, names); print(f"{k} ({W[k][0]:+.0f}, {W[k][1]:+.0f}) m/s: {len(r)} candidates -> {'kept' if len(r) >= MIN_CAND else 'removed'}", flush=True)
         if len(r) >= MIN_CAND: good[k] = r
@@ -68,5 +68,5 @@ def nights() -> None:
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("--stage", required=True, choices=("pool", "orbits", "nights")); ap.add_argument("--files", nargs="*", default=[]); ap.add_argument("--bulk", default=""); ap.add_argument("--write", action="store_true"); a = ap.parse_args()
-    {"pool": lambda: pool(a.files, a.write), "orbits": lambda: extract(a.bulk), "nights": nights}[a.stage]()
+    ap = argparse.ArgumentParser(); ap.add_argument("--stage", required=True, choices=("pool", "orbits", "nights")); ap.add_argument("--files", nargs="*", default=[]); ap.add_argument("--bulk", default=""); ap.add_argument("--write", action="store_true"); ap.add_argument("--n", type=int, default=20); a = ap.parse_args()
+    {"pool": lambda: pool(a.files, a.write), "orbits": lambda: extract(a.bulk), "nights": lambda: nights(a.n)}[a.stage]()
