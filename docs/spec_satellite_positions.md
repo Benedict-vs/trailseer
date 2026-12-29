@@ -122,3 +122,6 @@ of 16 ms or less.
   25,000 km). The third is off by 0.57″; not explained.
 - Section 2 of the result ("not separated") is superseded to this extent.
 - Proposed next step, not fetched: the images in `docs/gnss_clock_candidates.csv` (two trails per night, science image only).
+
+**Update, same evening:** the 46 images were fetched after a pre-registration and the test was run (`docs/prereg_gnss_clock.md`): header times late by
+0.29 s, 95% [0.26, 0.31]. The remaining −0.11 s of the Starlink orbits is not significant, 95% [−0.18, +0.06]; the sentence above that they run late by about 0.1 s is withdrawn.
