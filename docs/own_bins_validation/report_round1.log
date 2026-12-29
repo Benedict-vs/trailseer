@@ -1,0 +1,65 @@
+errors: []
+sections/streaks: {'A': 59, 'B 3 deg': 20, 'B 15 deg': 20, 'B 45 deg': 20}
+V1 missing bins [%]: Test A mean 0.371, largest 8.73, sections above 0.5%: 4; Test B mean 0.000; frozen A 0.009, smooth21 A 0.017
+V2/V7a noise-free, pixels' own positions: gain without the outlier rule | with it | phase without it [rad]
+   x1 5-15     1.0000±0.0001 | 0.9998±0.0001 | -0.0000±0.0000
+   x1 15-45    1.0000±0.0001 | 0.9995±0.0005 | -0.0000±0.0000
+   x1 45-90    1.0002±0.0001 | 0.9988±0.0012 | +0.0001±0.0002
+   x1 90-150   1.0002±0.0002 | 0.9958±0.0014 | -0.0000±0.0002
+   x1 150-300  1.0004±0.0006 | 0.9997±0.0012 | -0.0002±0.0003
+   x2 5-15     1.0000±0.0000 | 0.9981±0.0009 | +0.0000±0.0000
+   x2 15-45    1.0000±0.0000 | 0.9903±0.0024 | -0.0000±0.0000
+   x2 45-90    1.0001±0.0001 | 0.9726±0.0084 | +0.0000±0.0001
+   x2 90-150   1.0004±0.0002 | 0.9660±0.0078 | +0.0001±0.0001
+   x2 150-300  1.0005±0.0005 | 0.9736±0.0050 | -0.0004±0.0003
+   x4 5-15     1.0000±0.0000 | 0.9947±0.0009 | -0.0000±0.0000
+   x4 15-45    1.0000±0.0000 | 0.9777±0.0031 | -0.0000±0.0000
+   x4 45-90    1.0001±0.0001 | 0.9182±0.0059 | +0.0000±0.0001
+   x4 90-150   1.0003±0.0002 | 0.9233±0.0079 | -0.0001±0.0001
+   x4 150-300  1.0010±0.0004 | 0.9400±0.0188 | +0.0000±0.0003
+   outlier rule at x1, 5-15: costs more than 0.01 of gain in 1 of 59 sections, worst -0.011
+   outlier rule at x1, 15-45: costs more than 0.01 of gain in 8 of 59 sections, worst -0.043
+   outlier rule at x1, 45-90: costs more than 0.01 of gain in 17 of 59 sections, worst -0.121
+   outlier rule at x1, 90-150: costs more than 0.01 of gain in 18 of 59 sections, worst -0.063
+V3 gain (bin truth) of hard minus frozen on the same image; gains; V4 noise at equal response, hard/frozen and hard/smooth21
+   A         5-15    smooth21-frozen +0.0008±0.0015 noise 0.945±0.016 || hard-frozen +0.0012±0.0016 | frozen 0.997±0.008, smooth21 0.999±0.008, hard 0.998±0.007 | 0.916±0.022  0.983±0.002
+   A         15-45   smooth21-frozen -0.0014±0.0014 noise 0.924±0.012 || hard-frozen +0.0011±0.0013 | frozen 0.992±0.004, smooth21 0.993±0.005, hard 0.997±0.005 | 0.895±0.018  0.978±0.006
+   A         45-90   smooth21-frozen -0.0015±0.0035 noise 0.931±0.015 || hard-frozen +0.0028±0.0037 | frozen 0.969±0.009, smooth21 0.976±0.007, hard 0.980±0.008 | 0.890±0.014  0.973±0.005
+   A         90-150  smooth21-frozen +0.0070±0.0050 noise 0.897±0.016 || hard-frozen +0.0178±0.0061 | frozen 0.947±0.019, smooth21 0.949±0.013, hard 0.949±0.015 | 0.857±0.013  0.975±0.004
+   B 3 deg   5-15    smooth21-frozen -0.0002±0.0006 noise 0.903±0.016 || hard-frozen -0.0007±0.0006 | frozen 1.040±0.004, smooth21 1.040±0.004, hard 1.040±0.004 | 0.894±0.016  0.991±0.003
+   B 3 deg   15-45   smooth21-frozen +0.0004±0.0008 noise 0.902±0.016 || hard-frozen -0.0006±0.0010 | frozen 1.036±0.004, smooth21 1.035±0.004, hard 1.035±0.004 | 0.888±0.019  0.992±0.004
+   B 3 deg   45-90   smooth21-frozen -0.0040±0.0022 noise 0.907±0.015 || hard-frozen -0.0047±0.0034 | frozen 1.051±0.009, smooth21 1.045±0.007, hard 1.044±0.006 | 0.907±0.018  0.997±0.007
+   B 3 deg   90-150  smooth21-frozen +0.0042±0.0030 noise 0.861±0.017 || hard-frozen +0.0037±0.0071 | frozen 1.051±0.010, smooth21 1.048±0.013, hard 1.050±0.015 | 0.798±0.029  0.959±0.020
+   B 15 deg  5-15    smooth21-frozen -0.0006±0.0007 noise 0.899±0.013 || hard-frozen -0.0009±0.0007 | frozen 1.041±0.004, smooth21 1.040±0.003, hard 1.039±0.003 | 0.893±0.017  0.995±0.002
+   B 15 deg  15-45   smooth21-frozen +0.0000±0.0008 noise 0.885±0.014 || hard-frozen +0.0002±0.0006 | frozen 1.035±0.007, smooth21 1.035±0.006, hard 1.035±0.006 | 0.876±0.016  0.994±0.003
+   B 15 deg  45-90   smooth21-frozen +0.0038±0.0030 noise 0.848±0.009 || hard-frozen +0.0034±0.0029 | frozen 1.036±0.012, smooth21 1.042±0.008, hard 1.043±0.008 | 0.853±0.013  1.001±0.005
+   B 15 deg  90-150  smooth21-frozen +0.0038±0.0043 noise 0.856±0.021 || hard-frozen +0.0013±0.0041 | frozen 1.043±0.018, smooth21 1.055±0.017, hard 1.048±0.018 | 0.848±0.024  0.994±0.003
+   B 45 deg  5-15    smooth21-frozen +0.0006±0.0032 noise 0.679±0.029 || hard-frozen +0.0010±0.0032 | frozen 1.040±0.007, smooth21 1.037±0.005, hard 1.039±0.004 | 0.682±0.042  0.969±0.022
+   B 45 deg  15-45   smooth21-frozen +0.0075±0.0043 noise 0.591±0.041 || hard-frozen +0.0052±0.0049 | frozen 1.030±0.007, smooth21 1.037±0.005, hard 1.033±0.004 | 0.572±0.031  0.966±0.020
+   B 45 deg  45-90   smooth21-frozen +0.0201±0.0060 noise 0.611±0.044 || hard-frozen +0.0140±0.0051 | frozen 1.020±0.013, smooth21 1.043±0.016, hard 1.034±0.013 | 0.613±0.043  0.987±0.007
+   B 45 deg  90-150  smooth21-frozen +0.0040±0.0174 noise 0.650±0.033 || hard-frozen -0.0020±0.0168 | frozen 1.030±0.017, smooth21 1.051±0.011, hard 1.046±0.008 | 0.620±0.034  0.979±0.008
+V5 gain x2 and x4 minus x1 (bin truth), and x4 without the outlier rule (pixels' own positions)
+   5-15    x2 -0.0015±0.0032  x4 -0.0044±0.0051  | x4 without the rule 0.9991±0.0033
+   15-45   x2 -0.0032±0.0012  x4 -0.0061±0.0040  | x4 without the rule 0.9982±0.0023
+   45-90   x2 +0.0009±0.0045  x4 -0.0134±0.0101  | x4 without the rule 1.0036±0.0053
+   90-150  x2 +0.0124±0.0096  x4 -0.0153±0.0159  | x4 without the rule 0.9995±0.0097
+V6a last digit, 12 sections: smallest share within 1e-6 px 1.00000, largest change 4.9e-09 px, same bins fitted in 12
+V7b phase on real images [rad]
+   frozen    5-15 +0.0016±0.0077 | 15-45 -0.0040±0.0073 | 45-90 +0.0011±0.0119 | 90-150 -0.0134±0.0204
+   smooth21  5-15 +0.0014±0.0072 | 15-45 -0.0057±0.0048 | 45-90 +0.0000±0.0111 | 90-150 -0.0035±0.0192
+   hard      5-15 +0.0035±0.0060 | 15-45 -0.0041±0.0039 | 45-90 +0.0020±0.0105 | 90-150 +0.0043±0.0165
+V8 pixel-grid lines of the control streak, hard/frozen: 1.140±0.036 (58 sections)
+seconds per fit: {'frozen': 533.7, 'smooth21': 243.8, 'hard': 22.3}
+
+V1: MISSED
+V2: MET
+V3: MISSED
+V4: MET
+V4b (against smooth21): MET
+V5: MET
+V6a: MET
+V7: MET
+V8: MISSED
+fallback smooth21 within V3 and V4 itself: MISSED
+(V6b, laptop against server, is run separately)
+report : 2 s
