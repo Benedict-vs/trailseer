@@ -153,3 +153,36 @@ of the sections, among them eight with the largest deviations in either directio
 **Validation set:** the 67 eligible quadrants of the eight held-out nights that were used neither on 2026-12-28 nor in the first
 round (list: `docs/spec_own_bins_sections_round2.csv`), and wave-optics seeds 120-151. After this round the held-out nights are
 used up: a third round would need other seen data.
+
+## RESULT, second round (2026-12-29, commit afac725; log unedited in `docs/own_bins_validation/report_round2.log`)
+65 fresh sections (two of the 67 have too little room beside the streak) and 32 x 3 simulated streaks, no error in any evaluation.
+**Passed: V1 to V8 are met. By the choice rule the own-bins fit is recommended for new analyses.**
+
+| | Own-bins fit |
+|---|---|
+| V1 missing bins | 0.15% in the mean, 0.57% in the worst section; with bins that have fewer than 10 usable pixels 0.17% and 1.4%. Simulated streaks 0.000% |
+| V2 response without noise | 1.0000-1.0017 at 5-300 Hz at x1, x2 and x4, outlier rule off; 0.9987-0.9999 at x1, 5-150 Hz, with the rule on |
+| V3 gain minus frozen | real images: within 0.005, SD at most 0.005; simulated streaks: between -0.006 and +0.018, SD at most 0.014 |
+| V4 noise at equal response | real images 0.96 / 0.94 / 0.91 / 0.89 of the frozen fit's (5-15, 15-45, 45-90, 90-150 Hz); 0.86-0.92 at 3 and 15 degrees, 0.56-0.64 at 45 degrees. Against the smoothed profile 0.95-1.00 |
+| V5 linearity | x2 minus x1 within 0.008 |
+| V6 one answer | (a) 13 of 13 sections, largest change 2e-7 px; (b) laptop against server, 20 of 20 sections, largest 2e-8 px, one bin on a star 0.012 px |
+| V7 phase | without noise at most 0.0003 rad; real images at most 0.014 rad, within 1.7 SD of zero |
+| V8 pixel-grid lines | 1.01 +- 0.02 of the frozen fit's |
+
+Median time per streak with 30 processes: 22 s, against 162 s (smoothed profile) and 584 s (frozen).
+
+**How to read it.** This is the second attempt. The first missed three criteria; the fit was then changed once, and the test in the
+four points listed above, before any fit was run on these sections. The gain in noise on real images is smaller than in the first
+round (4-11% against 8-14%). The smoothed profile also stays within V3 and V4; what the own-bins fit adds is one answer on every
+machine and speed.
+
+**What it does not cover.** The injected wobble is a stationary Gaussian series on Starlink streaks of 2022. The result still
+depends weakly on the start values (K8(b) of the earlier spec). The outlier rule of the chain is unchanged: at the real wobble size
+it costs more than 1% of the response at 45-90 Hz in 18 of 65 sections (worst 14%, without noise), whatever the fit.
+
+## Exploratory rerun of the wind-sign data (written before it was started)
+Benedict agreed to it on 2026-12-29 on condition of a pass. `scripts/ztf_wind_sign_ownbins.py` runs the frozen chain with the
+own-bins fit, once on the seen confirmation sample and once on the eight wind-sign nights, each in its own folder. **It has no
+weight in the registered verdict**, whatever it gives: the nights have been looked at, and the fit was changed after them. Reported
+for both samples: m and G at 4 km and 10 km, nights with the predicted sign, usable quadrants and sections against the frozen fit,
+and the second signal (image motion larger along the horizontal than along the vertical) fitted alongside.
