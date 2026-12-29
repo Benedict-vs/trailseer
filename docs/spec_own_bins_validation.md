@@ -220,3 +220,39 @@ used the fit in a way the validation had not covered.
 
 **Change:** `streakfit.extract` now finds the lit part from the first pass (`quality.lit_window`, as the validation did) and fits that
 part with a margin of 60 px. `fit_bins`, which was validated, is unchanged. The rerun is repeated in new folders; both are reported.
+
+## Independent review and corrections (2026-12-29)
+A reviewer with fresh context (`docs/own_bins_validation/REVIEW.md`, unedited except for the line about the reviewer) found no error that changes a result, reproduced the numbers with own code and recommends
+the fit "for new analyses of streaks like the validated ones", with limits this text had left out. The criteria and their outcome stand. Added or corrected:
+
+**Limits of the recommendation**
+- **Brightness.** The validated sections have a peak of 24 to 565 times the pixel noise. On a simulated straight streak at 5 times the noise the own-bins fit scatters
+  8.7 +- 1.2% more than the frozen fit, at 10 times equally (0.99 +- 0.02). Below 24 it is not validated, below about 10 it should not be used without a test. Cause not examined.
+  All sections of the wind-sign rerun lie inside the range (faintest 27 on the wind-sign nights, 28 in the confirmation sample).
+- **Deep, short dips in brightness.** Bins below 5% of the median light are dropped. On a simulated streak with dips to 3% the frozen fit still places them, with an error
+  of 0.28 px rms. Tumbling or flashing satellites are not covered.
+- **Bright stars.** Wrong centres under stars are returned as valid, as by the frozen fit. On 59,820 bins of the 19 old sections 573 are wrong by more than 0.5 px (frozen
+  fit 971), of these 159 without a high chi2 (frozen 132). A bin that ends at a limit of the stretch is wrong by more than 0.5 px in 87% of cases; such bins are now marked
+  (`info["at_limit"]`). Returning them as missing does not help (reviewer's test).
+
+**Spread behind the medians (V4).** At 15-45 Hz 26% of the 65 sections have more noise than with the frozen fit, 5 more than 1.2 times as much and the worst (n = 62, a star over
+more than a dozen bins) 2.05 times. Seven are below 0.8, some far below, because the frozen fit fails on a star there.
+
+**What single criteria show**
+- **V2** compares with the shift at the bin's own pixels, using the fit's own rule for which pixel belongs to which bin. Any reasonable fit passes (the Gaussian first pass
+  gives 1.000-1.001). It shows that profile and solver add no error; it does not test that rule, and neither does V3. Against the bin truth the same noise-free fits give
+  0.996 / 0.985 / 0.963 at 45-90 / 90-150 / 150-300 Hz.
+- **Absolute gains against the bin truth**, so far only in the log: real images 0.999 / 0.994 / 0.972 / 0.981 in the four bands (SD 0.004-0.009), simulated streaks 1.03-1.06.
+  The frozen fit gives nearly the same.
+- **V3** at 45 degrees and 90-150 Hz is met by the median (+0.018), which was the criterion; the mean is +0.036 +- 0.011.
+- **V8** went from missed to met through the smooth injected profile, a change of the test and not of the fit (reason in the first round's correction).
+- **V6b** was run on the walk-through quadrant and the 19 old sections, not on fresh ones.
+
+**Wording.** "Held-out nights" means that no quadrant or pass of the second round was used before. The nights were: 3 of the 19 old sections and the first round's sections lie
+on them. The 67 sections come from seven nights, not eight. "The result does not depend on the fit" in the rerun means profile and solver: both fits share the line, the first
+pass, the pixel-to-bin rule and the outlier rule.
+
+**Rerun.** 4 (wind-sign nights) and 2 (confirmation sample) quadrants are lost at "star control", which happened in neither frozen run. The three the reviewer traced say "trend not positive".
+
+**Code.** The error `sig_mu` of bins solved in the last step belonged to earlier parameters; corrected. The centres of four
+sections checked are identical to the last digit, and all 13 tests pass. No spectrum uses `sig_mu`.

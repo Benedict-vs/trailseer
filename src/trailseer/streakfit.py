@@ -276,6 +276,7 @@ def _solve_rest(P: _Problem, F: sp.csr_matrix, q: np.ndarray, rep: dict, active:
     sub.sig = P.sig[pix]
     qs, rs = _solve_separate(sub, q[rest], np.ones(len(rest), bool), half_width, MAX_ITER_REST, (STEP_TOL,))
     q[rest] = qs; rep["done"][rest] = rs["done"]; rep["held"][rest] = rs["held"]; rep["cost"][rest] = rs["cost"]; rep["last"][rest] = rs["last"]
+    m, x, t = P.model(q); rep["N"], _ = P.normal(q, x, t, P.costs(m)[0])      # the errors belong to the final parameters
 
 
 JOINT_TOL = 1e-7             # px: last step of a bin that counts as solved jointly
@@ -346,7 +347,9 @@ def fit_bins(img: np.ndarray, geom: streak.StreakGeometry, *, mode: str = "area"
     `w_start` and `mu_shift` change the start values; they exist to test that the result does not depend on them.
     Two rounds of (profile step, bin step). For "lin" and "area" the bins are then solved once more with the pixels shared
     between neighbours, on that profile; bins fitted poorly on their own (stars) stay out of it and keep their own result.
-    Returns the fits (NaN where a bin has too few pixels or did not converge), the profile and a report of the solver."""
+    Returns the fits (NaN where a bin has too few pixels, no light or did not converge), the profile and a report of the solver.
+    A bin that ends at one of its limits (`info["at_limit"]`, one flag per bin; nearly always the stretch, under a star) is
+    returned like any other, as by the frozen fit, but its centre is usually wrong by more than 0.5 px."""
     t0 = time.time()
     if mode not in MODES:
         raise ValueError(f"mode must be one of {MODES}")
@@ -393,7 +396,7 @@ def fit_bins(img: np.ndarray, geom: streak.StreakGeometry, *, mode: str = "area"
             raise RuntimeError(f"only {int(use.sum())} bins fit for a profile in round {rnd + 1}")
         _conventions(P, q, use, sig0, kb); q, rep, chi2, use, bright = bin_step(q, (1e-6, STEP_TOL, STEP_TOL)); its += rep["iterations"]
     good = rep["done"] & bright                            # beyond the streak's ends, or wiped out by a star: any centre fits
-    info.update(iterations=its, faint=int((active & ~bright).sum()), in_profile=int(use.sum()), converged=int(good.sum()), held=int((good & rep["held"].any(1)).sum()))
+    info.update(iterations=its, at_limit=good & rep["held"].any(1), faint=int((active & ~bright).sum()), in_profile=int(use.sum()), converged=int(good.sum()), held=int((good & rep["held"].any(1)).sum()))
     N, npix = rep["N"], P.npix
     if mode != "hard":
         F = bin_weights(s, edges, geom.u, mode); whole = np.asarray(F.sum(1)).ravel() > 1.0 - 1e-9
