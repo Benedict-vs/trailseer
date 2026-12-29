@@ -9,7 +9,13 @@
      Null: random permutations of the nights' winds (each night's two profiles stay together), own night allowed.
      Second claim: sign of a_n, one-sided sign test over nights.
 
-usage: ztf_wind_test_2.py TAG [--stage hours|sections|test|all] [--workers 8]
+  3. verdict: run 0 against the two guard runs (images changed by 1e-9 of a count, ztf_wind_sign_realisation.py), for both claims.
+
+The test (tag wind2) stops if a candidate is not finished (fetched, dropped, skipped or lost), if a wind profile is missing, if the quadrant table does not
+hold every row of the pass table, or if a result exists already. --complete-nights-only leaves out the nights with unfinished candidates (download ended early).
+
+usage: ztf_wind_test_2.py TAG [--stage hours|sections|test|all] [--workers 8] [--complete-nights-only]
+       ztf_wind_test_2.py wind2 --stage verdict --results RUN0.pkl RUN1.pkl RUN2.pkl
        rehearsal: ztf_wind_test_2.py new|conf --stage test --rehearse FIRST_RESULT.pkl [--power POWER.pkl]   (sections of the first test's result file)"""
 import argparse
 import csv
@@ -26,7 +32,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]; D = ROOT / "data/ztf"
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts")]
-import ztf_v2_rerun as V, ztf_wind_cross as WC, ztf_wind_sign_test as W1  # noqa: E402
+import fetch_supervised as FS, ztf_v2_rerun as V, ztf_wind_cross as WC, ztf_wind_sign_test as W1  # noqa: E402
 
 warnings.simplefilter("ignore")
 SAMPLES = {"wind2": dict(man=["manifest_wind2.csv"], cand="crossings_starlink_wind2.csv"),                                      # the test
@@ -61,19 +67,30 @@ def profile(key: str) -> dict:
 
 
 # ---------------------------------------------------------------- step 1
-def sections(tag: str, workers: int) -> None:
-    S = SAMPLES[tag]; rows = [r for m in S["man"] for r in csv.DictReader(open(D / m))]; qcsv = D / f"v2_quadrants_{tag}.csv"
+def unfinished(tag: str) -> set[str]:
+    """Nights with candidates that are neither in the pass table nor finished in the fetch log (dropped, skipped and lost candidates have their line there)."""
+    done = FS.completed(D / f"fetch_{tag}.log", D / f"manifest_{tag}.csv"); return {r["filefracday"][:8] for r in csv.DictReader(open(D / SAMPLES[tag]["cand"])) if f"{r['filefracday']}_{r['name']}" not in done}
+
+
+def sections(tag: str, workers: int, partial: bool) -> None:
+    S = SAMPLES[tag]; out_file = D / f"wind2_sections_{tag}.pkl"; rows = [r for m in S["man"] for r in csv.DictReader(open(D / m))]; qcsv = D / f"v2_quadrants_{tag}.csv"; H = night_hours(D / S["cand"])
+    if out_file.exists(): sys.exit(f"{out_file.name} exists: nothing is overwritten")
+    for h in sorted({h for v in H.values() for h in v}): profile(h)                                      # stops here if a wind profile is missing
+    if tag == "wind2" and (bad := unfinished(tag)):
+        if not partial: sys.exit(f"download not complete, nights {sorted(bad)}: finish it, or use --complete-nights-only if it ended for outside reasons")
+        print(f"download ended early: nights left out because of unfinished candidates: {sorted(bad)}"); rows = [r for r in rows if r["pass_id"][:8] not in bad]
     if not qcsv.exists():
         with ProcessPoolExecutor(workers) as ex: V.write(list(ex.map(V.quadrant, rows, chunksize=2)), qcsv)
     Q = {(q["pass_id"], q["ccd"], q["qid"]): q for q in csv.DictReader(open(qcsv))}; M = {(r["pass_id"], r["ccd"], r["qid"]): r for r in rows}
-    use = [(M[k], float(Q[k]["jd_mid"])) for k in M if k in Q and Q[k]["usable"] == "True" and not Q[k]["error"]]
+    if gone := [k for k in M if k not in Q]: sys.exit(f"{len(gone)} rows of the pass table are missing in {qcsv.name}, first {gone[0]}: the quadrant table is older than the pass table")
+    use = [(M[k], float(Q[k]["jd_mid"])) for k in M if Q[k]["usable"] == "True" and not Q[k]["error"]]
     with ProcessPoolExecutor(workers) as ex: T = list(ex.map(W1.section, use, chunksize=2))
     b = (WC.G5 >= F[0]) & (WC.G5 <= F[-1]); b15 = (WC.G5 >= 15) & (WC.G5 <= 45); out = []
     for t, (r, jd) in zip(T, use):
         if t["error"]: continue
         out.append(dict(key=t["key"], jd=jd, t0=min(float(r["t_in_s"]), float(r["t_out_s"])) + OPENING, q=t["Sim"][b], w=(2 * t["K"] / (t["Py"] * t["Px"]))[b], re=t["Sre"][b], F15=t["F15"], g=t["g"],
                         cosb=t["cosb"], rate=t["rate"], angle=t["angle"], line_net=t["line_net"], logP=float(np.log10(np.nanmean(t["Py"][b15])))))
-    pickle.dump(dict(tag=tag, T=out, n_rows=len(rows), n_use=len(use), lost=dict(Counter((t["stage"], t["error"].split(":")[0]) for t in T if t["error"]))), open(D / f"wind2_sections_{tag}.pkl", "wb"))
+    pickle.dump(dict(tag=tag, T=out, n_rows=len(rows), n_use=len(use), lost=dict(Counter((t["stage"], t["error"].split(":")[0]) for t in T if t["error"]))), open(out_file, "wb"))
     print(f"sections written: {len(out)} of {len(use)} usable quadrants, {len(rows)} in the pass table")
 
 
@@ -138,14 +155,16 @@ def tail(n: int, k: int) -> float: return sum(comb(n, j) for j in range(k, n + 1
 def test(R: dict, workers: int, rehearsal: bool) -> dict:
     rng, rng_line, rng_boot, rng_half = (np.random.default_rng(s) for s in np.random.SeedSequence(SEED).spawn(4)); T = R["T"]; tag = R["tag"]
     print(f"SECOND WIND TEST, sample '{tag}'" + ("  (REHEARSAL on seen nights, not the test)" if rehearsal else "")); print(f"pass table {R['n_rows']} quadrants, usable {R['n_use']}, sections {len(T)}; dropped: " + (", ".join(f"{b} [{a}] {n}" for (a, b), n in sorted(R["lost"].items(), key=lambda x: -x[1])) or "not listed"))
+    n0 = len(T); T = [t for t in T if np.isfinite(t["q"] * t["w"])[BAND].any() and np.isfinite(t["F15"])]
+    if len(T) < n0: print(f"sections without a finite value, left out: {n0 - len(T)}")
     allN = Counter(t["key"][0][:8] for t in T); U = sorted(n for n, k in allN.items() if k >= MIN_PER_NIGHT); print("sections per night: " + ", ".join(f"{n} {k}" + ("" if k >= MIN_PER_NIGHT else " (left out)") for n, k in sorted(allN.items())))
     T = [t for t in T if t["key"][0][:8] in U]; iN = np.array([U.index(t["key"][0][:8]) for t in T]); n = len(U); arr = lambda k: np.array([t[k] for t in T], float)
     # ---- checks that void the test
     v0 = n >= MIN_NIGHTS and len(T) >= MIN_SECTIONS; print(f"check 0, counts: {n} nights with at least {MIN_PER_NIGHT} sections (at least {MIN_NIGHTS}), {len(T)} sections (at least {MIN_SECTIONS}) -> {'ok' if v0 else 'VOID'}")
     if "checks" in R: v1 = bool(R["checks"]["cos"]); v2 = bool(R["checks"]["line_ok"]); print("checks 1 and 2: taken from the first test's result file (rehearsal)")
     else:
-        cm = float(np.median(np.abs(arr("cosb")))) if T else 0.; v1 = cm >= MIN_COS; l, e, nl = line_check(T, rng_line); v2 = not (np.isfinite(l) and l <= -2 * e)
-        print(f"check 1, direction of motion: |cos| median {cm:.4f} (at least {MIN_COS}) -> {'ok' if v1 else 'VOID'}\ncheck 2, 81-82 Hz quadrature term: {l:.2e} +- {e:.1e} ({nl} sections; void at -2 SD or below) -> {'ok' if v2 else 'VOID'}")
+        cb = np.abs(arr("cosb")); cm = float(np.nanmedian(cb)) if np.isfinite(cb).any() else 0.; v1 = cm >= MIN_COS; l, e, nl = line_check(T, rng_line); v2 = not (np.isfinite(l) and l <= -2 * e)
+        print(f"check 1, direction of motion: |cos| median {cm:.4f} (at least {MIN_COS}; {int((~np.isfinite(cb)).sum())} sections without a value) -> {'ok' if v1 else 'VOID'}\ncheck 2, 81-82 Hz quadrature term: {l:.2e} +- {e:.1e} ({nl} sections; void at -2 SD or below; not testable and counted as ok with fewer than 20) -> {'ok' if v2 else 'VOID'}")
     if n < 3: print("VERDICT: VOID (fewer than three nights)"); return {}
     # ---- predictions
     H = night_hours(D / SAMPLES[tag]["cand"]); print("ERA5 hours (evening, morning): " + ", ".join(f"{u} {H[u][0][-2:]} {H[u][1][-2:]}" for u in U)); prof = [[profile(H[u][i]) for u in U] for i in (0, 1)]
@@ -169,13 +188,26 @@ def test(R: dict, workers: int, rehearsal: bool) -> dict:
     return dict(tag=tag, nights=U, m=m, sd=sd, G=G, p=p, verdict=verdict, second=second, neg=neg, p2=p2, mn=mn, axis=a, N=f.Np, D=f.Dp)
 
 
+def final(paths: list[str]) -> None:
+    """Verdict of run 0, if both guard runs give the same one. A void run 0 stays void."""
+    if len(paths) != 3: sys.exit("three results are needed: run 0 (images as downloaded) and the two guard runs")
+    R = [pickle.load(open(p, "rb")) for p in paths]
+    for i, r in enumerate(R): print(f"run {i}: m {r['m']:+.3f}, G {r['G']:.1f}, p {r['p']:.2e}, {r['verdict']}; second claim {r['neg']} of {len(r['nights'])} nights, {r['second']}")
+    for lab, k in (("PRIMARY CLAIM", "verdict"), ("SECOND CLAIM", "second")):
+        v = [r[k] for r in R]; print(f"FINAL VERDICT, {lab}: " + (v[0] if v[0] == "VOID" or len(set(v)) == 1 else f"NOT STABLE (the verdict depends on the numerical noise of the streak fit: {', '.join(v)})"))
+
+
 def main() -> None:
-    ap = argparse.ArgumentParser(); ap.add_argument("tag", choices=list(SAMPLES)); ap.add_argument("--stage", choices=("hours", "sections", "test", "all"), default="all"); ap.add_argument("--workers", type=int, default=8)
-    ap.add_argument("--rehearse", default=""); ap.add_argument("--power", default=""); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("tag", choices=list(SAMPLES)); ap.add_argument("--stage", choices=("hours", "sections", "test", "all", "verdict"), default="all"); ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--complete-nights-only", action="store_true"); ap.add_argument("--results", nargs="*", default=[]); ap.add_argument("--rehearse", default=""); ap.add_argument("--power", default=""); a = ap.parse_args()
     if a.stage == "hours": print(" ".join(sorted({h for v in night_hours(D / SAMPLES[a.tag]["cand"]).values() for h in v}))); return
-    if a.stage in ("sections", "all") and not a.rehearse: sections(a.tag, a.workers)
+    if a.stage == "verdict": final(a.results); return
+    result = D / f"wind2_result_{a.tag}{'_rehearsal' if a.rehearse else ''}.pkl"
+    if result.exists() and a.stage in ("test", "all") and a.tag == "wind2": sys.exit(f"{result.name} exists: the test is run once")
+    if a.stage in ("sections", "all") and not a.rehearse: sections(a.tag, a.workers, a.complete_nights_only)
     if a.stage in ("test", "all"):
-        out = test(from_first(a.tag, a.rehearse, a.power) if a.rehearse else pickle.load(open(D / f"wind2_sections_{a.tag}.pkl", "rb")), a.workers, a.tag != "wind2"); pickle.dump(out, open(D / f"wind2_result_{a.tag}{'_rehearsal' if a.rehearse else ''}.pkl", "wb"))
+        out = test(from_first(a.tag, a.rehearse, a.power) if a.rehearse else pickle.load(open(D / f"wind2_sections_{a.tag}.pkl", "rb")), a.workers, a.tag != "wind2")
+        if out: pickle.dump(out, open(result, "wb"))
 
 
 if __name__ == "__main__":
