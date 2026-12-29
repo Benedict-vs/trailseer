@@ -380,6 +380,7 @@ before the run)
 - 495 Starlink passes of 2022: a streak gives the satellite's position across its motion to 0.7 m within a pass and to 7 m between
   exposures; the published elements miss by 119 m (median). Along the motion 84 shutter ends were
   measured; three pairs of ends of one satellite agree to 9 to 21 ms.
-- Header times and orbits disagree by 0.41 s (median). Which of the two is late is not decided.
+- Header times and orbits disagree by 0.41 s (median). Two navigation satellites in images on disk put
+  the header times about 0.3 s late (two nights); the remaining 0.1 s would belong to the published orbits.
 - Fault found: `kinematics.altaz_track` gives directions wrong by 30 to 130″. Rates and footprint velocities change by less than
   0.1% (15 passes checked), so the results in this record stand; statements about streak-to-prediction offsets do not.
