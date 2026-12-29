@@ -1,0 +1,297 @@
+# ztf_wobble_nights_table.py
+new: usable 554, without a stored series 0, taken 554
+first: usable 630, without a stored series 0, taken 630
+conf: usable 299, without a stored series 0, taken 299
+1483 rows, errors 0: []
+checks: |cos| orbit direction against streak, median 0.9999, 1st percentile 0.9931; white level against the stored one, median 1.000, 5-95% 0.985-1.080
+new: 554 quadrants, 170 passes, 8 nights; with SEEING 554; finite lo 408, mid 486, hi 542; median sampling error [dex] lo 0.095, mid 0.061, hi 0.066; median bias +0.088, +0.012, -0.001
+first: 630 quadrants, 187 passes, 11 nights; with SEEING 594; finite lo 536, mid 582, hi 620; median sampling error [dex] lo 0.098, mid 0.061, hi 0.070; median bias +0.089, +0.014, -0.001
+conf: 299 quadrants, 299 passes, 16 nights; with SEEING 299; finite lo 231, mid 269, hi 290; median sampling error [dex] lo 0.093, mid 0.060, hi 0.066; median bias +0.090, +0.013, -0.001
+
+# ztf_wobble_nights.py table.pkl strength
+
+== strength, 15-45 Hz: scatter in dex (and as a factor), sampling error removed; error = SD of the night bootstrap
+  all   as measured               n 1337/595 passes/35 nights: sampling 0.061 | quadrants of one pass 0.087 dex (x1.22) +- 0.006 | passes of one night 0.192 dex (x1.56) +- 0.010 | nights 0.194 dex (x1.56) +- 0.051
+  all   airmass and rate removed  n 1337/595 passes/35 nights: sampling 0.061 | quadrants of one pass 0.086 dex (x1.22) +- 0.006 | passes of one night 0.153 dex (x1.42) +- 0.008 | nights 0.198 dex (x1.58) +- 0.043 | airmass^+1.81+-0.15 rate^+0.60+-0.12
+  first as measured               n  582/175 passes/11 nights: sampling 0.061 | quadrants of one pass 0.088 dex (x1.22) +- 0.009 | passes of one night 0.183 dex (x1.52) +- 0.015 | nights 0.189 dex (x1.55) +- 0.056
+  first airmass and rate removed  n  582/175 passes/11 nights: sampling 0.061 | quadrants of one pass 0.087 dex (x1.22) +- 0.011 | passes of one night 0.149 dex (x1.41) +- 0.020 | nights 0.199 dex (x1.58) +- 0.048 | airmass^+2.29+-0.28 rate^+1.03+-0.20
+  conf  as measured               n  269/269 passes/16 nights: sampling 0.060 | (one quadrant per pass) passes of one night 0.216 | nights 0.243 dex (x1.75) +- 0.085
+  conf  airmass and rate removed  n  269/269 passes/16 nights: sampling 0.060 | (one quadrant per pass) passes of one night 0.185 | nights 0.234 dex (x1.71) +- 0.065 | airmass^+1.53+-0.25 rate^+0.44+-0.21
+  new   as measured               n  486/151 passes/ 8 nights: sampling 0.061 | quadrants of one pass 0.085 dex (x1.22) +- 0.007 | passes of one night 0.195 dex (x1.57) +- 0.014 | nights 0.104 dex (x1.27) +- 0.028
+  new   airmass and rate removed  n  486/151 passes/ 8 nights: sampling 0.061 | quadrants of one pass 0.084 dex (x1.21) +- 0.009 | passes of one night 0.137 dex (x1.37) +- 0.010 | nights 0.136 dex (x1.37) +- 0.024 | airmass^+1.74+-0.25 rate^+0.38+-0.19
+
+# ztf_wobble_nights.py table.pkl time
+
+== rms difference of log A (15-45 Hz) between two quadrants against the time between them; airmass^+1.81 and rate^+0.60 removed, sampling error subtracted
+   same pass, 0-2 s                           169 pairs, 19 nights: 0.087 dex [0.074, 0.100]  (x1.22)
+   same pass, 2-10 s                         1369 pairs, 19 nights: 0.122 dex [0.112, 0.129]  (x1.32)
+   same pass, 10-40 s                         358 pairs, 18 nights: 0.168 dex [0.144, 0.187]  (x1.47)
+   other pass, same night, 1-5 min           3842 pairs, 31 nights: 0.189 dex [0.182, 0.195]  (x1.55)
+   other pass, same night, 5-15 min          7497 pairs, 30 nights: 0.189 dex [0.181, 0.197]  (x1.55)
+   other pass, same night, 15-45 min        11504 pairs, 31 nights: 0.201 dex [0.193, 0.210]  (x1.59)
+   other pass, same night, 45-120 min        1471 pairs, 24 nights: 0.217 dex [0.194, 0.233]  (x1.65)
+   other pass, same night, 120-240 min          0 pairs,  0 nights: nan dex [0.000, 0.000]  (xnan)
+   other pass, same night, 240-833 min      17532 pairs, 25 nights: 0.305 dex [0.272, 0.338]  (x2.02)
+   other pass, same night, below 40 s         811 pairs, 26 nights: 0.168 dex [0.148, 0.188]  (x1.47)
+   next night                               28924 pairs: 0.287 dex  (x1.93)
+   any two different nights                848563 pairs: 0.330 dex  (x2.14)
+
+# ztf_wobble_nights.py table.pkl shape
+
+== shape, 45-75 Hz over 15-45 Hz: scatter in dex (and as a factor), sampling error removed; error = SD of the night bootstrap
+  all   as measured               n 1306/585 passes/35 nights: sampling 0.090 | quadrants of one pass 0.061 dex (x1.15) +- 0.005 | passes of one night 0.043 dex (x1.10) +- 0.004 | nights 0.032 dex (x1.08) +- 0.008
+  all   airmass and rate removed  n 1306/585 passes/35 nights: sampling 0.090 | quadrants of one pass 0.061 dex (x1.15) +- 0.006 | passes of one night 0.043 dex (x1.10) +- 0.006 | nights 0.033 dex (x1.08) +- 0.006 | airmass^+0.11+-0.08 rate^+0.09+-0.06
+  first as measured               n  572/174 passes/11 nights: sampling 0.093 | quadrants of one pass 0.058 dex (x1.14) +- 0.006 | passes of one night 0.033 dex (x1.08) +- 0.005 | nights 0.026 dex (x1.06) +- 0.011
+  first airmass and rate removed  n  572/174 passes/11 nights: sampling 0.093 | quadrants of one pass 0.058 dex (x1.14) +- 0.007 | passes of one night 0.031 dex (x1.07) +- 0.006 | nights 0.029 dex (x1.07) +- 0.009 | airmass^+0.21+-0.12 rate^+0.04+-0.09
+  conf  as measured               n  260/260 passes/16 nights: sampling 0.087 | (one quadrant per pass) passes of one night 0.091 | nights 0.015 dex (x1.03) +- 0.014
+  conf  airmass and rate removed  n  260/260 passes/16 nights: sampling 0.087 | (one quadrant per pass) passes of one night 0.091 | nights 0.015 dex (x1.03) +- 0.010 | airmass^+0.14+-0.16 rate^+0.18+-0.13
+  new   as measured               n  474/151 passes/ 8 nights: sampling 0.089 | quadrants of one pass 0.056 dex (x1.14) +- 0.007 | passes of one night 0.046 dex (x1.11) +- 0.006 | nights 0.049 dex (x1.12) +- 0.017
+  new   airmass and rate removed  n  474/151 passes/ 8 nights: sampling 0.089 | quadrants of one pass 0.056 dex (x1.14) +- 0.007 | passes of one night 0.046 dex (x1.11) +- 0.007 | nights 0.050 dex (x1.12) +- 0.016 | airmass^+0.05+-0.13 rate^+0.08+-0.10
+
+== shape, 10-15 Hz over 15-45 Hz (sampling errors taken as independent): scatter in dex (and as a factor), sampling error removed; error = SD of the night bootstrap
+  all   as measured               n 1086/501 passes/35 nights: sampling 0.114 | quadrants of one pass 0.097 dex (x1.25) +- 0.010 | passes of one night 0.093 dex (x1.24) +- 0.015 | nights 0.071 dex (x1.18) +- 0.009
+  all   airmass and rate removed  n 1086/501 passes/35 nights: sampling 0.114 | quadrants of one pass 0.097 dex (x1.25) +- 0.015 | passes of one night 0.091 dex (x1.23) +- 0.013 | nights 0.071 dex (x1.18) +- 0.009 | airmass^-0.38+-0.13 rate^-0.31+-0.10
+  first as measured               n  503/154 passes/11 nights: sampling 0.115 | quadrants of one pass 0.093 dex (x1.24) +- 0.021 | passes of one night 0.079 dex (x1.20) +- 0.016 | nights 0.060 dex (x1.15) +- 0.016
+  first airmass and rate removed  n  503/154 passes/11 nights: sampling 0.115 | quadrants of one pass 0.092 dex (x1.24) +- 0.034 | passes of one night 0.078 dex (x1.20) +- 0.024 | nights 0.057 dex (x1.14) +- 0.018 | airmass^-0.44+-0.20 rate^-0.35+-0.15
+  conf  as measured               n  218/218 passes/16 nights: sampling 0.109 | (one quadrant per pass) passes of one night 0.125 | nights 0.058 dex (x1.14) +- 0.013
+  conf  airmass and rate removed  n  218/218 passes/16 nights: sampling 0.109 | (one quadrant per pass) passes of one night 0.124 | nights 0.060 dex (x1.15) +- 0.018 | airmass^-0.03+-0.24 rate^-0.16+-0.20
+  new   as measured               n  365/129 passes/ 8 nights: sampling 0.115 | quadrants of one pass 0.108 dex (x1.28) +- 0.013 | passes of one night 0.113 dex (x1.30) +- 0.018 | nights 0.083 dex (x1.21) +- 0.020
+  new   airmass and rate removed  n  365/129 passes/ 8 nights: sampling 0.115 | quadrants of one pass 0.107 dex (x1.28) +- 0.014 | passes of one night 0.108 dex (x1.28) +- 0.021 | nights 0.076 dex (x1.19) +- 0.024 | airmass^-0.77+-0.26 rate^-0.44+-0.19
+
+# ztf_wobble_nights.py table.pkl waveform
+
+== waveform: 32891 pairs of different exposures overlap for at least 0.7 s in time since the shutter opened and measure within 37 degrees of the same axis
+   correlation at equal time: mean -0.0019 +- 0.0018 (reversed partner -0.0011); highest within +-0.3 s: mean 0.2788 against 0.2796 for the reversed partner, difference -0.0008 +- 0.0010
+   (errors treat pairs as independent; 1740 quadrant pairs of one pass exist, but they follow one another in time)
+
+# ztf_wobble_nights.py table.pkl drivers
+
+== what goes with the strength, within nights (night means removed; slopes of log10 A; night bootstrap)
+   all                              n 1337, 35 nights: airmass +1.81+-0.15, rate +0.60+-0.11 | scatter left: passes 0.153, quadrants 0.086
+   first                            n  582, 11 nights: airmass +2.30+-0.28, rate +1.02+-0.18 | scatter left: passes 0.149, quadrants 0.087
+   conf                             n  269, 16 nights: airmass +1.51+-0.24, rate +0.43+-0.15 | scatter left: passes 0.074, quadrants 0.169
+   new                              n  486,  8 nights: airmass +1.77+-0.14, rate +0.39+-0.11 | scatter left: passes 0.137, quadrants 0.084
+   all + SEEING                     n 1336, 35 nights: airmass +1.63+-0.14, rate +0.62+-0.10, SEEING +1.00+-0.14 | scatter left: passes 0.140, quadrants 0.083
+   first + SEEING                   n  581, 11 nights: airmass +2.04+-0.26, rate +1.07+-0.15, SEEING +1.11+-0.28 | scatter left: passes 0.127, quadrants 0.087
+   conf + SEEING                    n  269, 16 nights: airmass +1.27+-0.26, rate +0.38+-0.15, SEEING +0.69+-0.27 | scatter left: passes 0.169, quadrants 0.065
+   new + SEEING                     n  486,  8 nights: airmass +1.84+-0.10, rate +0.56+-0.11, SEEING +1.21+-0.17 | scatter left: passes 0.116, quadrants 0.076
+   all + log header wind            n 1336, 35 nights: airmass +1.82+-0.15, rate +0.60+-0.11, log header wind +0.09+-0.15 | scatter left: passes 0.152, quadrants 0.085
+   all + log ERA5 30 m              n 1337, 35 nights: airmass +1.82+-0.16, rate +0.60+-0.11, log ERA5 30 m +0.10+-0.27 | scatter left: passes 0.153, quadrants 0.086
+   all + log ERA5 4 km              n 1337, 35 nights: airmass +1.77+-0.14, rate +0.57+-0.10, log ERA5 4 km +0.40+-0.36 | scatter left: passes 0.150, quadrants 0.086
+   all + log ERA5 10 km             n 1337, 35 nights: airmass +1.83+-0.15, rate +0.62+-0.11, log ERA5 10 km -0.66+-0.86 | scatter left: passes 0.152, quadrants 0.085
+   all + time since opening /10 s   n 1337, 35 nights: airmass +1.82+-0.15, rate +0.61+-0.10, time since opening /10 s -0.01+-0.01 | scatter left: passes 0.153, quadrants 0.085
+   all + first 2 s after opening    n 1337, 35 nights: airmass +1.82+-0.15, rate +0.60+-0.11, first 2 s after opening +0.03+-0.03 | scatter left: passes 0.153, quadrants 0.086
+   all + hour angle /1 h            n 1336, 35 nights: airmass +1.80+-0.14, rate +0.58+-0.10, hour angle /1 h -0.00+-0.01 | scatter left: passes 0.152, quadrants 0.086
+
+== nights with at least 5 passes: 30; log A at 25 Hz with airmass^1.81 and rate^0.60 removed
+   20221219 conf   28 passes: -4.590+-0.038 | SEEING at zenith 1.35 px | header wind  2.7 | ERA5 30 m  1.5, 4 km 19.0, 10 km 37.3, jet 41.8 m/s | T  +4.5
+   20221107 first  17 passes: -4.516+-0.037 | SEEING at zenith 1.33 px | header wind  4.6 | ERA5 30 m  5.3, 4 km 13.4, 10 km 11.8, jet 23.2 m/s | T  +9.2
+   20221014 first  33 passes: -4.458+-0.026 | SEEING at zenith 1.41 px | header wind  1.7 | ERA5 30 m  2.2, 4 km  9.5, 10 km 30.8, jet 32.2 m/s | T +16.8
+   20220709 conf   18 passes: -4.409+-0.046 | SEEING at zenith 1.67 px | header wind  2.8 | ERA5 30 m  4.0, 4 km  9.1, 10 km  9.4, jet 13.3 m/s | T +17.9
+   20221106 first  21 passes: -4.407+-0.022 | SEEING at zenith 1.68 px | header wind  3.1 | ERA5 30 m  7.3, 4 km 12.4, 10 km  9.3, jet 15.2 m/s | T +11.4
+   20221013 conf   28 passes: -4.365+-0.032 | SEEING at zenith 1.53 px | header wind  2.2 | ERA5 30 m  3.9, 4 km 13.1, 10 km 26.3, jet 31.2 m/s | T +16.9
+   20221222 new    37 passes: -4.350+-0.029 | SEEING at zenith 1.35 px | header wind  2.7 | ERA5 30 m  4.3, 4 km 15.5, 10 km 28.4, jet 37.0 m/s | T  +8.8
+   20221009 new    18 passes: -4.337+-0.027 | SEEING at zenith 1.29 px | header wind  2.3 | ERA5 30 m  4.8, 4 km  5.5, 10 km  8.6, jet 13.2 m/s | T +16.9
+   20220524 conf   14 passes: -4.337+-0.030 | SEEING at zenith 1.50 px | header wind  1.7 | ERA5 30 m  1.3, 4 km 15.0, 10 km 26.3, jet 31.2 m/s | T +18.1
+   20220405 conf   18 passes: -4.329+-0.049 | SEEING at zenith 1.44 px | header wind  3.0 | ERA5 30 m  6.0, 4 km 13.8, 10 km 15.8, jet 19.0 m/s | T +14.8
+   20220610 new    27 passes: -4.325+-0.023 | SEEING at zenith 1.30 px | header wind  1.6 | ERA5 30 m  0.7, 4 km  7.6, 10 km 18.4, jet 18.8 m/s | T +24.6
+   20221006 new     9 passes: -4.317+-0.051 | SEEING at zenith 1.44 px | header wind  1.4 | ERA5 30 m  1.8, 4 km  7.6, 10 km 21.0, jet 21.1 m/s | T +20.7
+   20221022 first  29 passes: -4.292+-0.042 | SEEING at zenith 1.38 px | header wind  2.8 | ERA5 30 m  3.9, 4 km 13.4, 10 km 47.4, jet 49.4 m/s | T +14.8
+   20220723 conf   21 passes: -4.288+-0.034 | SEEING at zenith 1.29 px | header wind  2.3 | ERA5 30 m  1.7, 4 km 11.1, 10 km 19.2, jet 22.7 m/s | T +26.5
+   20221019 first  12 passes: -4.284+-0.058 | SEEING at zenith 1.72 px | header wind  3.4 | ERA5 30 m  8.8, 4 km  4.5, 10 km 31.5, jet 32.4 m/s | T +16.0
+   20221015 first  24 passes: -4.255+-0.030 | SEEING at zenith 1.50 px | header wind  2.5 | ERA5 30 m  5.1, 4 km 15.1, 10 km 14.4, jet 20.1 m/s | T +17.1
+   20220413 conf   12 passes: -4.222+-0.049 | SEEING at zenith 1.96 px | header wind  4.5 | ERA5 30 m  8.3, 4 km 30.3, 10 km 56.2, jet 61.7 m/s | T  +2.6
+   20220617 new    15 passes: -4.213+-0.058 | SEEING at zenith 1.51 px | header wind  2.4 | ERA5 30 m  6.0, 4 km 17.8, 10 km 33.8, jet 35.4 m/s | T +15.2
+   20220722 conf    9 passes: -4.208+-0.109 | SEEING at zenith 1.77 px | header wind  2.9 | ERA5 30 m  5.9, 4 km  7.8, 10 km  8.1, jet 18.8 m/s | T +21.5
+   20220920 conf   28 passes: -4.207+-0.028 | SEEING at zenith 1.44 px | header wind  2.0 | ERA5 30 m  6.4, 4 km 23.4, 10 km 46.8, jet 48.4 m/s | T +14.8
+   20221007 conf   20 passes: -4.205+-0.030 | SEEING at zenith 1.44 px | header wind  1.8 | ERA5 30 m  2.0, 4 km  8.3, 10 km 13.9, jet 19.1 m/s | T +18.1
+   20220919 conf   23 passes: -4.201+-0.050 | SEEING at zenith 1.56 px | header wind  2.2 | ERA5 30 m  5.4, 4 km 18.4, 10 km 39.9, jet 42.6 m/s | T +14.1
+   20221114 conf   28 passes: -4.149+-0.048 | SEEING at zenith 1.89 px | header wind  2.6 | ERA5 30 m  3.6, 4 km 19.6, 10 km 36.6, jet 36.8 m/s | T  +3.3
+   20221021 first  26 passes: -4.140+-0.038 | SEEING at zenith 1.47 px | header wind  1.9 | ERA5 30 m  1.0, 4 km 10.4, 10 km 40.0, jet 41.4 m/s | T +15.1
+   20220921 new    18 passes: -4.121+-0.039 | SEEING at zenith 1.35 px | header wind  2.5 | ERA5 30 m  5.7, 4 km 23.8, 10 km 39.7, jet 41.5 m/s | T +16.2
+   20220510 conf    6 passes: -4.078+-0.040 | SEEING at zenith 1.97 px | header wind  3.0 | ERA5 30 m  7.0, 4 km 32.3, 10 km 40.2, jet 40.9 m/s | T  +4.8
+   20220509 new    11 passes: -4.057+-0.051 | SEEING at zenith 2.35 px | header wind  3.4 | ERA5 30 m  7.0, 4 km 30.7, 10 km 36.3, jet 37.3 m/s | T  +4.8
+   20220424 new    16 passes: -4.012+-0.035 | SEEING at zenith 1.94 px | header wind  2.8 | ERA5 30 m  3.7, 4 km 22.2, 10 km 36.6, jet 38.8 m/s | T  +9.1
+   20221024 first   6 passes: -3.984+-0.026 | SEEING at zenith 2.60 px | header wind  1.9 | ERA5 30 m  4.3, 4 km 25.4, 10 km 24.3, jet 30.2 m/s | T  +5.1
+   20221124 conf   13 passes: -3.493+-0.065 | SEEING at zenith 2.03 px | header wind  0.9 | ERA5 30 m  3.2, 4 km 15.2, 10 km 29.0, jet 30.6 m/s | T +11.2
+   night means against night medians: slope (with its regression error), rank correlation
+      log SEEING         all   30 nights: slope +1.57+-0.37, rank corr +0.60 (p 0.0005), scatter 0.199 -> 0.158
+      log SEEING         first  8 nights: slope +1.36+-0.51, rank corr +0.67 (p 0.0710), scatter 0.173 -> 0.127
+      log SEEING         conf  14 nights: slope +2.40+-0.83, rank corr +0.58 (p 0.0289), scatter 0.245 -> 0.196
+      log SEEING         new    8 nights: slope +1.16+-0.36, rank corr +0.71 (p 0.0465), scatter 0.137 -> 0.089
+      log header wind    all   30 nights: slope -0.57+-0.23, rank corr -0.11 (p 0.5692), scatter 0.199 -> 0.184
+      log header wind    first  8 nights: slope -0.63+-0.40, rank corr -0.42 (p 0.3013), scatter 0.173 -> 0.158
+      log header wind    conf  14 nights: slope -0.92+-0.35, rank corr -0.20 (p 0.5018), scatter 0.245 -> 0.202
+      log header wind    new    8 nights: slope +0.68+-0.34, rank corr +0.52 (p 0.1827), scatter 0.137 -> 0.114
+      log ERA5 30 m      all   30 nights: slope +0.10+-0.13, rank corr +0.15 (p 0.4214), scatter 0.199 -> 0.201
+      log ERA5 30 m      first  8 nights: slope -0.14+-0.23, rank corr -0.24 (p 0.5702), scatter 0.173 -> 0.181
+      log ERA5 30 m      conf  14 nights: slope +0.20+-0.26, rank corr +0.28 (p 0.3260), scatter 0.245 -> 0.248
+      log ERA5 30 m      new    8 nights: slope +0.19+-0.15, rank corr +0.33 (p 0.4198), scatter 0.137 -> 0.130
+      log ERA5 4 km      all   30 nights: slope +0.31+-0.16, rank corr +0.50 (p 0.0049), scatter 0.199 -> 0.191
+      log ERA5 4 km      first  8 nights: slope +0.30+-0.31, rank corr +0.36 (p 0.3851), scatter 0.173 -> 0.174
+      log ERA5 4 km      conf  14 nights: slope +0.17+-0.36, rank corr +0.34 (p 0.2333), scatter 0.245 -> 0.253
+      log ERA5 4 km      new    8 nights: slope +0.41+-0.12, rank corr +0.79 (p 0.0208), scatter 0.137 -> 0.084
+      log ERA5 10 km     all   30 nights: slope +0.25+-0.15, rank corr +0.42 (p 0.0218), scatter 0.199 -> 0.193
+      log ERA5 10 km     first  8 nights: slope +0.27+-0.25, rank corr +0.33 (p 0.4198), scatter 0.173 -> 0.171
+      log ERA5 10 km     conf  14 nights: slope +0.14+-0.27, rank corr +0.32 (p 0.2668), scatter 0.245 -> 0.252
+      log ERA5 10 km     new    8 nights: slope +0.43+-0.18, rank corr +0.79 (p 0.0208), scatter 0.137 -> 0.106
+      temperature /10 C  all   30 nights: slope -0.07+-0.06, rank corr -0.27 (p 0.1511), scatter 0.199 -> 0.198
+      temperature /10 C  first  8 nights: slope -0.12+-0.16, rank corr +0.00 (p 1.0000), scatter 0.173 -> 0.179
+      temperature /10 C  conf  14 nights: slope -0.04+-0.10, rank corr -0.30 (p 0.3024), scatter 0.245 -> 0.253
+      temperature /10 C  new    8 nights: slope -0.12+-0.07, rank corr -0.36 (p 0.3851), scatter 0.137 -> 0.119
+
+# ztf_wobble_nights.py table.pkl axis
+
+== horizontal against vertical from the strength alone: c = n_up^2 - n_right^2, +1 for a wobble along the vertical; more motion along the horizontal gives a negative coefficient
+   spread of c: all 10/50/90% -0.76/+0.48/+0.97; first 10/50/90% -0.66/+0.60/+0.98; conf 10/50/90% -0.76/+0.43/+0.95; new 10/50/90% -0.80/+0.36/+0.97
+   correlation of c within nights with: airmass +0.06, rate +0.39, c east-west -0.29
+   all                              n 1337, 35 nights: airmass +1.78+-0.29, rate +0.57+-0.24, c +0.00+-0.02 | scatter left: passes 0.153, quadrants 0.086
+   first                            n  582, 11 nights: airmass +2.22+-0.52, rate +0.96+-0.42, c +0.01+-0.04 | scatter left: passes 0.150, quadrants 0.086
+   conf                             n  269, 16 nights: airmass +1.16+-0.67, rate +0.13+-0.53, c +0.03+-0.06 | scatter left: passes 0.169, quadrants 0.074
+   new                              n  486,  8 nights: airmass +1.89+-0.33, rate +0.49+-0.31, c -0.01+-0.03 | scatter left: passes 0.138, quadrants 0.084
+   all (control axes)               n 1337, 35 nights: airmass +1.97+-0.17, rate +0.70+-0.12, c north-south +0.04+-0.01 | scatter left: passes 0.150, quadrants 0.085
+   first (control axes)             n  582, 11 nights: airmass +2.39+-0.31, rate +1.04+-0.18, c north-south +0.06+-0.02 | scatter left: passes 0.146, quadrants 0.087
+   conf (control axes)              n  269, 16 nights: airmass +1.67+-0.22, rate +0.55+-0.14, c north-south +0.03+-0.02 | scatter left: passes 0.167, quadrants 0.076
+   new (control axes)               n  486,  8 nights: airmass +1.90+-0.31, rate +0.49+-0.21, c north-south +0.03+-0.03 | scatter left: passes 0.136, quadrants 0.084
+   all, both                        n 1337, 35 nights: airmass +1.77+-0.28, rate +0.54+-0.22, c +0.02+-0.02, c north-south +0.05+-0.01 | scatter left: passes 0.150, quadrants 0.086
+   all, below 39 deg elevation      n  988, 35 nights: airmass +2.39+-0.39, rate +1.28+-0.37, c -0.07+-0.04 | scatter left: passes 0.148, quadrants 0.081
+   all, above 39 deg elevation      n  349, 30 nights: airmass +1.34+-0.71, rate -0.13+-0.62, c +0.04+-0.03 | scatter left: passes 0.160, quadrants 0.099
+   expected change of log A from the brightness link, 5/95%: all -0.057/+0.041; first -0.035/+0.020; conf -0.030/+0.026; new -0.067/+0.058. Coefficient 1 = the expected size, 0 = no difference
+   all                              n 1337, 35 nights: airmass +1.78+-0.21, rate +0.57+-0.16, expected -0.09+-0.41 | scatter left: passes 0.153, quadrants 0.086
+   first                            n  582, 11 nights: airmass +1.77+-0.36, rate +0.59+-0.33, expected -1.72+-0.94 | scatter left: passes 0.149, quadrants 0.086
+   conf                             n  269, 16 nights: airmass +1.41+-0.49, rate +0.35+-0.33, expected -0.32+-1.49 | scatter left: passes 0.170, quadrants 0.074
+   new                              n  486,  8 nights: airmass +1.38+-0.32, rate +0.04+-0.23, expected -0.63+-0.62 | scatter left: passes 0.138, quadrants 0.084
+   all, with SEEING                 n 1336, 35 nights: airmass +1.56+-0.22, rate +0.57+-0.18, expected -0.16+-0.41, SEEING +1.00+-0.15 | scatter left: passes 0.141, quadrants 0.083
+
+# ztf_wobble_nights.py table.pkl axis_more
+
+== direct test, other descriptions (added after the plan): coefficient of the expected change, 1 = the size from the brightness link, 0 = no difference
+   15-45 Hz                         n 1337, 35 nights: airmass +1.78+-0.21, rate +0.57+-0.16, expected -0.09+-0.43 | scatter left: passes 0.153, quadrants 0.086
+   15-45 Hz, share of the power     n 1337, 35 nights: airmass +2.00+-0.34, rate +0.75+-0.26, expected (share) +0.47+-0.79 | scatter left: passes 0.153, quadrants 0.086
+   15-45 Hz, curved airmass         n 1337, 35 nights: airmass +2.50+-0.50, rate +0.63+-0.19, airmass^2 -1.40+-0.78, expected +0.13+-0.46 | scatter left: passes 0.154, quadrants 0.085
+   15-45 Hz, all curved             n 1337, 35 nights: airmass -1.77+-2.41, rate -2.54+-1.70, a^2 +4.09+-3.24, r^2 +3.03+-1.73, a*r +8.07+-4.45, expected -0.35+-0.56 | scatter left: passes 0.154, quadrants 0.085
+   15-45 Hz, north-south too        n 1337, 35 nights: airmass +1.91+-0.21, rate +0.65+-0.17, c north-south +0.04+-0.01, expected -0.15+-0.48 | scatter left: passes 0.150, quadrants 0.086
+   15-45 Hz, below 39 deg           n  988, 35 nights: airmass +1.95+-0.28, rate +0.87+-0.22, expected +0.53+-0.50 | scatter left: passes 0.148, quadrants 0.081
+   15-45 Hz, above 39 deg           n  349, 30 nights: airmass +1.18+-0.81, rate -0.25+-0.71, expected -2.26+-1.42 | scatter left: passes 0.159, quadrants 0.099
+   10-15 Hz                         n 1175, 35 nights: airmass +1.57+-0.32, rate +0.32+-0.23, expected -0.01+-0.23 | scatter left: passes 0.171, quadrants 0.110
+   10-15 Hz, share of the power     n 1175, 35 nights: airmass +1.42+-0.35, rate +0.20+-0.27, expected (share) -0.21+-0.41 | scatter left: passes 0.171, quadrants 0.110
+   10-15 Hz, curved airmass         n 1175, 35 nights: airmass +2.27+-0.68, rate +0.37+-0.23, airmass^2 -1.41+-1.19, expected +0.05+-0.23 | scatter left: passes 0.171, quadrants 0.110
+   10-15 Hz, all curved             n 1175, 35 nights: airmass +1.18+-3.08, rate -0.03+-2.16, a^2 +0.28+-4.11, r^2 +0.01+-2.03, a*r +1.45+-5.58, expected +0.10+-0.26 | scatter left: passes 0.171, quadrants 0.110
+   10-15 Hz, north-south too        n 1175, 35 nights: airmass +1.65+-0.33, rate +0.38+-0.24, c north-south +0.03+-0.02, expected -0.00+-0.26 | scatter left: passes 0.171, quadrants 0.110
+   10-15 Hz, below 39 deg           n  833, 35 nights: airmass +1.47+-0.39, rate +0.56+-0.30, expected +0.19+-0.23 | scatter left: passes 0.167, quadrants 0.116
+   10-15 Hz, above 39 deg           n  342, 30 nights: airmass +0.89+-0.81, rate -0.20+-0.56, expected -0.69+-0.53 | scatter left: passes 0.180, quadrants 0.073
+   45-75 Hz                         n 1452, 35 nights: airmass +1.86+-0.24, rate +0.60+-0.19, expected -0.42+-0.76 | scatter left: passes 0.153, quadrants 0.108
+   45-75 Hz, share of the power     n 1452, 35 nights: airmass +2.37+-0.32, rate +1.04+-0.27, expected (share) +2.09+-1.44 | scatter left: passes 0.152, quadrants 0.108
+   45-75 Hz, curved airmass         n 1452, 35 nights: airmass +2.61+-0.48, rate +0.66+-0.19, airmass^2 -1.50+-0.79, expected -0.09+-0.75 | scatter left: passes 0.153, quadrants 0.108
+   45-75 Hz, all curved             n 1452, 35 nights: airmass -6.19+-2.62, rate -5.97+-1.96, a^2 +9.66+-3.37, r^2 +6.39+-1.99, a*r +16.65+-4.90, expected -2.10+-1.08 | scatter left: passes 0.151, quadrants 0.107
+   45-75 Hz, north-south too        n 1452, 35 nights: airmass +2.05+-0.24, rate +0.74+-0.19, c north-south +0.06+-0.01, expected -0.64+-0.71 | scatter left: passes 0.147, quadrants 0.108
+   45-75 Hz, below 39 deg           n 1088, 35 nights: airmass +2.01+-0.30, rate +0.82+-0.23, expected +0.10+-0.97 | scatter left: passes 0.150, quadrants 0.103
+   45-75 Hz, above 39 deg           n  364, 30 nights: airmass +1.29+-0.87, rate -0.06+-0.73, expected -2.09+-2.64 | scatter left: passes 0.165, quadrants 0.122
+   rate exponent held fixed (15-45 Hz):
+   rate^0.0                         n 1337, 35 nights: airmass +1.13+-0.09, expected -1.25+-0.33 | scatter left: passes 0.154, quadrants 0.086
+   rate^0.3                         n 1337, 35 nights: airmass +1.47+-0.09, expected -0.63+-0.30 | scatter left: passes 0.153, quadrants 0.086
+   rate^0.6                         n 1337, 35 nights: airmass +1.82+-0.09, expected -0.01+-0.26 | scatter left: passes 0.153, quadrants 0.086
+   rate^1.0                         n 1337, 35 nights: airmass +2.28+-0.09, expected +0.81+-0.26 | scatter left: passes 0.153, quadrants 0.086
+   rate^1.4                         n 1337, 35 nights: airmass +2.73+-0.09, expected +1.63+-0.28 | scatter left: passes 0.154, quadrants 0.086
+
+# ztf_wobble_nights.py table.pkl nightaxis
+
+== size of the axis term night by night, V_up - V_right [1e-5 arcsec^2/Hz, 20 Hz, airmass 2] (own wind subtracted with the sample's m)
+   20221024 first  16 sections  4 passes: -19.42 +- 92.70 | log A -3.984, share of the wobble at 20 Hz, airmass 2: +0.64 | SEEING 2.60 | header wind 1.9, ERA5 30 m 4.3, 10 km 24.3 m/s, T +5.1
+   20220424 new    12 sections  5 passes: -17.38 +- 10.91 | log A -4.012, share of the wobble at 20 Hz, airmass 2: +0.61 | SEEING 1.94 | header wind 2.8, ERA5 30 m 3.7, 10 km 36.6 m/s, T +9.1
+   20220722 conf    8 sections  8 passes: -14.96 +- 4.07 | log A -4.208, share of the wobble at 20 Hz, airmass 2: +0.82 | SEEING 1.77 | header wind 2.9, ERA5 30 m 5.9, 10 km 8.1 m/s, T +21.5
+   20220921 new    56 sections 16 passes: -10.81 +- 1.38 | log A -4.121, share of the wobble at 20 Hz, airmass 2: +0.49 | SEEING 1.35 | header wind 2.5, ERA5 30 m 5.7, 10 km 39.7 m/s, T +16.2
+   20220919 conf   20 sections 20 passes: -10.17 +- 2.20 | log A -4.201, share of the wobble at 20 Hz, airmass 2: +0.55 | SEEING 1.56 | header wind 2.2, ERA5 30 m 5.4, 10 km 39.9 m/s, T +14.1
+   20220405 conf   10 sections 10 passes:  -9.77 +- 4.39 | log A -4.329, share of the wobble at 20 Hz, airmass 2: +0.71 | SEEING 1.44 | header wind 3.0, ERA5 30 m 6.0, 10 km 15.8 m/s, T +14.8
+   20221007 conf   20 sections 20 passes:  -9.29 +- 1.30 | log A -4.205, share of the wobble at 20 Hz, airmass 2: +0.51 | SEEING 1.44 | header wind 1.8, ERA5 30 m 2.0, 10 km 13.9 m/s, T +18.1
+   20221009 new    49 sections 16 passes:  -8.26 +- 0.87 | log A -4.337, share of the wobble at 20 Hz, airmass 2: +0.61 | SEEING 1.29 | header wind 2.3, ERA5 30 m 4.8, 10 km 8.6 m/s, T +16.9
+   20220617 new    47 sections 15 passes:  -6.89 +- 2.35 | log A -4.213, share of the wobble at 20 Hz, airmass 2: +0.38 | SEEING 1.51 | header wind 2.4, ERA5 30 m 6.0, 10 km 33.8 m/s, T +15.2
+   20220610 new   100 sections 27 passes:  -6.52 +- 1.91 | log A -4.325, share of the wobble at 20 Hz, airmass 2: +0.47 | SEEING 1.30 | header wind 1.6, ERA5 30 m 0.7, 10 km 18.4 m/s, T +24.6
+   20220920 conf   26 sections 26 passes:  -6.27 +- 1.53 | log A -4.207, share of the wobble at 20 Hz, airmass 2: +0.34 | SEEING 1.44 | header wind 2.0, ERA5 30 m 6.4, 10 km 46.8 m/s, T +14.8
+   20221013 conf   23 sections 23 passes:  -6.25 +- 2.19 | log A -4.365, share of the wobble at 20 Hz, airmass 2: +0.49 | SEEING 1.53 | header wind 2.2, ERA5 30 m 3.9, 10 km 26.3 m/s, T +16.9
+   20221006 new    31 sections 12 passes:  -5.95 +- 1.58 | log A -4.317, share of the wobble at 20 Hz, airmass 2: +0.42 | SEEING 1.44 | header wind 1.4, ERA5 30 m 1.8, 10 km 21.0 m/s, T +20.7
+   20221015 first  83 sections 22 passes:  -5.32 +- 1.22 | log A -4.255, share of the wobble at 20 Hz, airmass 2: +0.33 | SEEING 1.50 | header wind 2.5, ERA5 30 m 5.1, 10 km 14.4 m/s, T +17.1
+   20220723 conf   12 sections 12 passes:  -4.85 +- 3.22 | log A -4.288, share of the wobble at 20 Hz, airmass 2: +0.32 | SEEING 1.29 | header wind 2.3, ERA5 30 m 1.7, 10 km 19.2 m/s, T +26.5
+   20221106 first  25 sections 10 passes:  -4.28 +- 2.89 | log A -4.407, share of the wobble at 20 Hz, airmass 2: +0.37 | SEEING 1.68 | header wind 3.1, ERA5 30 m 7.3, 10 km 9.3 m/s, T +11.4
+   20221019 first  13 sections  8 passes:  -4.17 +- 3.87 | log A -4.284, share of the wobble at 20 Hz, airmass 2: +0.27 | SEEING 1.72 | header wind 3.4, ERA5 30 m 8.8, 10 km 31.5 m/s, T +16.0
+   20221222 new    90 sections 31 passes:  -3.95 +- 0.53 | log A -4.350, share of the wobble at 20 Hz, airmass 2: +0.30 | SEEING 1.35 | header wind 2.7, ERA5 30 m 4.3, 10 km 28.4 m/s, T +8.8
+   20221021 first  57 sections 17 passes:  -3.93 +- 3.58 | log A -4.140, share of the wobble at 20 Hz, airmass 2: +0.18 | SEEING 1.47 | header wind 1.9, ERA5 30 m 1.0, 10 km 40.0 m/s, T +15.1
+   20221014 first 103 sections 29 passes:  -3.03 +- 0.66 | log A -4.458, share of the wobble at 20 Hz, airmass 2: +0.30 | SEEING 1.41 | header wind 1.7, ERA5 30 m 2.2, 10 km 30.8 m/s, T +16.8
+   20221022 first  87 sections 24 passes:  -1.87 +- 1.13 | log A -4.292, share of the wobble at 20 Hz, airmass 2: +0.13 | SEEING 1.38 | header wind 2.8, ERA5 30 m 3.9, 10 km 47.4 m/s, T +14.8
+   20220709 conf   11 sections 11 passes:  -1.57 +- 2.24 | log A -4.409, share of the wobble at 20 Hz, airmass 2: +0.14 | SEEING 1.67 | header wind 2.8, ERA5 30 m 4.0, 10 km 9.4 m/s, T +17.9
+   20221107 first   8 sections  5 passes:  -0.95 +- 1.50 | log A -4.516, share of the wobble at 20 Hz, airmass 2: +0.11 | SEEING 1.33 | header wind 4.6, ERA5 30 m 5.3, 10 km 11.8 m/s, T +9.2
+   20221114 conf   14 sections 14 passes:  -0.70 +- 5.41 | log A -4.149, share of the wobble at 20 Hz, airmass 2: +0.03 | SEEING 1.89 | header wind 2.6, ERA5 30 m 3.6, 10 km 36.6 m/s, T +3.3
+   20221219 conf   26 sections 26 passes:  -0.09 +- 0.76 | log A -4.590, share of the wobble at 20 Hz, airmass 2: +0.01 | SEEING 1.35 | header wind 2.7, ERA5 30 m 1.5, 10 km 37.3 m/s, T +4.5
+   20220509 new     9 sections  7 passes:  +0.36 +- 18.13 | log A -4.057, share of the wobble at 20 Hz, airmass 2: -0.01 | SEEING 2.35 | header wind 3.4, ERA5 30 m 7.0, 10 km 36.3 m/s, T +4.8
+   26 nights with all values; rank correlation of the size (-(V_up - V_right)) with, and weighted fit against, each quantity; permutation p; 'within samples' = sample means removed
+      wobble power (log A)     rank corr +0.44 (p 0.022); within samples +0.44 (p 0.025); slope per SD of the quantity +2.79 +- 0.77
+      SEEING at zenith (log)   rank corr +0.12 (p 0.568); within samples +0.24 (p 0.240); slope per SD of the quantity +0.80 +- 1.30
+      header wind              rank corr -0.29 (p 0.144); within samples -0.20 (p 0.317); slope per SD of the quantity -1.13 +- 0.64
+      ERA5 wind 30 m           rank corr +0.15 (p 0.480); within samples +0.20 (p 0.336); slope per SD of the quantity +0.90 +- 0.70
+      ERA5 wind 10 km          rank corr -0.16 (p 0.435); within samples -0.14 (p 0.504); slope per SD of the quantity -0.45 +- 0.64
+      temperature              rank corr +0.29 (p 0.152); within samples +0.18 (p 0.380); slope per SD of the quantity +1.92 +- 0.77
+
+# ztf_wobble_nights.py table.pkl shutter
+
+== time since the true opening of the shutter (middle of the section): strength relative to 8-15 s, within nights, airmass and rate fitted
+   10-15 Hz                         n 1175, 35 nights: airmass +1.66+-0.20, rate +0.38+-0.15, 0-2 s +0.34+-0.03, 2-4 s +0.23+-0.03, 4-8 s +0.05+-0.02, 15-22 s -0.02+-0.01, 22-40 s -0.03+-0.02 | scatter left: passes 0.163, quadrants 0.087
+   15-45 Hz                         n 1337, 35 nights: airmass +1.83+-0.15, rate +0.61+-0.11, 0-2 s +0.00+-0.02, 2-4 s +0.01+-0.02, 4-8 s +0.01+-0.01, 15-22 s -0.03+-0.02, 22-40 s -0.03+-0.02 | scatter left: passes 0.153, quadrants 0.085
+   45-75 Hz                         n 1452, 35 nights: airmass +1.97+-0.16, rate +0.69+-0.14, 0-2 s +0.10+-0.04, 2-4 s +0.01+-0.03, 4-8 s -0.00+-0.02, 15-22 s -0.02+-0.02, 22-40 s +0.00+-0.02 | scatter left: passes 0.152, quadrants 0.107
+   axis term V_up - V_right [1e-5 arcsec^2/Hz, 20 Hz, airmass 2] by time since opening (bootstrap of passes)
+      first without a time 0; 0-3 s: -5.9+-2.4 (23), 3-8 s: -2.2+-1.2 (64), 8-15 s: -2.5+-0.7 (97), 15-22 s: -2.9+-0.8 (95), 22-40 s: -4.0+-0.8 (122), 0-8 s: -2.9+-1.4 (87), 8-40 s: -3.1+-0.5 (314)
+      conf  without a time 0; 0-3 s: -5.5+-2.4 (29), 3-8 s: +1.3+-1.8 (32), 8-15 s: -2.8+-2.5 (31), 15-22 s: -3.0+-1.3 (33), 22-40 s: -4.2+-1.5 (65), 0-8 s: -0.8+-1.8 (61), 8-40 s: -3.4+-1.1 (129)
+      new   without a time 0; 0-3 s: -3.4+-2.2 (29), 3-8 s: -4.7+-1.2 (61), 8-15 s: -6.2+-0.9 (82), 15-22 s: -6.5+-0.8 (99), 22-40 s: -6.2+-1.1 (123), 0-8 s: -4.5+-1.2 (90), 8-40 s: -6.3+-0.7 (304)
+
+# ztf_wobble_nights.py table.pkl follows
+
+== axis term with other scalings: gain in chi^2 of one number per sample (own wind subtracted)
+   new   394 sections; (airmass-1), same size on all nights: 672; (airmass-1) x night's wobble power: 733; cos^2 el x predicted wobble power (night, airmass, rate): 652; cos^2 el x own wobble power: 617; no elevation dependence, same size: 597; predicted wobble power, no elevation dependence: 652
+   first 401 sections; (airmass-1), same size on all nights: 205; (airmass-1) x night's wobble power: 210; cos^2 el x predicted wobble power (night, airmass, rate): 174; cos^2 el x own wobble power: 205; no elevation dependence, same size: 179; predicted wobble power, no elevation dependence: 167
+   conf  190 sections; (airmass-1), same size on all nights: 91; (airmass-1) x night's wobble power: 152; cos^2 el x predicted wobble power (night, airmass, rate): 135; cos^2 el x own wobble power: 139; no elevation dependence, same size: 82; predicted wobble power, no elevation dependence: 129
+== direct test and the rate exponent (15-45 Hz): the expected change put in with size 1 or 0
+   all   size 0: airmass +1.81+-0.15, rate +0.60+-0.11 | size 1: airmass +2.22+-0.15, rate +0.95+-0.11 | -2 ln L, size 1 minus size 0: +4.0
+   first size 0: airmass +2.30+-0.29, rate +1.02+-0.18 | size 1: airmass +2.60+-0.31, rate +1.27+-0.20 | -2 ln L, size 1 minus size 0: +3.2
+   conf  size 0: airmass +1.51+-0.24, rate +0.43+-0.15 | size 1: airmass +1.83+-0.24, rate +0.70+-0.17 | -2 ln L, size 1 minus size 0: +0.9
+   new   size 0: airmass +1.77+-0.15, rate +0.39+-0.11 | size 1: airmass +2.39+-0.16, rate +0.93+-0.16 | -2 ln L, size 1 minus size 0: +2.3
+== the same with a size that follows the night's wobble power (the better description above): D = a (airmass - 1) x power of the night, a from the brightness link
+   new: a = -13.5 (1e-5 arcsec^2/Hz at 20 Hz, airmass 2, for a night with 10^-4.25 at 25 Hz); that is 0.33 of the wobble power at 20 Hz, airmass 2, 1585 arcsec/s
+   first: a = -7.4 (1e-5 arcsec^2/Hz at 20 Hz, airmass 2, for a night with 10^-4.25 at 25 Hz); that is 0.18 of the wobble power at 20 Hz, airmass 2, 1585 arcsec/s
+   conf: a = -9.3 (1e-5 arcsec^2/Hz at 20 Hz, airmass 2, for a night with 10^-4.25 at 25 Hz); that is 0.23 of the wobble power at 20 Hz, airmass 2, 1585 arcsec/s
+   all                              n 1337, 35 nights: airmass +2.22+-0.29, rate +0.94+-0.23, expected +0.84+-0.50 | scatter left: passes 0.152, quadrants 0.086
+   first                            n  582, 11 nights: airmass +1.96+-0.44, rate +0.75+-0.41, expected -1.07+-1.24 | scatter left: passes 0.150, quadrants 0.086
+   conf                             n  269, 16 nights: airmass +1.49+-0.96, rate +0.41+-0.73, expected -0.06+-1.99 | scatter left: passes 0.170, quadrants 0.074
+   new                              n  486,  8 nights: airmass +2.48+-0.59, rate +1.01+-0.44, expected +1.05+-0.86 | scatter left: passes 0.137, quadrants 0.084
+   all   size 0: airmass +1.81+-0.14, rate +0.60+-0.10 | size 1: airmass +2.30+-0.14, rate +1.01+-0.09 | -2 ln L, size 1 minus size 0: -2.0
+   first size 0: airmass +2.30+-0.28, rate +1.02+-0.19 | size 1: airmass +2.61+-0.31, rate +1.28+-0.20 | -2 ln L, size 1 minus size 0: +1.8
+   conf  size 0: airmass +1.51+-0.24, rate +0.43+-0.15 | size 1: airmass +1.97+-0.23, rate +0.82+-0.14 | -2 ln L, size 1 minus size 0: +0.5
+   new   size 0: airmass +1.77+-0.15, rate +0.39+-0.11 | size 1: airmass +2.45+-0.15, rate +0.98+-0.11 | -2 ln L, size 1 minus size 0: -0.7
+== control axes north-south/east-west: is it the pixel grid? Streaks within 15 degrees of a pixel axis left out
+   lo, all                          n 1175, 35 nights: airmass +1.66+-0.22, rate +0.39+-0.16, c north-south +0.03+-0.01 | scatter left: passes 0.170, quadrants 0.110
+   lo, off the pixel axes           n  841, 35 nights: airmass +1.46+-0.29, rate +0.22+-0.20, c north-south +0.03+-0.02 | scatter left: passes 0.175, quadrants 0.109
+   lo, all, curved                  n 1175, 35 nights: airmass +1.03+-2.89, rate -0.19+-2.11, a^2 +0.45+-3.82, r^2 +0.23+-2.02, a*r +1.75+-5.46, c north-south +0.03+-0.02 | scatter left: passes 0.171, quadrants 0.110
+   mid, all                         n 1337, 35 nights: airmass +1.97+-0.17, rate +0.70+-0.11, c north-south +0.04+-0.01 | scatter left: passes 0.150, quadrants 0.085
+   mid, off the pixel axes          n  859, 35 nights: airmass +1.87+-0.18, rate +0.58+-0.12, c north-south +0.02+-0.02 | scatter left: passes 0.144, quadrants 0.087
+   mid, all, curved                 n 1337, 35 nights: airmass -0.25+-2.30, rate -1.28+-1.66, a^2 +2.51+-3.08, r^2 +1.88+-1.69, a*r +5.37+-4.42, c north-south +0.04+-0.01 | scatter left: passes 0.150, quadrants 0.086
+   hi, all                          n 1452, 35 nights: airmass +2.19+-0.15, rate +0.86+-0.12, c north-south +0.06+-0.01 | scatter left: passes 0.147, quadrants 0.108
+   hi, off the pixel axes           n  859, 35 nights: airmass +2.11+-0.20, rate +0.80+-0.16, c north-south +0.04+-0.02 | scatter left: passes 0.142, quadrants 0.113
+   hi, all, curved                  n 1452, 35 nights: airmass -2.47+-1.99, rate -2.91+-1.47, a^2 +5.73+-2.67, r^2 +3.59+-1.54, a*r +10.15+-3.95, c north-south +0.06+-0.01 | scatter left: passes 0.146, quadrants 0.108
+== night 20221124 left out
+   29 nights: slope on log SEEING +1.20+-0.27, rank corr +0.56 (p 0.0018), scatter 0.143 -> 0.111
+   scatter of nights 0.151, passes 0.152, quadrants 0.086
+
+# ztf_wobble_nights.py table.pkl scaling
+
+== axis term (airmass - 1, f^-2.8) times one factor per night: gain in chi^2 minus that of the same size on every night; share of random deals of the factors that do as well
+   wobble power           all +126 (p 0.0004); new +61 (p 0.026), first +5 (p 0.126), conf +61 (p 0.008) | random deals: mean -88, 95% +40
+   SEEING^(5/3)           all +15 (p 0.1304); new -4 (p 0.267), first +11 (p 0.107), conf +9 (p 0.419) | random deals: mean -74, 95% +42
+   header wind            all -105 (p 0.8316); new -56 (p 0.684), first -26 (p 0.727), conf -23 (p 0.745) | random deals: mean -42, 95% +68
+   header wind squared    all -250 (p 0.8882); new -127 (p 0.725), first -80 (p 0.867), conf -43 (p 0.797) | random deals: mean -133, 95% +16
+   ERA5 wind 30 m         all -47 (p 0.1674); new -89 (p 0.481), first -20 (p 0.332), conf +62 (p 0.086) | random deals: mean -136, 95% +9
+   ERA5 wind 10 km        all -202 (p 0.9028); new -107 (p 0.723), first -61 (p 0.891), conf -33 (p 0.712) | random deals: mean -90, 95% +46
+   for comparison, a free size on every night: +345 for 31 more numbers; night 20221124 has 1 sections
+   wobble power, one night left out: lowest +64 (without 20221219), highest +136 (without 20221022); without 20221219 and 20221124 +63 (p 0.010)
+== just after the shutter opened: spectra with 0.8 s segments, median over sections of the power relative to sections 8-28 s after opening (night means of the 15-45 Hz strength, airmass and rate divided out)
+   0-1.5 s (33 sections): 2.5-5 Hz 8.62+-2.87, 5-7.5 Hz 5.66+-0.96, 7.5-10 Hz 0.95+-0.14, 10-12.5 Hz 0.83+-0.22, 12.5-15 Hz 0.85+-0.17, 15-25 Hz 0.93+-0.10, 25-45 Hz 1.12+-0.19, 45-75 Hz 1.19+-0.13
+   1.5-3 s (65 sections): 2.5-5 Hz 6.01+-1.08, 5-7.5 Hz 3.14+-0.53, 7.5-10 Hz 0.78+-0.09, 10-12.5 Hz 0.99+-0.11, 12.5-15 Hz 0.90+-0.08, 15-25 Hz 0.95+-0.09, 25-45 Hz 0.97+-0.05, 45-75 Hz 1.01+-0.05
+   3-5 s (96 sections): 2.5-5 Hz 3.35+-0.51, 5-7.5 Hz 1.88+-0.28, 7.5-10 Hz 0.91+-0.10, 10-12.5 Hz 1.02+-0.05, 12.5-15 Hz 0.92+-0.07, 15-25 Hz 0.97+-0.04, 25-45 Hz 0.97+-0.05, 45-75 Hz 0.94+-0.06
+   5-8 s (146 sections): 2.5-5 Hz 1.55+-0.18, 5-7.5 Hz 1.36+-0.11, 7.5-10 Hz 0.94+-0.07, 10-12.5 Hz 1.06+-0.09, 12.5-15 Hz 0.94+-0.04, 15-25 Hz 1.09+-0.07, 25-45 Hz 1.04+-0.05, 45-75 Hz 1.05+-0.06
