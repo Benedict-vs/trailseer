@@ -75,3 +75,26 @@ missed. No change to the fit after the evaluation has started; a crash is repair
 Using the fit in any analysis is Benedict's decision and needs its own dated note.
 
 Code: `scripts/ztf_own_bins_validation.py`.
+
+## Amendment 1 (2026-12-29, before any fit was evaluated on the validation set)
+The laptop run for V6b (commit 1bbb473) covered the walk-through quadrant and the 19 injected sections of 2026-12-28. The
+walk-through quadrant met V6b (every bin within 1e-6 px), as did 18 of the 19 sections. **One section did not** (20220709212234,
+c6q4: 3% of the bins within 1e-6 px, median difference 2e-5 px, largest 0.29 px). The validation run was stopped while its test
+images were still being made. No fit had been run on any of them; the images do not depend on the own-bins fit and are kept.
+
+- **Cause:** bins that hold no streak light, or a star, still took part in the profile step. Their centres have several equally
+  good values, or depend on where the start happened to lie, and through the profile this reached every other bin. The first pass
+  adds to it: its solver stops early, with other last digits on each machine.
+- **Changes to the fit:** (1) a bin with less than 5% of the median light has no centre: it is returned as missing and stays out of
+  the profile. (2) A bin with more than 3 times the median light stays out of the profile. (3) The limit on a bin's chi2 for the
+  profile is 10 times the median bin's, no longer 10. (4) A bin with fewer than 75% of the usual pixels (image edge, stars taken
+  out), or with its centre more than 3 px from the median, stays out of the profile. (5) Before the first profile step every bin is brought to its minimum on a
+  Gaussian profile.
+- **V6 is extended:** (a) and (b) must hold on every section tested, and V6b is repeated with this version on the walk-through
+  quadrant and the 19 old sections. Bins without streak light now count as missing in V1.
+- All other criteria, the section list and the choice rule are unchanged.
+- **Checked on seen data before this commit:** last digit changed twice on 54 injected sections (35 development, 19 old): the same bins
+  fitted, every bin within 1e-6 px, largest change 3e-7 px. Lost bins 0.16% in the mean, 0.88% in the worst section. Response and
+  noise are those of the committed version (gain within 0.001, noise 0.996-1.002), and on the old simulated streaks the noise is
+  0.97-1.00 of the smoothed profile's at every angle.
+- One of the 60 sections (n = 14) has too little room beside the streak for the injection and drops out: 59 sections.

@@ -12,7 +12,8 @@ with scale A, centre mu, background B and stretch w per bin, as in the frozen fi
   order because the second moments of a square are the same in every direction.
 * The profile T is a cubic spline on fixed knots. It is fitted to the same pixels, with the same weights and the same model
   as the bins, together with the bins' backgrounds. It has no hard steps and ends at zero with zero slope.
-* The fit is a fixed recipe: Gaussian first pass, then two rounds of (profile step, bin step), as in the frozen fit. Further
+* The fit is a fixed recipe: Gaussian first pass, one bin step on a Gaussian profile, then two rounds of
+  (profile step, bin step). Further
   rounds keep changing the centres slowly (by 1e-3 px, falling by a fifth per round), because the bins' scale, stretch and
   background can imitate smooth changes of the profile; the data hardly decide along those directions. The result is
   therefore unique for a given image, and it depends weakly on the first pass (docs/spec_joint_fit.md, K8).
@@ -22,8 +23,9 @@ with scale A, centre mu, background B and stretch w per bin, as in the frozen fi
 * Pixels that carry a star are taken out once, before the first step, from the Gaussian first pass.
 * The bins are solved by damped Newton steps with exact second derivatives (Gauss-Newton where those do not describe a
   minimum; docs/spec_own_bins_validation.md says why), with the noise taken from the model. The joint solve of "lin" and
-  "area" is still damped Gauss-Newton on the banded normal equations. A parameter that runs into its limit is held there. A bin counts as converged only if its last full step was
-  small while its damping was small; the others are returned as missing.
+  "area" is still damped Gauss-Newton on the banded normal equations. A parameter that runs into its limit is held there.
+  A bin counts as converged only if its last full step was small while its damping was small; the others are returned as
+  missing. So are bins with (almost) no streak light, whose centre is undetermined; they do not enter the profile either.
 
 Units: pixels and DN, as in `streak.py`.
 """
@@ -48,7 +50,10 @@ BOUNDS_W = (0.5, 2.0)        # limits of the stretch, as in the frozen fit
 MAX_ITER = 40                # Gauss-Newton iterations per sweep for all bins together
 MAX_ITER_REST = 300          # and for the few bins that are still moving after that, on their own pixels
 ROUNDS = 2                   # rounds of (profile step, bin step), as in the frozen fit
-CHI2_BAD = 10.0              # a bin fitted this poorly (a star under the streak) does not enter the profile or a joint solve
+FAINT = 0.05                 # a bin with less than this share of the median light holds no streak: it has no centre
+GLARE = 3.0                  # a bin with more than this multiple of it holds a star: it would dominate the profile, where bins count by light squared
+COVERED = 0.75               # a bin with fewer than this share of the usual pixels (image edge, stars taken out) stays out of the profile
+CHI2_BAD = 10.0              # a bin fitted this much worse than the median bin (a star under the streak) does not enter the profile or a joint solve
 STAR_SIGMA, STAR_FROM = 6.0, 4.0     # a pixel this many sigma above the first pass, this far [px] from the centre, is a star
 PROFILE_XMAX = 11.0          # px: the profile is zero beyond (the frozen template: 10.975)
 
@@ -360,14 +365,21 @@ def fit_bins(img: np.ndarray, geom: streak.StreakGeometry, *, mode: str = "area"
     def bin_step(q, tols):
         q, rep = _solve_separate(P, q, active, half_width, tols=tols); _solve_rest(P, Fh, q, rep, active, half_width)
         chi2 = rep["cost"] / np.maximum(P.npix - 4.0, 1.0)
-        return q, rep, chi2, rep["done"] & ~rep["held"].any(1) & (chi2 < CHI2_BAD)
+        light = q[:, 0] * q[:, 3] / np.median((q[:, 0] * q[:, 3])[active]); bright = light > FAINT
+        plain = (chi2 < CHI2_BAD * max(1.0, np.median(chi2[active]))) & bright & (light < GLARE) \
+            & (P.npix > COVERED * np.median(P.npix[active])) & (np.abs(q[:, 1] - np.median(q[active, 1])) < 3.0)
+        return q, rep, chi2, rep["done"] & ~rep["held"].any(1) & plain, bright      # the fourth: bins that may enter the profile
 
+    # the first pass comes from a solver that stops early, with other last digits on every machine: bring each bin to its
+    # minimum on the Gaussian profile first, so that the first profile does not inherit them
+    q, rep, chi2, use, bright = bin_step(q, (1e-6, STEP_TOL)); its += rep["iterations"]; use &= ok
+    sig0 *= float(np.median(q[use, 3]))                    # the window of the conventions, from the solved bins for the same reason
     for rnd in range(ROUNDS):
         if use.sum() < 50:
             raise RuntimeError(f"only {int(use.sum())} bins fit for a profile in round {rnd + 1}")
-        _conventions(P, q, use, sig0, kb); q, rep, chi2, use = bin_step(q, (1e-6, STEP_TOL, STEP_TOL)); its += rep["iterations"]
-    good = rep["done"]
-    info.update(iterations=its, in_profile=int(use.sum()), converged=int(good.sum()), held=int((good & rep["held"].any(1)).sum()))
+        _conventions(P, q, use, sig0, kb); q, rep, chi2, use, bright = bin_step(q, (1e-6, STEP_TOL, STEP_TOL)); its += rep["iterations"]
+    good = rep["done"] & bright                            # beyond the streak's ends, or wiped out by a star: any centre fits
+    info.update(iterations=its, faint=int((active & ~bright).sum()), in_profile=int(use.sum()), converged=int(good.sum()), held=int((good & rep["held"].any(1)).sum()))
     N, npix = rep["N"], P.npix
     if mode != "hard":
         F = bin_weights(s, edges, geom.u, mode); whole = np.asarray(F.sum(1)).ravel() > 1.0 - 1e-9
@@ -383,7 +395,7 @@ def fit_bins(img: np.ndarray, geom: streak.StreakGeometry, *, mode: str = "area"
             good = good & ~free                            # the joint solution was not reached: those bins are missing
     nan = lambda a: np.where(good, a, np.nan)
     fits_ = streak.BinFits(centres, nan(q[:, 1]), _centre_error(N, chi2, good), nan(q[:, 0]), nan(q[:, 3]), nan(q[:, 2]), nan(chi2), npix)
-    info.update(seconds=time.time() - t0, missing=int((active & ~good).sum()))
+    info.update(seconds=time.time() - t0, missing=int((active & bright & ~good).sum()))
     return fits_, P.prof, info
 
 
