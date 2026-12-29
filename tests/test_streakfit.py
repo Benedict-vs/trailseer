@@ -31,3 +31,11 @@ def test_no_bin_is_lost_and_the_wobble_returns():
 def test_the_last_digit_does_not_matter():
     img, g = _streak(); a = _fit(img, g)[0].mu; b = _fit(img + 1e-9 * np.random.default_rng(1).normal(size=img.shape), g)[0].mu
     assert np.array_equal(np.isfinite(a), np.isfinite(b)) and np.nanmax(np.abs(a - b)) < 1e-5
+
+
+def test_a_line_beside_the_streak_costs_no_bins():
+    """Stars can pull the geometry's line off the streak: here it runs 5.5 px beside it at one end and 4 px at the other."""
+    img, g = _streak(angle=1.0, sigma=1.1); a = np.radians(1.0) + 1.5 / 900
+    u, n = np.array([np.cos(a), np.sin(a)]), np.array([-np.sin(a), np.cos(a)]); off = streak.StreakGeometry(g.centre + 4.75 * n, u, n)
+    b, _, info = _fit(img, off); d = b.mu - (_wobble(b.s) - 4.75 - 1.5 / 900 * b.s)
+    assert info["missing"] == 0 and info["faint"] == 0 and np.nanstd(d) < 0.05

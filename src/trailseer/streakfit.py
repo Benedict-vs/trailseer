@@ -134,18 +134,32 @@ def gaussian_profile(sigma: float, xmax: float) -> Profile:
 
 
 # ----------------------------------------------------------------------------------------------------------- problem
-LO = lambda hw: np.array([0.0, -hw / 2, -np.inf, BOUNDS_W[0]])     # limits of A, mu, B, w (those of the frozen fit)
-HI = lambda hw: np.array([np.inf, hw / 2, np.inf, BOUNDS_W[1]])
+def limits(mid: np.ndarray, half_width: float) -> tuple[np.ndarray, np.ndarray]:
+    """Limits of A, mu, B, w per bin. The centre may lie half a band's half-width away (as in the frozen fit) from where the
+    streak runs (`mid`), not from the line of the geometry: stars can pull that line several pixels off the streak."""
+    n = len(mid); reach = half_width - 2.0; one = np.ones(n)
+    lo = np.stack([0.0 * one, np.clip(mid - half_width / 2, -reach, reach), -np.inf * one, BOUNDS_W[0] * one], 1)
+    return lo, np.stack([np.inf * one, np.clip(mid + half_width / 2, -reach, reach), np.inf * one, BOUNDS_W[1] * one], 1)
+
+
+def streak_line(s: np.ndarray, mu: np.ndarray, block: int = 50) -> tuple[float, float]:
+    """Straight line through the first pass's centres that stars do not pull: medians of blocks of bins, median of all
+    slopes between the blocks, median offset."""
+    m = len(s) // block
+    if m < 3:
+        return 0.0, float(np.median(mu))
+    x, y = (np.array([np.median(c) for c in np.array_split(a, m)]) for a in (s, mu)); i, j = np.triu_indices(m, 1)
+    k = float(np.median((y[j] - y[i]) / (x[j] - x[i]))); return k, float(np.median(y - k * x))
 
 
 class _Problem:
     """Pixels, their weights in the bins and the profile: model, cost, normal equations of the bins, and the profile step."""
 
-    def __init__(self, p: np.ndarray, v: np.ndarray, F: sp.csr_matrix, prof: Profile, gain: float, read_noise_e: float, on: np.ndarray):
+    def __init__(self, p: np.ndarray, v: np.ndarray, F: sp.csr_matrix, prof: Profile, gain: float, read_noise_e: float, on: np.ndarray, mid: np.ndarray):
         coo = F.tocoo(); self.pi, self.bk, self.fw = coo.row, coo.col, coo.data
         self.p, self.v, self.prof, self.n, self.gain, self.rn = p, v, prof, F.shape[1], gain, read_noise_e
         self.band = {1: 3, 2: 7}.get(int(np.diff(F.indptr).max()), 11)       # half-bandwidth of the normal matrix
-        self.on = on.astype(float); self.npix = np.bincount(self.bk, self.fw * self.on[self.pi], self.n); self.sig = np.ones(len(p))
+        self.mid = mid; self.on = on.astype(float); self.npix = np.bincount(self.bk, self.fw * self.on[self.pi], self.n); self.sig = np.ones(len(p))
 
     def model(self, q: np.ndarray):
         x = (self.p[self.pi] - q[self.bk, 1]) / q[self.bk, 3]; t = self.prof(x)
@@ -234,7 +248,7 @@ def _solve_separate(P: _Problem, q: np.ndarray, active: np.ndarray, half_width: 
                     tols: tuple = (1e-6, STEP_TOL, STEP_TOL)) -> tuple[np.ndarray, dict]:
     """Every bin on its own pixels (weights "hard"): damped Newton with one damping per bin, raised when the bin's
     cost goes up and lowered when it goes down. A parameter that runs into its limit is held there."""
-    n = P.n; lo, hi = LO(half_width), HI(half_width); lam = np.full(n, 1e-3); last = np.full(n, np.inf); done = np.zeros(n, bool); its = 0
+    n = P.n; lo, hi = limits(P.mid, half_width); lam = np.full(n, 1e-3); last = np.full(n, np.inf); done = np.zeros(n, bool); its = 0
     held = np.zeros((n, 4), bool); m, x, t = P.model(q)
     for tol in tols:                                       # the noise is refreshed from the model before every sweep
         P.set_noise(m); r, cost = P.costs(m); done[:] = False; lam = np.minimum(lam, 1e-3); held[:] = False; left = []
@@ -258,7 +272,7 @@ def _solve_rest(P: _Problem, F: sp.csr_matrix, q: np.ndarray, rep: dict, active:
     if not len(rest):
         return
     pix = np.unique(P.pi[np.isin(P.bk, rest)])
-    sub = _Problem(P.p[pix], P.v[pix], F[pix][:, rest], P.prof, P.gain, P.rn, P.on[pix])
+    sub = _Problem(P.p[pix], P.v[pix], F[pix][:, rest], P.prof, P.gain, P.rn, P.on[pix], P.mid[rest])
     sub.sig = P.sig[pix]
     qs, rs = _solve_separate(sub, q[rest], np.ones(len(rest), bool), half_width, MAX_ITER_REST, (STEP_TOL,))
     q[rest] = qs; rep["done"][rest] = rs["done"]; rep["held"][rest] = rs["held"]; rep["cost"][rest] = rs["cost"]; rep["last"][rest] = rs["last"]
@@ -274,7 +288,7 @@ def _solve_joint(P: _Problem, q: np.ndarray, free: np.ndarray, half_width: float
     Nearly all bins are close to linear and need no damping. A bin whose steps do not shrink is damped on its own, so that
     it does not swing; when a step is refused, the bins whose own share of the cost rose most are put back to their
     separate solution and left out. Bins left out, still moving or still damped at the end count as not solved jointly."""
-    lo, hi = LO(half_width), HI(half_width); n = P.n; its = 0; free = free.copy(); out = np.zeros(n, bool); q0 = q.copy()
+    lo, hi = limits(P.mid, half_width); n = P.n; its = 0; free = free.copy(); out = np.zeros(n, bool); q0 = q.copy()
     lam = np.full(n, 1e-7); prev = np.full(n, np.inf); size = np.full(n, np.inf); m, x, t = P.model(q)
     for sweep in range(2):                                 # the noise is refreshed from the model once
         P.set_noise(m); r, cost = P.costs(m); total = cost.sum(); prev[:] = np.inf
@@ -347,18 +361,18 @@ def fit_bins(img: np.ndarray, geom: streak.StreakGeometry, *, mode: str = "area"
     ok = np.isfinite(start.mu) & np.isfinite(start.amp) & np.isfinite(start.bkg) & np.isfinite(start.width) & (start.amp > 0)
     # the first pass locks onto a bright star in some bins (heights of 1e5 DN at the band's edge); such bins would decide the
     # first profile on their own. A bin is used as a start only if its first pass looks like the streak's other bins.
-    med = lambda a: float(np.median(a[ok]))
-    ok &= (start.amp < 5 * med(start.amp)) & (start.amp > 0.2 * med(start.amp)) & (np.abs(start.mu - med(start.mu)) < 3.0) \
+    med = lambda a: float(np.median(a[ok])); k_line, b_line = streak_line(centres[ok], start.mu[ok]); mid = b_line + k_line * centres
+    ok &= (start.amp < 5 * med(start.amp)) & (start.amp > 0.2 * med(start.amp)) & (np.abs(start.mu - mid) < 3.0) \
         & (start.width < 2 * med(start.width)) & (start.width > 0.5 * med(start.width))
-    fill = lambda a: np.interp(centres, centres[ok], a[ok])
-    g_amp, g_mu, g_bkg, g_sig = fill(start.amp), fill(start.mu), fill(start.bkg), fill(start.width)
+    fill = lambda a: np.interp(centres, centres[ok], a[ok])          # for the centre: relative to the line
+    g_amp, g_mu, g_bkg, g_sig = fill(start.amp), mid + fill(start.mu - mid), fill(start.bkg), fill(start.width)
     # stars: pixels far above the first pass, away from the streak's core; taken out once and for all
     first = g_amp[kb] * np.exp(-0.5 * ((p - g_mu[kb]) / g_sig[kb]) ** 2) + g_bkg[kb]
     star = (np.abs(p - g_mu[kb]) > STAR_FROM) & (v - first > STAR_SIGMA * np.sqrt(np.maximum(first, 1.0) / gain + (read_noise_e / gain) ** 2))
     on = ~star; active = np.asarray(Fh.T @ on.astype(float)).ravel() >= MIN_PIXELS
 
-    q = np.clip(np.stack([g_amp, g_mu + mu_shift, g_bkg, np.full(n, float(w_start))], 1), LO(half_width), HI(half_width))   # the first pass allows more
-    P = _Problem(p, v, Fh, gaussian_profile(float(np.median(start.width[ok])), min(PROFILE_XMAX, half_width - 1.0)), gain, read_noise_e, on)
+    q = np.clip(np.stack([g_amp, g_mu + mu_shift, g_bkg, np.full(n, float(w_start))], 1), *limits(mid, half_width))   # the first pass allows more
+    P = _Problem(p, v, Fh, gaussian_profile(float(np.median(start.width[ok])), min(PROFILE_XMAX, half_width - 1.0)), gain, read_noise_e, on, mid)
     P.set_noise(P.model(q)[0]); use = active & ok; sig0 = float(np.median(start.width[ok]))
     info = dict(mode=mode, bins=n, pixels=int(len(p)), star_pixels=int(star.sum()), active=int(active.sum()), first_pass_used=int(ok.sum())); its = 0
 
@@ -367,7 +381,7 @@ def fit_bins(img: np.ndarray, geom: streak.StreakGeometry, *, mode: str = "area"
         chi2 = rep["cost"] / np.maximum(P.npix - 4.0, 1.0)
         light = q[:, 0] * q[:, 3] / np.median((q[:, 0] * q[:, 3])[active]); bright = light > FAINT
         plain = (chi2 < CHI2_BAD * max(1.0, np.median(chi2[active]))) & bright & (light < GLARE) \
-            & (P.npix > COVERED * np.median(P.npix[active])) & (np.abs(q[:, 1] - np.median(q[active, 1])) < 3.0)
+            & (P.npix > COVERED * np.median(P.npix[active])) & (np.abs(q[:, 1] - mid) < 3.0)
         return q, rep, chi2, rep["done"] & ~rep["held"].any(1) & plain, bright      # the fourth: bins that may enter the profile
 
     # the first pass comes from a solver that stops early, with other last digits on every machine: bring each bin to its
@@ -385,7 +399,7 @@ def fit_bins(img: np.ndarray, geom: streak.StreakGeometry, *, mode: str = "area"
         F = bin_weights(s, edges, geom.u, mode); whole = np.asarray(F.sum(1)).ravel() > 1.0 - 1e-9
         on_j = on & whole & (np.asarray(F[:, ~use].sum(1)).ravel() < 0.5)          # pixels that mostly belong to bins solved jointly
         free = use & (np.asarray(F.T @ on_j.astype(float)).ravel() >= MIN_PIXELS)
-        PJ = _Problem(p, v, F, P.prof, gain, read_noise_e, on_j); PJ.sig = P.sig      # the profile of the separate solution is kept
+        PJ = _Problem(p, v, F, P.prof, gain, read_noise_e, on_j, mid); PJ.sig = P.sig      # the profile of the separate solution is kept
         qj, rj = _solve_joint(PJ, q, free, half_width); ok_j = bool(rj["ok"]); solved = rj["free"]
         info.update(joint_iterations=rj["iterations"], joint_ok=ok_j, joint_bins=int(solved.sum()), joint_taken_out=int(rj["taken_out"].sum()), joint_last_step=rj["last"])
         if ok_j:
