@@ -123,7 +123,7 @@ follows from its candidates and the yield of the first test (0.32 passes with a 
 - **Optimistic in one respect:** signal size and statistic come from the same seen nights.
 - The rows with all quadrants borrow from the 12 seen nights that have several quadrants per pass, the row with one quadrant from 25.
 
-**OPEN: A or B.** B is proposed, also by the second reviewer.
+**B was chosen by the project owner on 2026-12-29** (also recommended by the second reviewer).
 - B needs the orbit elements of 2023 (one yearly file from Space-Track). A can start without further data. B would have 14 nights of 2023 and 2 of 2022; the list is made by the same script and rule as that of A.
 - The candidate numbers of 2023 are estimated from the number of exposures and of satellites in orbit. For single dates of 2022 this estimate is off by factors of 0.7 to 1.45.
 - How well the streaks of the newer satellites pass the cuts is not known before the download. B loses to A only if they do so at less than about 60% of the rate of the first test.
@@ -152,7 +152,7 @@ Done:
 - Fault tests: missing values, a missing wind profile, an incomplete download, a lost candidate, a second run.
 
 Left:
-1. The project owner's decision: A or B, with the download that goes with it.
-2. For B: orbit elements of 2023, then nights, candidates and power with the counted satellites.
-3. A last check of the final list and power with fresh context.
+1. Orbit elements of 2023, then nights, candidates and power of B with the counted satellites.
+2. A last check of the final list and power with fresh context.
+3. The project owner sees the final version.
 4. The registration commit, and only then the first image.
