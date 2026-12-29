@@ -126,3 +126,30 @@ The outlier rule of the chain costs more than 1% of the response at x1 in 17 of 
   section's median centre, my start values were screened against that median, and the streak's own pixels were then taken for stars.
 - **V8:** the coarser profile knots of item 4 are the suspect: with the finer knots the ratio was 1.00 +- 0.04 on 2026-12-28. I
   did not repeat that check when I changed them.
+
+**Correction (same day): the knots are not the cause of the V8 miss.** With knots at 0.25, 0.3, 0.375 and 0.5 px the ratio on these
+sections is 1.13, 1.13, 1.15 and 1.14 (+- 0.04). It comes from the test: the injected streak uses the stacked profile, a median in
+0.05-px steps with point-to-point noise. Where the pixel phase drifts slowly along the streak (30 degrees, 2 degrees) that roughness
+makes a line of its own; the frozen fit's rough profile copies it, a smooth profile cannot. With a smooth injected profile on 24
+of the sections, among them eight with the largest deviations in either direction: own-bins fit 0.99 +- 0.03, smoothed profile 1.00 +- 0.02 times the frozen fit's.
+
+# Second round (specification, 2026-12-29; committed before any fit is evaluated on the new sections)
+**Changes to the fit** (developed on the sections of the first round, which are used up):
+- Start values are screened, and the limit of 6 px for a bin's centre is taken, relative to a straight line through the first
+  pass's centres (medians of blocks of 50 bins, median of all slopes), not relative to the line of the geometry or the median
+  centre. Stars do not pull it.
+- On the 59 sections of the first round: lost bins 0.14% in the mean, 1.5% in the worst (a star that covers 46 bins); n = 45 from 7.1%
+  to 0.4%, n = 59 from 4.8% to 0.2%; noise unchanged, gain minus frozen between +0.001 and +0.018.
+
+**Changes to the test:**
+- The injected profile is smoothed with a Gaussian of 0.25 px (reason above).
+- V1: a bin with fewer than 10 usable pixels (a star covers it, or the image ends) no longer counts as lost; no fit can place it. The
+  share with those bins is reported.
+- V3: 32 simulated streaks instead of 20, because 20 could not reach the required precision at 45 degrees.
+- V6: the limit of 1e-3 px for the largest change applies to bins without a star under them (chi2 below 10 times the median). In one of
+  the 54 old sections a single bin on a star has two equally good centres 0.012 px apart. Changes in such bins are reported.
+- Everything else, the limits and the choice rule included, stays as in the first round.
+
+**Validation set:** the 67 eligible quadrants of the eight held-out nights that were used neither on 2026-12-28 nor in the first
+round (list: `docs/spec_own_bins_sections_round2.csv`), and wave-optics seeds 120-151. After this round the held-out nights are
+used up: a third round would need other seen data.
