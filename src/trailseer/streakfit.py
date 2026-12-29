@@ -20,8 +20,9 @@ with scale A, centre mu, background B and stretch w per bin, as in the frozen fi
   centres: the profile's first moment under a Gaussian window of the first pass's width is zero. Against the scales: its
   light under that window equals the Gaussian's own. Against the profile's width: the median stretch is 1.
 * Pixels that carry a star are taken out once, before the first step, from the Gaussian first pass.
-* The bins are solved by damped Gauss-Newton with analytic derivatives on the banded normal equations, with the noise taken
-  from the model. A parameter that runs into its limit is held there. A bin counts as converged only if its last full step was
+* The bins are solved by damped Newton steps with exact second derivatives (Gauss-Newton where those do not describe a
+  minimum; docs/spec_own_bins_validation.md says why), with the noise taken from the model. The joint solve of "lin" and
+  "area" is still damped Gauss-Newton on the banded normal equations. A parameter that runs into its limit is held there. A bin counts as converged only if its last full step was
   small while its damping was small; the others are returned as missing.
 
 Units: pixels and DN, as in `streak.py`.
@@ -41,6 +42,7 @@ from . import streak
 MODES = ("hard", "lin", "area")
 MIN_PIXELS = 10.0            # a bin needs this much summed pixel weight (the frozen fit: 10 pixels)
 STEP_TOL = 1e-9              # px (centre) and relative (the other parameters): last step of a converged bin
+ROUND_OFF = 1e-12            # a bin's cost may rise by this much (relative, and per pixel) without the step being refused: round-off
 DAMP_OK = 1e-2               # a small step counts as convergence only while the damping is below this
 BOUNDS_W = (0.5, 2.0)        # limits of the stretch, as in the frozen fit
 MAX_ITER = 40                # Gauss-Newton iterations per sweep for all bins together
@@ -98,15 +100,19 @@ class Profile:
     xmax: float
     spline: BSpline = field(init=False, repr=False)
     d1: BSpline = field(init=False, repr=False)
+    d2: BSpline = field(init=False, repr=False)
 
     def __post_init__(self) -> None:
-        self.spline = BSpline(knot_vector(self.xmax), self.coef, 3); self.d1 = self.spline.derivative()
+        self.spline = BSpline(knot_vector(self.xmax), self.coef, 3); self.d1 = self.spline.derivative(); self.d2 = self.d1.derivative()
 
     def __call__(self, x: np.ndarray) -> np.ndarray:
         return np.where(np.abs(x) < self.xmax, self.spline(np.clip(x, -self.xmax, self.xmax)), 0.0)
 
     def deriv(self, x: np.ndarray) -> np.ndarray:
         return np.where(np.abs(x) < self.xmax, self.d1(np.clip(x, -self.xmax, self.xmax)), 0.0)
+
+    def deriv2(self, x: np.ndarray) -> np.ndarray:
+        return np.where(np.abs(x) < self.xmax, self.d2(np.clip(x, -self.xmax, self.xmax)), 0.0)
 
     def moments(self, sigma: float) -> tuple[float, float, float]:
         """Light, first moment and the first moment's change per unit shift, all under a Gaussian window of width sigma."""
@@ -192,18 +198,44 @@ def _size(q2: np.ndarray, q: np.ndarray) -> np.ndarray:
                               np.abs(q2[:, 2] - q[:, 2]) / np.maximum(np.abs(q[:, 2]), 1.0)])
 
 
+def _curvature(P: _Problem, q: np.ndarray, x: np.ndarray, t: np.ndarray, r: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Per bin, on its own pixels (weights "hard"): the Gauss-Newton matrix J'J, the exact second derivative of half the cost,
+    and the downhill gradient. They differ by the residuals times the model's second derivatives. In a bin whose stretch,
+    scale and background nearly imitate each other that term exceeds J'J along one direction, and Gauss-Newton steps then
+    grow instead of shrinking however close the bin is to its minimum."""
+    k, o = P.bk, P.on[P.pi] / P.sig[P.pi]; A, w = q[k, 0], q[k, 3]; t1, t2 = P.prof.deriv(x), P.prof.deriv2(x); e = o * r[P.pi]
+    J = [o * t, -o * A * t1 / w, o, -o * A * t1 * x / w]; S = {(0, 1): -t1 / w, (0, 3): -t1 * x / w, (1, 1): A * t2 / w ** 2,
+         (1, 3): A * (t2 * x + t1) / w ** 2, (3, 3): A * (t2 * x ** 2 + 2 * t1 * x) / w ** 2}
+    N = np.zeros((P.n, 4, 4)); H = np.zeros((P.n, 4, 4)); g = np.stack([np.bincount(k, Ji * r[P.pi], P.n) for Ji in J], 1)
+    for i in range(4):
+        for j in range(i, 4):
+            N[:, i, j] = N[:, j, i] = np.bincount(k, J[i] * J[j], P.n)
+            H[:, i, j] = H[:, j, i] = N[:, i, j] - (np.bincount(k, e * S[i, j], P.n) if (i, j) in S else 0.0)
+    return N, H, g
+
+
+def _newton_step(N: np.ndarray, H: np.ndarray, g: np.ndarray, free: np.ndarray, lam: np.ndarray) -> np.ndarray:
+    """Damped step per bin in units of each parameter's own error: with the exact second derivatives where they describe a
+    minimum, otherwise with J'J. Parameters that are not free do not move."""
+    d = np.sqrt(np.maximum(np.einsum("kii->ki", N), 1e-300)); ok = free & (d > 1e-140); eye = np.eye(4); pair = ok[:, :, None] & ok[:, None, :]
+    unit = lambda M: np.where(pair, M / (d[:, :, None] * d[:, None, :]), eye)
+    Nu, Hu = unit(N), unit(H); use = np.linalg.eigvalsh(Hu)[:, 0] > 1e-8
+    M = np.where(use[:, None, None], Hu, Nu) + lam[:, None, None] * eye + 1e-14 * eye
+    return np.where(ok, np.linalg.solve(M, np.where(ok, g / d, 0.0)[..., None])[..., 0] / d, 0.0)
+
+
 def _solve_separate(P: _Problem, q: np.ndarray, active: np.ndarray, half_width: float, max_iter: int = MAX_ITER,
                     tols: tuple = (1e-6, STEP_TOL, STEP_TOL)) -> tuple[np.ndarray, dict]:
-    """Every bin on its own pixels (weights "hard"): damped Gauss-Newton with one damping per bin, raised when the bin's
+    """Every bin on its own pixels (weights "hard"): damped Newton with one damping per bin, raised when the bin's
     cost goes up and lowered when it goes down. A parameter that runs into its limit is held there."""
     n = P.n; lo, hi = LO(half_width), HI(half_width); lam = np.full(n, 1e-3); last = np.full(n, np.inf); done = np.zeros(n, bool); its = 0
     held = np.zeros((n, 4), bool); m, x, t = P.model(q)
     for tol in tols:                                       # the noise is refreshed from the model before every sweep
         P.set_noise(m); r, cost = P.costs(m); done[:] = False; lam = np.minimum(lam, 1e-3); held[:] = False; left = []
         for _ in range(max_iter):
-            its += 1; N, g = P.normal(q, x, t, r)
-            trial = q + P.step(N, g, active[:, None] & ~held, lam); out_of = (trial < lo) | (trial > hi); q2 = np.clip(trial, lo, hi)
-            m2, _, _ = P.model(q2); _, cost2 = P.costs(m2); take = active & (cost2 <= cost * (1 + 1e-12)); size = _size(q2, q)
+            its += 1; N, H, g = _curvature(P, q, x, t, r)
+            trial = q + _newton_step(N, H, g, active[:, None] & ~held, lam); out_of = (trial < lo) | (trial > hi); q2 = np.clip(trial, lo, hi)
+            m2, _, _ = P.model(q2); _, cost2 = P.costs(m2); take = active & (cost2 <= cost + ROUND_OFF * (cost + P.npix)); size = _size(q2, q)
             q = np.where(take[:, None], q2, q); held |= take[:, None] & out_of
             last = np.where(take, size, last); done = np.where(take, (size < tol) & (lam <= DAMP_OK), done & ~take)
             lam = np.where(take, np.maximum(lam / 4.0, 1e-9), np.minimum(lam * 6.0, 1e9))
