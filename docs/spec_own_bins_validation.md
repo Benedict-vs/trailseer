@@ -186,3 +186,27 @@ own-bins fit, once on the seen confirmation sample and once on the eight wind-si
 weight in the registered verdict**, whatever it gives: the nights have been looked at, and the fit was changed after them. Reported
 for both samples: m and G at 4 km and 10 km, nights with the predicted sign, usable quadrants and sections against the frozen fit,
 and the second signal (image motion larger along the horizontal than along the vertical) fitted alongside.
+
+### Result of the exploratory rerun (2026-12-29; logs unedited in `docs/wind_sign_result/ownbins_rerun/`)
+**Both signals come out the same with the new fit.** No weight in the registered verdict; the same nights and images as before, so
+this shows that the result does not depend on the fit, and is no independent confirmation. The log of the new nights ends with
+the frozen script's own line "VERDICT (pre-registered test)"; that wording is the script's and does not apply here.
+
+| | Wind-sign nights, own-bins fit | registered run (frozen fit) | Confirmation sample, own-bins fit | frozen fit (server run of 2026-12-28) |
+|---|---|---|---|---|
+| Usable quadrants | 589 of 599 | 554 | 311 of 322 | 299 |
+| Sections analysed | 415 | 394 | 201 | 190 |
+| m at 4 km | +0.166 +- 0.056 | +0.163 +- 0.060 | +0.196 +- 0.049 | +0.202 +- 0.047 |
+| G at 4 km | +220 | +204 | +134 | +133 |
+| Random night swaps reaching G | 0 of 2000 | 0 of 2000 | 0 of 2000 | 0 of 2000 |
+| All 14,833 exchanges reaching G | 2 | 3 | - | - |
+| Nights with the predicted sign | 8 of 8 | 7 of 8 | 12 of 15 | 11 of 15 |
+| m at 10 km | +0.402 +- 0.139 | +0.403 +- 0.147 | +0.355 +- 0.087 | +0.394 +- 0.090 |
+| Second signal V_up - V_right [1e-5 arcsec^2/Hz] | -5.9 +- 0.5 | -5.9 +- 0.6 | -3.0 +- 0.8 | -2.9 +- 0.8 |
+| m with the second signal fitted alongside | +0.186 +- 0.028 | +0.184 +- 0.030 | +0.209 +- 0.039 | +0.214 +- 0.040 |
+
+- On the sections both fits share, m is the same: 0.164 against 0.163 (390 sections) and 0.202 against 0.204 (184 sections).
+- The new fit's white noise level is 22% lower in the median (0.775 and 0.779 of the frozen fit's), so 36 and 18 more quadrants pass
+  the quality cuts; 1 and 6 no longer do. No section is dropped at the alignment guard (11 and 8 before).
+- m is not closer to 1, and no more even between nights: +0.06 to +1.15. What was open about the size stays open.
+- The errors of m from the pass bootstrap in the lines on the second signal are smaller than those from the night bootstrap.
