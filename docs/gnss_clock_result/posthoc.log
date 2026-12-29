@@ -1,0 +1,16 @@
+1. header exposure lengths [s]: [30.002, 30.003, 30.004, 30.007, 30.008]
+   20221124152188_f646_c14_q4 G19: start -0.255, stop +0.765, header length 30.003, trail length 31.023 s
+2. test nights: mean -0.288 s, p = 1.2e-72, extra scatter 57 ms, range -0.324 .. -0.037, median -0.302
+      202204-202210: 17 nights, mean -0.306, p = 0.39, extra scatter 0 ms
+      202211-202212: 4 nights, mean -0.210, p = 9e-49, extra scatter 114 ms
+2. test nights without the deviating end: mean -0.299 s, p = 1.6e-10, extra scatter 16 ms, range -0.324 .. -0.262, median -0.302
+      202204-202210: 17 nights, mean -0.306, p = 0.39, extra scatter 0 ms
+      202211-202212: 4 nights, mean -0.266, p = 0.83, extra scatter 0 ms
+3. 38 sharp trails: closing minus opening: median -29 ms, scatter 38 ms; scatter of openings 29, closings 23 ms
+      ccd column 0: 13 trails, opening -0.294, closing -0.324
+      ccd column 1: 6 trails, opening -0.261, closing -0.311
+      ccd column 2: 15 trails, opening -0.282, closing -0.322
+      ccd column 3: 4 trails, opening -0.291, closing -0.331
+4. Starlink, clock removed night by night (all): 83 passes, median -0.109 s, 95% [-0.179, +0.056] (-0.83 km along the motion), scatter 0.304 s, median |error| 1.94 km
+4. Starlink, clock removed night by night (elements younger than 0.35 d): 76 passes, median -0.101 s, 95% [-0.179, +0.088] (-0.76 km along the motion), scatter 0.268 s, median |error| 1.79 km
+5. width of the shutter's step in the Starlink ends [ms]: {'April to October': '48 (58 ends)', 'November and December': '59 (26 ends)'}
