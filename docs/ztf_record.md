@@ -383,5 +383,6 @@ before the run)
   the verdict does not depend on it.
 - **Follow-up on the second signal (same day, exploratory; `docs/wind_sign_result/second_signal.md`).** It is what image motion gives that is larger
   along the horizontal than along the vertical (about 1.2 to 1.35 times in power at 30° elevation). The sign and the axis are the same in all three
-  samples; the size differs between samples and nights. The cause is open: turbulence with a preferred axis, ordinary turbulence in horizontal winds of
-  unknown direction, or shaking along the horizontal. Models of the wobble here assume turbulence without a preferred axis.
+  samples; the size differs between samples and nights. The cause is open: turbulence with a preferred axis, or shaking along the
+  horizontal. Ordinary turbulence, within the strength the seeing allows, is not enough with ERA5 winds; much faster winds
+  near the ground, air that is not frozen, and dome air were not tested. Models of the wobble here assume turbulence without a preferred axis.
