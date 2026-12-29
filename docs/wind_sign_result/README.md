@@ -26,3 +26,4 @@ The independent review of 2026-12-29 (post hoc):
 |---|---|
 | `review.md` | the reviewer's report |
 | `review_check.md` | how the review was made, which numbers were reproduced, where it goes too far, and the second signal in the first 2022 sample |
+| `second_signal.md` | follow-up: what the second signal is (exploratory) |

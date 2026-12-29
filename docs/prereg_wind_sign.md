@@ -425,3 +425,8 @@ confirmation sample it is zero when pooled, with nights that disagree. With the 
    gives 10 UT. The median is stored as 09:59:59.999987, and the script kept only the hour, so 09 UT was used. The table of hours in the
    registration has the same error, so the run did what the table says. With the mean of the 09 and 11 UT profiles for both nights, $m$ = +0.155,
    $G$ = 182.8 and 5 of the 14,833 exchanges (0.03%) reach $G$; the verdict would be the same.
+
+**Follow-up on the second signal (2026-12-29, 16:08 UT; exploratory).** `docs/wind_sign_result/second_signal.md`. The vector along the image $x$ axis is
+the wrong description. One number, image motion that is larger along the horizontal than along the vertical, fits better and holds in all three
+samples (gains 669, 204 and 90), including the confirmation sample where the vector was absent. The cause of the unequal motion is open. The
+wind-following part stays ($m$ = 0.17 to 0.21), its evidence does not get stronger, and the verdict is unchanged.
