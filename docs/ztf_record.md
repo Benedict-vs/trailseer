@@ -375,3 +375,29 @@ before the run)
   not examined, so it is not shown that only similar winds keep the link. Nearly half of the gain comes from one night
   (2022-06-10) and a third from another (2022-12-22); four nights add nothing. The measured size does not grow with the
   predicted one from night to night. No single height fits all nights (`docs/wind_sign_result/posthoc_*.log`).
+- **Independent review (this replaces "Not yet reviewed independently" above; same day; `docs/wind_sign_result/review.md`, our check in `review_check.md`).** The verdict stands, at about 2.5 to 3 standard
+  deviations. "Part of the wobble and part of the flicker come from the same wind-carried air" is the simplest explanation, not proven: the sample
+  also contains a stronger quarter-period signal along the image $x$ axis that does not follow the wind. It is unexplained, a quarter as large in the
+  first 2022 sample and near zero (nights disagree) in the confirmation sample. It explains most of the third exchange and of the scatter of $m$
+  between nights. With it fitted, $m$ is 0.19 to 0.21 in all three samples. Two June nights used the 09 UT wind where the rule gives 10 UT;
+  the verdict does not depend on it.
+- **Follow-up on the second signal (same day, exploratory; `docs/wind_sign_result/second_signal.md`).** It is what image motion gives that is larger
+  along the horizontal than along the vertical (about 1.2 to 1.35 times in power at 30° elevation). The sign and the axis are the same in all three
+  samples; the size differs between samples and nights. The cause is open: turbulence with a preferred axis, or shaking along the
+  horizontal. Ordinary turbulence, within the strength the seeing allows, is not enough with ERA5 winds; much faster winds
+  near the ground, air that is not frozen, and dome air were not tested. Models of the wobble here assume turbulence without a preferred axis.
+
+## Added 2026-12-29: satellite positions from the streaks (exploratory, `docs/spec_satellite_positions.md`)
+- 495 Starlink passes of 2022. Across the motion the quadrants of a pass agree to 0.7 m, and exposures about 41 s apart to 7 m; the published elements miss by 119 m (median).
+- Pre-registered test with trails of navigation satellites on 21 nights (`docs/prereg_gnss_clock.md`): ZTF's header times of 2022 are late by 0.288 s, 95% [0.259, 0.305]; 0.299 s without one image
+  flagged bad (post hoc). The offset changed by 40 ms between October and November, together with the shutter. No common lag of the Starlink orbits is shown.
+- **The telescope oscillates at about 4 Hz for 2 to 3 s after the shutter opens** (post hoc): the Starlink wobble has 1.29 dex more power at 2.5 to 6 Hz in the first 0.8 s, and no excess from 5 to 75 Hz.
+- Fault found: `kinematics.altaz_track` gives directions wrong by 30 to 130″. Rates and footprint velocities change by less than
+  0.1% (15 passes checked), so the results in this record stand; statements about streak-to-prediction offsets do not.
+
+## Added 2026-12-29: wobble from image to image and from night to night (`docs/wobble_nights.md`; exploratory)
+- 1483 sections, 35 nights of 2022. The waveform does not repeat. The spectrum keeps its shape at 15-75 Hz (8% between nights). The strength differs by typically a factor of 1.2 within a streak, 1.6 between streaks of the same hour, 2.1 between nights.
+- Power rises with the header's SEEING also on the eight nights of the wind test, which had not been looked at for this (slope +1.21 +- 0.17 within, +1.16 +- 0.36 between nights).
+- The horizontal excess partly follows the night's wobble power (0.04% of random deals do as well), not the wind, and is not stronger just after the shutter opened. This fits air better than shaking by wind or shutter; dome air stays possible.
+- The excess is not seen in the strength of the wobble alone. That test is undecided, on the edge of contradiction, because the direction of a streak and its speed are tied together by the orbit.
+- The telescope's 4 Hz oscillation after the shutter opens leaks into the 10 Hz bin of 0.2 s spectra for the first 4 to 5 s.
