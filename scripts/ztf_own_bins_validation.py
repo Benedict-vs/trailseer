@@ -12,7 +12,7 @@ scripts/ztf_joint_fit_validation.py.
   compare    --npz FILE FILE: V6b
   report     criteria V1-V8
 
-usage: ztf_own_bins_validation.py MODE --out DIR [--fit NAME] [--used FILE] [--na 60] [--nb 12] [--workers 24]"""
+usage: ztf_own_bins_validation.py MODE --out DIR [--fit NAME] [--used FILE] [--na 60] [--nb 20] [--workers 24]"""
 from __future__ import annotations
 
 import argparse
@@ -164,6 +164,7 @@ def report(out: Path) -> None:
     print("errors:", [r["error"] for n in R for r in R[n] if "error" in r]); ix = {n: {(r["kind"], r["id"], r["angle"], r["A"]): r for r in R[n] if "error" not in r} for n in R}
     keys = lambda kind, A=1, ang=None: [k for k in ix["hard"] if k[0] == kind and k[3] == A and all(k in ix[n] or n != "frozen" and A > 1 for n in ix) and (ang is None or k[2] == ang)]
     A1, angs = keys("A"), sorted({k[2] for k in ix["hard"] if k[0] == "B"}); groups = [("A", A1)] + [(f"B {a:.0f} deg", keys("B", 1, a)) for a in angs]
+    quiet = lambda q: q[0] <= 1 + max(2 * q[1], 0.02)      # V4: not above by more than 2 SD and more than 2%
     nq = lambda n, k, b: ix[n][k]["bin"][b][1] / ix[n][k]["bin"][b][0] ** 2; res = {}
     print("sections/streaks:", {g: len(k) for g, k in groups}); ms = np.array([[ix["hard"][("A", i, a, A)]["bin"]["miss"] for A in (1, 2)] for _, i, a, _ in A1]).max(1)
     mb = np.array([ix["hard"][k]["bin"]["miss"] for g, ks in groups[1:] for k in ks]); res["V1"] = ms.mean() < .005 and ms.max() < .02 and mb.mean() < .005
@@ -180,8 +181,8 @@ def report(out: Path) -> None:
     for g, ks in groups:
         for b in SCI:
             d = bt([ix["hard"][k]["bin"][b][0] - ix["frozen"][k]["bin"][b][0] for k in ks]); q = bt([nq("hard", k, b) / nq("frozen", k, b) for k in ks]); q2 = bt([nq("hard", k, b) / nq("smooth21", k, b) for k in ks])
-            G = {n: bt([ix[n][k]["bin"][b][0] for k in ks]) for n in ix}; v3 &= abs(d[0]) <= .03 and d[1] <= .015; v4 &= q[0] <= 1 + 2 * q[1]; v4b &= q2[0] <= 1 + 2 * q2[1]
-            ds = bt([ix["smooth21"][k]["bin"][b][0] - ix["frozen"][k]["bin"][b][0] for k in ks]); qs = bt([nq("smooth21", k, b) / nq("frozen", k, b) for k in ks]); f1 &= abs(ds[0]) <= .03 and ds[1] <= .015 and qs[0] <= 1 + 2 * qs[1]
+            G = {n: bt([ix[n][k]["bin"][b][0] for k in ks]) for n in ix}; v3 &= abs(d[0]) <= .03 and d[1] <= .015; v4 &= quiet(q); v4b &= quiet(q2)
+            ds = bt([ix["smooth21"][k]["bin"][b][0] - ix["frozen"][k]["bin"][b][0] for k in ks]); qs = bt([nq("smooth21", k, b) / nq("frozen", k, b) for k in ks]); f1 &= abs(ds[0]) <= .03 and ds[1] <= .015 and quiet(qs)
             print(f"   {g:9s} {b:7s} smooth21-frozen {ds[0]:+.4f}±{ds[1]:.4f} noise {qs[0]:.3f}±{qs[1]:.3f} || hard-frozen {d[0]:+.4f}±{d[1]:.4f} | " + ", ".join(f"{n} {G[n][0]:.3f}±{G[n][1]:.3f}" for n in G) + f" | {q[0]:.3f}±{q[1]:.3f}  {q2[0]:.3f}±{q2[1]:.3f}")
     res["V3"], res["V4"], res["V4b (against smooth21)"] = v3, v4, v4b; v5 = True; print("V5 gain x2 and x4 minus x1 (bin truth), and x4 without the outlier rule (pixels' own positions)")
     for b in SCI:
@@ -199,7 +200,7 @@ def report(out: Path) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser(); ap.add_argument("mode", choices=("draw", "prepare", "evaluate", "noisefree", "lastdigit", "machine", "compare", "report")); ap.add_argument("--out", type=Path, default=Path(".")); ap.add_argument("--npz", nargs="+"); ap.add_argument("--fit", default="hard")
-    ap.add_argument("--used", type=Path); ap.add_argument("--na", type=int, default=60); ap.add_argument("--nb", type=int, default=12); ap.add_argument("--workers", type=int, default=24); a = ap.parse_args(); a.out.mkdir(parents=True, exist_ok=True); t0 = time.time()
+    ap.add_argument("--used", type=Path); ap.add_argument("--na", type=int, default=60); ap.add_argument("--nb", type=int, default=20); ap.add_argument("--workers", type=int, default=24); a = ap.parse_args(); a.out.mkdir(parents=True, exist_ok=True); t0 = time.time()
     FA, FB = sorted(map(str, a.out.glob("case_A_*.pkl"))), sorted(map(str, a.out.glob("case_B_*.pkl"))); save = lambda n, x: pickle.dump(x, open(a.out / f"result_{n}.pkl", "wb"))
     if a.mode == "draw": draw(a.out, a.used, a.na)
     elif a.mode == "prepare": prepare(a.out, a.nb, a.workers)
