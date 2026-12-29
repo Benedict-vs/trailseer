@@ -18,3 +18,4 @@ Made after the result, with no weight in the verdict (`scripts/ztf_wind_sign_pos
 | `posthoc_swaps.log` | the statistic for every possible exchange of the nights' wind profiles; one night left out at a time |
 | `posthoc_heights.log` | the 4 km and the 10 km prediction compared, night by night |
 | `posthoc_dropped.log` | the error of the sections the chain dropped in the cross-spectrum step |
+| `posthoc_donors.log` | each night's own prediction against the prediction from every other night's wind, with the angle between the winds |

@@ -370,7 +370,8 @@ before the run)
 - Uneven between nights: +0.58 on 2022-06-10 (100 sections) and +1.16 on 2022-10-09, +0.07 to +0.18 on five nights, zero
   on one.
 - **After the result (post hoc):** of all 14,833 possible exchanges of the nights' winds, 3 reach the true gain (0.02%), the
-  best with +265; they exchange only nights whose winds point within about 50° of each other. The test therefore shows that
-  the link follows the wind's direction, not each night's profile in detail. Nearly half of the gain comes from one night
+  best with +265 against +204. The best exchanges winds between nights with similar winds (at most 49° apart); the third
+  gives the two nights that carry most of the result winds 92° and 84° from their own. Why it still reaches the gain is
+  not examined, so it is not shown that only similar winds keep the link. Nearly half of the gain comes from one night
   (2022-06-10) and a third from another (2022-12-22); four nights add nothing. The measured size does not grow with the
   predicted one from night to night. No single height fits all nights (`docs/wind_sign_result/posthoc_*.log`).
