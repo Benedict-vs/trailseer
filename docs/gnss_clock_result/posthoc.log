@@ -1,0 +1,22 @@
+1. header exposure lengths [s]: [30.002, 30.003, 30.004, 30.007, 30.008]
+   20221124152188_f646_c14_q4 G19: start -0.255, stop +0.765, header length 30.003, trail length 31.023 s
+   INFOBITS of the images themselves, where not 0: {'20220405304896_f573_c09_q2 G22': 4194304, '20220722441979_f547_c07_q4 G17': 4194304, '20221124152188_f646_c14_q4 G19': 37748736}
+2. test nights: mean -0.288 s, 95% [-0.305, -0.259], p = 1.2e-72, extra scatter 57 ms, range -0.324 .. -0.037, median -0.302
+      202204-202210: 17 nights, mean -0.306, p = 0.39, extra scatter 0 ms
+      202211-202212: 4 nights, mean -0.210, p = 9e-49, extra scatter 114 ms
+2. test nights without the image flagged bad: mean -0.299 s, 95% [-0.306, -0.291], p = 2.9e-10, extra scatter 15 ms, range -0.324 .. -0.262, median -0.302
+      202204-202210: 17 nights, mean -0.306, p = 0.39, extra scatter 0 ms
+      202211-202212: 4 nights, mean -0.266, p = 0.83, extra scatter 0 ms
+   p without the bad image for other values of the 15 ms floor: {15: 3e-10, 20: 0.0001, 25: 0.03, 30: 0.2}
+3. 38 sharp trails: closing minus opening: median -29 ms, scatter 38 ms; scatter of openings 29, closings 23 ms
+      ccd column 0: 13 trails, opening -0.294, closing -0.324
+      ccd column 1: 6 trails, opening -0.261, closing -0.311
+      ccd column 2: 15 trails, opening -0.282, closing -0.322
+      ccd column 3: 4 trails, opening -0.291, closing -0.331
+      opening: April to October -0.288 +- 0.005, November and December -0.264 +- 0.003 s; difference +24 +- 6 ms
+      closing: April to October -0.324 +- 0.003, November and December -0.268 +- 0.006 s; difference +56 +- 7 ms
+      length of the trail: April to October +29.968 +- 0.006, November and December +30.000 +- 0.008 s; difference +32 +- 10 ms
+4. Starlink, clock removed night by night (all): 83 passes, median -0.109 s, 95% [-0.179, +0.056] (-0.83 km along the motion), scatter 0.304 s, median |error| 1.94 km
+4. Starlink, clock removed night by night (elements younger than 0.35 d): 76 passes, median -0.101 s, 95% [-0.179, +0.088] (-0.76 km along the motion), scatter 0.268 s, median |error| 1.79 km
+   per night: {'20220405': 49, '20220413': 49, '20220424': 50, '20220509': 49, '20220510': 48, '20220524': 45, '20220610': 48, '20220617': 48, '20220709': 48, '20220722': 49, '20220723': 47, '20220919': 49, '20220920': 49, '20220921': 49, '20221006': 49, '20221007': 48, '20221009': 48, '20221013': 48, '20221114': 59, '20221219': 58, '20221222': 59}
+5. width of the shutter's step in the Starlink ends [ms]: {'April to October': '48 (58 ends)', 'November and December': '59 (26 ends)'}
