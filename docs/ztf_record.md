@@ -375,3 +375,9 @@ before the run)
   not examined, so it is not shown that only similar winds keep the link. Nearly half of the gain comes from one night
   (2022-06-10) and a third from another (2022-12-22); four nights add nothing. The measured size does not grow with the
   predicted one from night to night. No single height fits all nights (`docs/wind_sign_result/posthoc_*.log`).
+- **Independent review (same day; `docs/wind_sign_result/review.md`, our check in `review_check.md`).** The verdict stands, at about 2.5 to 3 standard
+  deviations. "Part of the wobble and part of the flicker come from the same wind-carried air" is the simplest explanation, not proven: the sample
+  also contains a stronger quarter-period signal along the image $x$ axis that does not follow the wind. It is unexplained, a quarter as large in the
+  first 2022 sample and near zero (nights disagree) in the confirmation sample. It explains most of the third exchange and of the scatter of $m$
+  between nights. With it fitted, $m$ is 0.19 to 0.21 in all three samples. Two June nights used the 09 UT wind where the rule gives 10 UT;
+  the verdict does not depend on it.
