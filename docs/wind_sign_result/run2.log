@@ -1,0 +1,17 @@
+WIND-SIGN TEST, sample 'new'; layer 4 km above the telescope, star cut 2.65e-06 /Hz, 2000 night swaps
+quadrants in the manifest 599 (174 passes); usable in the v2 analysis 556
+   dropped at 'cuts':  123  star term above the cut
+   dropped at 'cuts':   27  no positive net brightness power at 15-45 Hz
+   dropped at 'cross-spectrum':   10  ValueError
+   dropped at 'star control':    1  ValueError
+sections analysed: 395 from 129 passes on 8 nights: 20220424 13, 20220509 10, 20220610 100, 20220617 47, 20220921 56, 20221006 31, 20221009 48, 20221222 90
+check 0, counts: 395 sections (at least 150), 8 nights (at least 6) -> ok
+check 1, direction of motion from the orbit against the streak: |cos| median 1.0000 (at least 0.99), 1st percentile 0.9997; predicted / measured rate median 0.996 -> ok
+check 2, 81-82 Hz quadrature term, north-south minus east-west motion, neighbouring bins subtracted: 2.53e-05 ± 2.1e-06 arcsec^2/Hz (+12.3 SD; void if -2 SD or lower; 287 sections); without the subtraction 2.66e-05 ± 2.3e-06 -> ok
+ERA5 profile per night (date_hour UT): 20220424: 20220424_12, 20220509: 20220509_11, 20220610: 20220610_09, 20220617: 20220617_09, 20220921: 20220921_12, 20221006: 20221006_12, 20221009: 20221009_12, 20221222: 20221222_02
+layer 4 km (the test): m = measured / predicted = +0.165 ± 0.061 (night bootstrap); G = +209.2; night swaps: -110.9 ± 135.8, highest +189.6; 0 of 2000 reach G (0.00%); nights with the predicted sign 8 of 8
+layer 10 km (comparison): m = measured / predicted = +0.405 ± 0.147 (night bootstrap); G = +273.8; night swaps: -157.2 ± 164.3, highest +145.3; 0 of 500 reach G (0.00%); nights with the predicted sign 6 of 8
+night by night, m at the test height: 20220424 +0.19, 20220509 +0.08, 20220610 +0.58, 20220617 +0.07, 20220921 +0.08, 20221006 +0.01, 20221009 +1.14, 20221222 +0.18
+in-phase term (no weight in the verdict): mean section z +0.47, SD 1.77
+
+VERDICT (pre-registered test): CONFIRMED   [confirmed: m > 0 and at most 1% of swaps reach G; not confirmed: more than 5%]

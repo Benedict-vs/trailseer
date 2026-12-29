@@ -247,3 +247,85 @@ Two estimates, both made before the freeze and without any image of the new nigh
   - **If a run dies before its verdict is printed:** its partial log and error file are kept, and the same command is
     repeated unchanged in the same folder (fixed seed; streak fits already written are reused). Nothing else may
     change, and the crash is reported with the result.
+
+## RESULT (2026-12-29)
+
+**Verdict: CONFIRMED, by the rule fixed before the run.** The registered run returns "confirmed" under the decision rule
+above, and the two further runs on changed image copies return the same verdict, as the note of 2026-12-28 requires. The
+result has not yet been reviewed by anyone independent.
+
+All numbers below are taken from the three logs, which are in `docs/wind_sign_result/` as written by the frozen script.
+
+| | Run 0: the registered test | Run 1 (copy, seed 1) | Run 2 (copy, seed 2) |
+|---|---|---|---|
+| Quadrants in the pass table / usable | 599 / 554 | 599 / 557 | 599 / 556 |
+| Sections analysed, passes, nights | 394, 129, 8 | 396, 128, 8 | 395, 129, 8 |
+| $m$ = measured / predicted at 4 km (night bootstrap) | **+0.163 ± 0.060** | +0.163 ± 0.061 | +0.165 ± 0.061 |
+| $G$ | **+204.4** | +206.3 | +209.2 |
+| Night swaps reaching $G$ | **0 of 2000** | 0 of 2000 | 0 of 2000 |
+| Night swaps: mean ± SD, highest | −111.7 ± 135.8, +186.8 | −110.3 ± 134.8, +187.1 | −110.9 ± 135.8, +189.6 |
+| Nights with the predicted sign | 7 of 8 | 8 of 8 | 8 of 8 |
+| Verdict | CONFIRMED | CONFIRMED | CONFIRMED |
+
+**The registered run in detail (run 0)**
+- **Checks that could void the test, all passed:** 394 sections (at least 150) on 8 nights (at least 6); direction of
+  motion from the orbit against the streak, median |cos| 1.0000, 1st percentile 0.9997, predicted over measured rate 0.996;
+  81–82 Hz quadrature term +2.48e-5 ± 0.22e-5 arcsec²/Hz, which is +11.5 SD with the predicted sign (288 sections).
+- **From quadrants to sections:** 45 of the 599 quadrants were not usable in the quadrant analysis (38 by the shape cut, 4 by
+  signal-to-noise, 2 at the chip edge, 1 by the lit length). Of the 554 usable ones, 122 had a star term above the cut, 27
+  had no positive net brightness power at 15–45 Hz, and 11 were dropped by an error in the cross-spectrum step. The
+  rehearsal on the seen confirmation sample had dropped 8 of 299 in the same way; the cause had not been looked at before
+  the run.
+- **Night by night**, sections and $m$ at 4 km: 04-24: 12, +0.18; 05-09: 9, +0.07; 06-10: 100, +0.58; 06-17: 47, +0.07;
+  09-21: 56, +0.08; 10-06: 31, −0.00; 10-09: 49, +1.16; 12-22: 90, +0.18.
+- **Wind profiles used:** the registered hours (12, 11, 09, 09, 12, 12, 12 and 02 UT).
+
+**Reported as well, without weight in the verdict (run 0)**
+- **Layer at 10 km:** $m$ = +0.403 ± 0.147, $G$ = +269.5, 0 of 500 swaps reach it (highest +145.4), 6 of 8 nights with the
+  predicted sign. Night by night: +0.94, +0.37, +1.35, +0.17, +0.21, −0.17, −2.79, +0.43.
+- **In-phase term:** mean section z +0.46 with a scatter of 1.76 between sections.
+
+**How strong the result is, and what it leaves open**
+- **Strength.** By the night bootstrap $m$ lies 2.7 standard deviations above zero. "0 of 2000" is the count the rule
+  asks for; it is not a significance. The highest of the 2000 swaps gives +186.8 against $G$ = +204.4, and 99% of the swaps
+  lie below +74.
+- **The swaps are not centred on zero.** They average −112: with another night's wind the prediction is on average worse
+  than no prediction, because the eight nights' winds point in different directions.
+- **Uneven between nights.** Two nights carry large values (06-10 with 100 sections and +0.58; 10-09 with +1.16), five
+  lie between +0.07 and +0.18, one at zero. The night bootstrap contains this scatter.
+- **Size.** The signal is about a sixth of what one frozen layer carrying all of the flicker would give, as in the seen
+  data (+0.16 and +0.20 in the two rehearsals). Not explained.
+- **Height.** No height is claimed. Here the 10 km layer gives a larger $G$ than the registered 4 km layer; in the seen data
+  it was the other way round.
+- **In-phase term.** Frozen air does not predict one. Its mean is above zero here as in the seen data: about 5 standard
+  errors if the 394 sections were independent, which sections of one night are not. Open, like the phase of 0.02 to
+  0.04 rad that every fit showed on injected signals (`docs/spec_joint_fit.md`).
+- **The three runs.** 390 sections are common to all three; between two runs 5 to 8 of the 599 quadrants change a quality
+  flag (laptop against server on the seen sample: 2 of 322), and $G$ differs by up to 2%. Three agreeing verdicts show
+  that the verdict does not depend on these two draws of the fit's numerical noise. They are not a bound on it.
+
+**What the result shows and does not show**
+- **Shows:** on eight nights chosen before any of their images was seen, the wobble and the brightness of the streaks are
+  linked with a quarter-period shift whose sign follows that night's own ERA5 wind across the streak, and does not follow
+  another night's wind. Part of the wobble and part of the flicker therefore come from the same wind-carried air.
+- **Does not show:** whether the satellite's sweep speed sets the spectrum, which is the open question of the project; at
+  which height the air sits; why the signal is only a sixth of the single-layer prediction.
+
+**Deviations from the frozen text**
+1. **Six dated notes** above: three changes to the download supervisor, the move of the download to the server, and the
+   note before the run.
+2. **Machine.** The test ran on the university server, not on the laptop of the rehearsals. The check on seen data failed
+   three of its four criteria, because the last step of the frozen streak fit has no unique result (note of 2026-12-28).
+3. **"Run once".** The frozen script ran three times, started in the same second (2026-12-28, 20:34:34 UT): once on the
+   images as downloaded, which is the test, and twice on changed copies, under the rule fixed in the note. No run was
+   repeated and none crashed. Run 1 ended at 09:33 UT, run 2 at 09:40 UT and run 0 at 09:42 UT on 2026-12-29.
+4. **No look in between,** stricter than the note: until all three had ended, only the process state, the number of fit
+   files and the sizes and times of files were read, and no line of a log.
+5. **Download.** About 60 GB were transferred (45 to 55 GB expected) over 54 hours (19 to 24 expected), because the
+   laptop's connection was slow before the move to the server. Yield as expected: 174 passes with a usable quadrant (160
+   to 200 expected), 394 sections (330 to 410 expected).
+6. **Code.** Run at commit 5def4d8. The 22 files of the repository that the test loads are identical to the freeze commit
+   7f1acdb (checked on the server by an import trace before the start).
+
+**Files.** `docs/wind_sign_result/run0.log`, `run1.log`, `run2.log`: the scripts' output, unedited. The result files and
+quadrant tables of the three runs are kept outside the repository.

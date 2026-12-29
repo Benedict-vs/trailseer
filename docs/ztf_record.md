@@ -339,7 +339,7 @@ before the run)
 - **Pre-registered on 2026-12-25** (`docs/prereg_wind_sign.md`), frozen before any image of the new nights was requested: eight
   unseen nights, 402 candidate passes, all quadrants, layer 4 km above the telescope, verdict from 2000 swaps of the nights'
   wind profiles. The fixed chain (`scripts/ztf_wind_sign_test.py`) was rehearsed on the two seen samples as if they were new:
-  401 sections, +0.156 ± 0.037, 1 of 2000 swaps reaches the true value; 190 sections, +0.202 ± 0.046, 0 of 2000. Result pending.
+  401 sections, +0.156 ± 0.037, 1 of 2000 swaps reaches the true value; 190 sections, +0.202 ± 0.046, 0 of 2000. Result: last section of this record.
 - Unexplained by-product: a small in-phase term (coherency +0.03, positive on 24 of 26 nights).
 
 **The agent's other claims, as they stand after checking**
@@ -351,3 +351,21 @@ before the run)
 - Faults it found, confirmed by reading the code: the star control (item 2); simulations at 10 km distance (item 3); the
   injection behind "the pipeline does not create power" shifts a profile of fixed shape; "near-zero coherence required by
   symmetry" holds only without cross-track wind; the 45–90 Hz band contains the line. All corrected in `docs/theory.md`.
+
+## Added 2026-12-29: result of the pre-registered wind-sign test (`docs/prereg_wind_sign.md`, section RESULT)
+- **Verdict: confirmed by the rule fixed before the run.** Not yet reviewed independently.
+- Eight unseen nights, 174 passes, 599 quadrants, 394 sections after all cuts. Measured / predicted for a layer 4 km above
+  the telescope: +0.163 ± 0.060 (night bootstrap). None of 2000 swaps of the nights' wind profiles reaches the true gain of
+  +204.4 (highest +186.8; the swaps average −112). 7 of 8 nights have the predicted sign.
+- All three checks that could void the test passed; the 81–82 Hz term has the predicted sign at +11.5 SD.
+- **Guard against the streak fit's numerical noise.** Before the run a check on seen data showed that the last step of the
+  frozen fit has no unique result: laptop and server differ, and so does one machine when an image changes by 1e-9 DN. The
+  fit was left as frozen. Two further runs on image copies changed by 1e-9 DN were declared before the start, with the rule
+  that a verdict stands only if all three agree. They give +0.163 and +0.165, 0 of 2000 swaps, the same verdict.
+- **What it adds:** on nights chosen before any of their images was seen, the quarter-period link between wobble and
+  brightness follows that night's own wind. Part of the wobble and part of the flicker come from the same wind-carried air.
+- **What it does not show:** whether the satellite's sweep speed sets the spectrum; the height of the air (the 10 km layer
+  gives a larger gain here, +269.5, the opposite of the seen data); why the signal is only a sixth of the single-layer
+  prediction; where the in-phase term comes from (mean section z +0.46).
+- Uneven between nights: +0.58 on 2022-06-10 (100 sections) and +1.16 on 2022-10-09, +0.07 to +0.18 on five nights, zero
+  on one.
