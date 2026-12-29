@@ -124,6 +124,8 @@ def main() -> None:
     ap.add_argument("--tag", required=True); ap.add_argument("--log", required=True)
     ap.add_argument("--max-cycles", type=int, default=100)
     ap.add_argument("--max-quadrants", type=int, default=0)
+    ap.add_argument("--script", default="scripts/ztf_fetch_crossings.py",
+                    help="fetch script to supervise: same arguments, same log lines ('<pass id>: ...', 'FAILED <pass id>: ...', 'done:')")
     a = ap.parse_args()
     log, manifest = ROOT / a.log, ROOT / f"data/ztf/manifest_{a.tag}.csv"
     todo_path = ROOT / f"data/ztf/_todo_{a.tag}.csv"
@@ -151,7 +153,7 @@ def main() -> None:
         say(f"run ({len(left)} left)")
         n_run = len(log.read_text(errors="replace").splitlines())
         with open(log, "a") as fh:
-            p = subprocess.Popen([sys.executable, "-u", str(ROOT / "scripts/ztf_fetch_crossings.py"), "--candidates",
+            p = subprocess.Popen([sys.executable, "-u", str(ROOT / a.script), "--candidates",
                                   str(todo_path.relative_to(ROOT)), "--all-candidates", a.all_candidates, "--tag", a.tag,
                                   "--max-quadrants", str(a.max_quadrants)],
                                  cwd=ROOT, stdout=fh, stderr=subprocess.STDOUT)
