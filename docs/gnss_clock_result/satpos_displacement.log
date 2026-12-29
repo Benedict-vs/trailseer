@@ -1,0 +1,6 @@
+495 passes; scatter of the offsets 31.9"
+    n_R -41 +- 14 m, n_T -2382 +- 241 m, n_W +73 +- 8 m ; remaining scatter 27.5"
+    E -119 +- 13 m, N +118 +- 11 m, U -27 +- 14 m ; remaining scatter 26.6"
+   in-track lag fixed at -0.11 s: E -77 +- 13 m, N +118 +- 11 m, U -27 +- 13 m ; remaining scatter 26.4"
+    E -130 +- 14 m, N +120 +- 10 m, U -23 +- 13 m, ab -0.6 +- 0.2 ; remaining scatter 25.4"
+   ends minus line offsets, mean in-track lead on the same 83 passes: +0.19 s, 95% [+0.05, +0.40]
