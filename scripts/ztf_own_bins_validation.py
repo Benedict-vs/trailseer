@@ -35,7 +35,7 @@ import ztf_fit_validation as FV  # noqa: E402
 import ztf_joint_fit_validation as JV  # noqa: E402
 from trailseer import pipeline, streak, ztf  # noqa: E402
 
-HELD_OUT = {"20220413", "20220422", "20220524", "20220722", "20220919", "20221007", "20221114", "20221219"}      # never used in development
+HELD_OUT = {"20220413", "20220422", "20220524", "20220722", "20220919", "20221007", "20221114", "20221219"}      # no development of round 1; 3 of the 19 sections of 2026-12-28 lie on them
 FIRST_SEED = 120                       # wave-optics streaks: seeds 0-8 were used on 2026-12-28, 100-119 in the first round
 PROFILE_SMOOTH = 0.25                  # px: Gaussian smoothing of the injected profile (second round)
 AMPS = {"frozen": (0, 1), "smooth21": (0, 1), "hard": (0, 1, 2, 4)}
