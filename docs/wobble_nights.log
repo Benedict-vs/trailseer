@@ -265,16 +265,21 @@ conf: 299 quadrants, 299 passes, 16 nights; with SEEING 299; finite lo 231, mid 
    first size 0: airmass +2.30+-0.28, rate +1.02+-0.19 | size 1: airmass +2.61+-0.31, rate +1.28+-0.20 | -2 ln L, size 1 minus size 0: +1.8
    conf  size 0: airmass +1.51+-0.24, rate +0.43+-0.15 | size 1: airmass +1.97+-0.23, rate +0.82+-0.14 | -2 ln L, size 1 minus size 0: +0.5
    new   size 0: airmass +1.77+-0.15, rate +0.39+-0.11 | size 1: airmass +2.45+-0.15, rate +0.98+-0.11 | -2 ln L, size 1 minus size 0: -0.7
+== one coefficient for all samples, airmass and rate exponents free in each sample (asked for by the reviewer)
+   one size per sample              n 1337, 35 nights: airmass first +2.01+-0.34, rate first +0.78+-0.23, airmass conf +1.22+-0.31, rate conf +0.18+-0.18, airmass new +1.18+-0.34, rate new -0.12+-0.26, expected -0.93+-0.50 | scatter left: passes 0.151, quadrants 0.086
+      model error of the last coefficient 0.67
+   size follows the night's power   n 1337, 35 nights: airmass first +2.28+-0.38, rate first +1.01+-0.29, airmass conf +1.49+-0.43, rate conf +0.42+-0.29, airmass new +1.72+-0.54, rate new +0.35+-0.43, expected -0.05+-0.75 | scatter left: passes 0.151, quadrants 0.086
+      model error of the last coefficient 0.79
 == control axes north-south/east-west: is it the pixel grid? Streaks within 15 degrees of a pixel axis left out
-   lo, all                          n 1175, 35 nights: airmass +1.66+-0.22, rate +0.39+-0.16, c north-south +0.03+-0.01 | scatter left: passes 0.170, quadrants 0.110
-   lo, off the pixel axes           n  841, 35 nights: airmass +1.46+-0.29, rate +0.22+-0.20, c north-south +0.03+-0.02 | scatter left: passes 0.175, quadrants 0.109
-   lo, all, curved                  n 1175, 35 nights: airmass +1.03+-2.89, rate -0.19+-2.11, a^2 +0.45+-3.82, r^2 +0.23+-2.02, a*r +1.75+-5.46, c north-south +0.03+-0.02 | scatter left: passes 0.171, quadrants 0.110
-   mid, all                         n 1337, 35 nights: airmass +1.97+-0.17, rate +0.70+-0.11, c north-south +0.04+-0.01 | scatter left: passes 0.150, quadrants 0.085
-   mid, off the pixel axes          n  859, 35 nights: airmass +1.87+-0.18, rate +0.58+-0.12, c north-south +0.02+-0.02 | scatter left: passes 0.144, quadrants 0.087
-   mid, all, curved                 n 1337, 35 nights: airmass -0.25+-2.30, rate -1.28+-1.66, a^2 +2.51+-3.08, r^2 +1.88+-1.69, a*r +5.37+-4.42, c north-south +0.04+-0.01 | scatter left: passes 0.150, quadrants 0.086
+   lo, all                          n 1175, 35 nights: airmass +1.66+-0.22, rate +0.39+-0.16, c north-south +0.03+-0.02 | scatter left: passes 0.170, quadrants 0.110
+   lo, off the pixel axes           n  841, 35 nights: airmass +1.46+-0.29, rate +0.22+-0.21, c north-south +0.03+-0.02 | scatter left: passes 0.175, quadrants 0.109
+   lo, all, curved                  n 1175, 35 nights: airmass +1.03+-2.98, rate -0.19+-2.15, a^2 +0.45+-3.96, r^2 +0.23+-2.04, a*r +1.75+-5.58, c north-south +0.03+-0.02 | scatter left: passes 0.171, quadrants 0.110
+   mid, all                         n 1337, 35 nights: airmass +1.97+-0.16, rate +0.70+-0.11, c north-south +0.04+-0.01 | scatter left: passes 0.150, quadrants 0.085
+   mid, off the pixel axes          n  859, 35 nights: airmass +1.87+-0.17, rate +0.58+-0.12, c north-south +0.02+-0.02 | scatter left: passes 0.144, quadrants 0.087
+   mid, all, curved                 n 1337, 35 nights: airmass -0.25+-2.27, rate -1.28+-1.67, a^2 +2.51+-3.04, r^2 +1.88+-1.73, a*r +5.37+-4.42, c north-south +0.04+-0.01 | scatter left: passes 0.150, quadrants 0.086
    hi, all                          n 1452, 35 nights: airmass +2.19+-0.15, rate +0.86+-0.12, c north-south +0.06+-0.01 | scatter left: passes 0.147, quadrants 0.108
-   hi, off the pixel axes           n  859, 35 nights: airmass +2.11+-0.20, rate +0.80+-0.16, c north-south +0.04+-0.02 | scatter left: passes 0.142, quadrants 0.113
-   hi, all, curved                  n 1452, 35 nights: airmass -2.47+-1.99, rate -2.91+-1.47, a^2 +5.73+-2.67, r^2 +3.59+-1.54, a*r +10.15+-3.95, c north-south +0.06+-0.01 | scatter left: passes 0.146, quadrants 0.108
+   hi, off the pixel axes           n  859, 35 nights: airmass +2.11+-0.19, rate +0.80+-0.15, c north-south +0.04+-0.02 | scatter left: passes 0.142, quadrants 0.113
+   hi, all, curved                  n 1452, 35 nights: airmass -2.47+-1.94, rate -2.91+-1.46, a^2 +5.73+-2.57, r^2 +3.59+-1.55, a*r +10.15+-3.85, c north-south +0.06+-0.01 | scatter left: passes 0.146, quadrants 0.108
 == night 20221124 left out
    29 nights: slope on log SEEING +1.20+-0.27, rank corr +0.56 (p 0.0018), scatter 0.143 -> 0.111
    scatter of nights 0.151, passes 0.152, quadrants 0.086
