@@ -7,10 +7,12 @@ swaps    the statistic G for EVERY way of giving each night another night's wind
          with no night left in place) instead of the 2000 random ones of the registered test; the same with nights left
          in place allowed (40,320); G with one night's sections removed.
 heights  how alike the predictions for the 4 km and the 10 km layer are, overall and night by night.
+donors   for every night: how alike its own prediction (4 km) and the prediction with each other night's wind are, with
+         the angle between the two winds; the same for its own 10 km wind.
 dropped  re-runs the section step for the usable quadrants that are not among the analysed sections and prints the
          error of those the chain dropped in the cross-spectrum step.
 
-usage: ztf_wind_sign_posthoc.py swaps|heights|dropped [--workers 14]
+usage: ztf_wind_sign_posthoc.py swaps|heights|donors|dropped [--workers 14]
 """
 import argparse
 import csv
@@ -37,7 +39,37 @@ def load(workers: int) -> dict:
     r = pickle.load(open(W.D / "wind_sign_new.pkl", "rb")); U = list(r["U"]); ni = np.asarray(r["nights"])
     hrs = W.night_hours(W.D / "crossings_starlink_wind.csv"); profs = [W.profile(x, hrs[x], True)[0] for x in U]
     with ProcessPoolExecutor(workers) as ex: ALT = np.array(list(ex.map(WC.pred_all, [(g, list(profs)) for g in r["g"]], chunksize=4)))
-    return dict(r=r, U=U, ni=ni, iN=np.searchsorted(U, ni), ALT=ALT, S=np.arange(len(ni)))
+    return dict(r=r, U=U, ni=ni, iN=np.searchsorted(U, ni), ALT=ALT, S=np.arange(len(ni)), profs=profs)
+
+
+# wind at 4 km and 10 km above the telescope (east, north) [m/s], as registered in docs/prereg_wind_sign.md
+WIND = {"20220424": ((15.9, -13.7), (34.6, -7.2)), "20220509": ((30.6, 2.9), (34.0, 12.8)), "20220610": ((-9.5, 1.8), (-14.4, -9.4)),
+        "20220617": ((8.0, 14.8), (14.6, 32.2)), "20220921": ((13.3, 20.2), (23.0, 30.1)), "20221006": ((-1.1, -7.5), (9.1, -18.9)),
+        "20221009": ((-4.3, -3.4), (5.0, -7.0)), "20221222": ((8.3, -13.1), (15.8, -24.8))}
+
+
+def angle(a: tuple, b: tuple) -> float:
+    """Angle between two wind vectors [deg]."""
+    return float(np.degrees(np.arccos(np.clip(np.dot(a, b) / np.hypot(*a) / np.hypot(*b), -1, 1))))
+
+
+def donors(workers: int) -> None:
+    d = load(workers); r, U, ni, ALT = d["r"], d["U"], d["ni"], d["ALT"]; w, Fq = r["w"], r["Fq"]
+    c = lambda a, b, k: float(np.nansum(w[k] * a * b) / np.sqrt(np.nansum(w[k] * a ** 2) * np.nansum(w[k] * b ** 2)))
+    print("rows: the night whose sections are predicted; columns: the night whose 4 km wind is used. Each entry: weighted correlation with the")
+    print("prediction from the night's own 4 km wind / angle between the two winds [deg]. Last column: the night's own 10 km wind.")
+    print("night      " + "".join(f"{x[4:]:>12s}" for x in U) + "   own 10 km")
+    for i, x in enumerate(U):
+        k = ni == x; own = ALT[k, i, W.IH][:, W.BAND] * Fq[k, None]
+        row = [f"{c(own, ALT[k, j, W.IH][:, W.BAND] * Fq[k, None], k):+.2f}/{angle(WIND[x][0], WIND[y][0]):3.0f}" for j, y in enumerate(U)]
+        print(f"{x}   " + "".join(f"{e:>12s}" for e in row) + f"   {c(own, ALT[k, i, W.IH2][:, W.BAND] * Fq[k, None], k):+.2f}/{angle(WIND[x][0], WIND[x][1]):3.0f}")
+    print("\nthe three exchanges that reach G, night by night: correlation with the own-wind prediction / angle between the winds")
+    for lab, give in (("G +265.1", "0509 0424 1009 0921 0617 1222 0610 1006"), ("G +242.9", "0509 1222 1009 0921 0617 0424 0610 1006"), ("G +205.5", "0509 0424 1006 0921 0617 1222 0610 1009")):
+        out = []
+        for i, (x, y4) in enumerate(zip(U, give.split())):
+            y = [u for u in U if u[4:] == y4][0]; j = U.index(y); k = ni == x; own = ALT[k, i, W.IH][:, W.BAND] * Fq[k, None]
+            out.append(f"{x[4:]} gets {y4}: {c(own, ALT[k, j, W.IH][:, W.BAND] * Fq[k, None], k):+.2f}/{angle(WIND[x][0], WIND[y][0]):.0f}")
+        print(f"   {lab}: " + "; ".join(out))
 
 
 def swaps(workers: int) -> None:
@@ -91,6 +123,6 @@ def dropped(workers: int) -> None:
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("mode", choices=["swaps", "heights", "dropped"]); ap.add_argument("--workers", type=int, default=14)
+    ap.add_argument("mode", choices=["swaps", "heights", "donors", "dropped"]); ap.add_argument("--workers", type=int, default=14)
     a = ap.parse_args(ARGV[1:])
-    {"swaps": swaps, "heights": heights, "dropped": dropped}[a.mode](a.workers)
+    {"swaps": swaps, "heights": heights, "donors": donors, "dropped": dropped}[a.mode](a.workers)
