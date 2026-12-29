@@ -51,7 +51,9 @@ wrong by 60 to 150″ (about 0.3 km) in the three cases checked. The effect on e
 ## 1. Precision
 - **Across the motion, within a pass:** quadrants scatter by 0.16″ or 0.70 m about a straight line in time (397 quadrants
   of passes with at least four; the line itself takes up any slow drift and a common offset).
-- **Across the motion, between exposures:** in 51 pairs of exposures of one satellite within 10 minutes, the second offset agrees with the
+- **Across the motion, between exposures:** 51 pairs of exposures show the same satellite (search window 10 minutes; in fact 47 pairs are
+  consecutive exposures 41 to 43 s apart, the others 85 to 124 s). The telescope had moved to another field in every pair
+  (6.5 to 36.6° away, median 8.3°), so the two positions rest on different stars. The second offset agrees with the
   one predicted from the first to 7 m (robust scatter), for offsets of 117 m. This includes the real change of the orbit
   error between the exposures, so it is an upper limit on the measurement error, except for errors common to both.
 - **Not covered by either number:** site coordinates (~10 m, height ~20 m) and errors common to a whole field.
@@ -95,3 +97,28 @@ wrong by 60 to 150″ (about 0.3 km) in the three cases checked. The effect on e
 - Site-displacement and aberration terms were tried in addition to the planned regression (post hoc). The aberration term came out at
   −0.6 ± 0.2 where 0 is expected; unexplained, probably orbit errors that vary over the sky.
 - One end (STARLINK-2164, −2.50 s) lies at the edge of the search window and may be wrong; medians are not affected.
+
+# ADDED 2026-12-29 (later the same day): navigation satellites as a clock check (exploratory)
+
+**Count, metadata only** (`scripts/ztf_gnss_count.py`; ESA final orbits, one IRSA metadata query per night, no image fetched): on the same 24
+nights 1182 trails of GPS, Galileo, BeiDou and GLONASS satellites cross ZTF exposures above 25° elevation. 429 of GPS, Galileo and BeiDou lie
+wholly inside one good image (trail length about 1000 px, 28 to 37″/s), 301 of them GPS or Galileo.
+
+**Three images on disk already hold such trails** and were measured (`scripts/ztf_gnss_measure.py`):
+
+| Image | Satellite | Across the motion | Start minus header | Stop minus header |
+|---|---|---|---|---|
+| 2022-04-05 455 c13 q1 | Galileo E02 (faint) | −0.08″ | −0.46 ± 0.06 s | −0.34 ± 0.05 s (injections: 0.14) |
+| 2022-06-10 696 c10 q1 | BeiDou C36 | +0.09″ | −0.30 ± 0.02 s | in the next image |
+| 2022-06-10 696 c10 q4 | BeiDou C36 | −0.57″ | in the previous image | −0.31 ± 0.02 s |
+
+Errors: formal; 40 trails with known ends added beside each real one scatter by 19 and 23 ms (C36) and 60 and 137 ms (E02), with median errors
+of 16 ms or less.
+
+- **The header times are late by about 0.3 s**, for opening and closing alike, on the two nights tested. So this part of the 0.41 s belongs
+  to ZTF, and the published Starlink elements would run late by about 0.1 s on average (median). Two exposures do not
+  show whether the 0.3 s is constant.
+- **The exact prediction is confirmed on the sky:** two of three trails lie within 0.1″ of the precise orbit (about 10 m at
+  25,000 km). The third is off by 0.57″; not explained.
+- Section 2 of the result ("not separated") is superseded to this extent.
+- Proposed next step, not fetched: the images in `docs/gnss_clock_candidates.csv` (two trails per night, science image only).
