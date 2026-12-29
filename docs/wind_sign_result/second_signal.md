@@ -51,11 +51,10 @@ Own 4 km wind and one term for V_up - V_right, the difference of the motion's po
 - **Not simply the ground wind as measured.** Low air drifting with the wind from the image headers adds a gain of at most 66 of 669 in the new sample.
   With the ERA5 wind it is at most a third there (30 to 50 m; almost nothing at 500 m to 2 km), and so close to the ground it needs far more turbulence than the
   seeing allows.
-- **Open: ordinary turbulence in winds of unknown direction** (named by the second reviewer). Horizontal winds seen at a slant look more horizontal than
-  vertical, and at these frequencies a drifting layer moves the image more along its drift. Averaged over wind directions this gives the same sign and
-  nearly the same dependence on angle and elevation without a preferred axis in the turbulence. One layer at 1 km with 30 m/s gives gains of 553, 186
-  and 81 against 669, 204 and 90, but these nights did not have such a wind; with realistic speeds near the ground it needs too much turbulence. Not
-  excluded.
+- **Ordinary turbulence in winds of unknown direction is not enough at ERA5 wind speeds** (possible cause named by the second reviewer; test below).
+  Horizontal winds seen at a slant look more horizontal than vertical, and at these frequencies a drifting layer moves the image more along its drift.
+  For low layers, averaged over directions, this gives the right sign and pattern, but too little strength. One layer at 1 km with 30 m/s would fit nearly
+  as well as the axis term (gains 553, 186 and 81), but ERA5 gives about 5 m/s there.
 - **Open: turbulence with a preferred axis.** Belen'kii and Rye measured tilt variances 1.3 to 3.3 times larger along the horizontal than along the
   vertical at the Maui site ([SPIE 6304](https://doi.org/10.1117/12.679093)). The size here is at or below the lower end of that. Read as a summary only.
 - **Open: shaking of telescope or dome along the horizontal.** Whether the term follows the wobble's own
@@ -72,3 +71,39 @@ Own 4 km wind and one term for V_up - V_right, the difference of the motion's po
   three samples is unlikely to come from that search alone, but the confirmation sample by itself is weak evidence. The exact form (airmass - 1, f^-2.8) is not established: a share that does not depend on elevation
   fits about as well.
 - The elevation dependence is weakly tested: 61 sections of the new sample lie below airmass 1.3.
+
+## Test: can ordinary turbulence make the excess? (exploratory, added 2026-12-29, 16:28 UT)
+How it would be read was written down before the computation. Scripts are kept outside the repository. A third reviewer with fresh context reran the test,
+repeated it with own code and asked for the limits stated below.
+
+**Model.** Turbulence without a preferred axis in layers at 30 m to 14 km, drifting with the ERA5 wind of the cached hour nearest to each section, fitted to the same
+data next to the own 4 km wind. **Bound:** all layers together may not exceed the turbulence that would by itself make the median image size in the
+headers of the new and the confirmation sample (2.05 arcsec; C_n^2 dh = 1.6e-12 m^(1/3) at the zenith). Optics and focus are part of the image size,
+which makes the bound too high; an outer scale of 8 m, as in the layer model, would raise it to 2.3e-12. With that value the four rows below change by at most
+a few points.
+
+| Layers within the bound: gain, and share of the axis term still needed on top | New | First 2022 | Confirmation |
+|---|---|---|---|
+| For comparison: gain of the axis term | 669 | 204 | 90 |
+| 1. ERA5 winds as given | 79, 102% | 50, 96% | 78, 112% |
+| 2. Direction unknown at 1 km and below | 103, 99% | 75, 93% | 85, 99% |
+| 3. As 2, with twice the ERA5 speed there | 285, 80% | 152, 62% | 130, 70% |
+| 4. As 2, strengths free on every night (axis term also free on every night) | 311 of 599, 77% | 131 of 265, 89% | 77 of 226, 96% |
+
+- **Reading: not enough, with ERA5 wind speeds.** The rule was: more than half of the axis term left in the new and the first sample, even in the most generous
+  of the four variants.
+- **The limit of this statement is the wind speed.** A combination that was not in the plan (strengths free on every night and twice the ERA5 speed) leaves 54%, 58% and
+  78%, and with a bound of 2.3e-12 49%, 50% and 72%. So winds near the ground at least twice as fast as ERA5 could make a part. The wind in the image
+  headers is slower than ERA5 at 30 m, not faster (medians 2.2 against 4.3 m/s in the new sample, if the header is in m/s).
+- **The share is not a split between two causes:** the layers also absorb part of a true axis term. If the axis term were the only second signal, the four rows would
+  read about 98, 95, 79 and 83% (new) and 98, 92, 71 and 75% (first 2022 sample), close to what is measured.
+- **Control, added after the plan,** for one actual, random wind direction per night (one layer at the full bound, no noise). With ERA5 speeds, air at 30 m to
+  1 km gives on average 1 to 15% of the measured excess and reaches it in fewer than 1% of the draws. Below 2 km, in the new sample it comes close only at 1 km with
+  three times the ERA5 speed (89%); in the other two, two to three times the speed at 300 m to 1 km can be enough. At 2 km the average is 9 to 39%, with either sign from
+  draw to draw; the measured size is reached in 0.4, 18 and 36% of the draws, but such a layer would make more than the whole measured wobble power at
+  20 Hz (new and confirmation sample). The measured sign is the same on 25 of 26 nights.
+- **A standard profile makes it worse.** The HV 5/7 shape at the bound with the ERA5 winds predicts an excess of the opposite sign (0.2 to 0.7 of the measured
+  size).
+- **Not covered:** winds near the ground much faster than ERA5 gives for this mountain, layers that are not frozen, and turbulence inside the dome.
+
+Most likely are now turbulence with a preferred axis, or shaking along the horizontal. Ordinary turbulence is left only with the cases under "Not covered".
