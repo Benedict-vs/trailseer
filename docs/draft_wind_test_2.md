@@ -148,6 +148,6 @@ None of the 12 pairs seen so far is known to have both. This test therefore does
 ## Before it can be registered
 1. The project owner's decision on: the two claims and their rules, 16 nights, one quadrant per pass, the download.
 2. OPEN: the streak fit (validation running).
-3. The orbit elements of the whole of 2022 and the lists of all images ever fetched are on another machine: check the pool against them.
+3. Done (2026-12-29): the pool was checked against the lists of all files ever fetched on every machine. Seven more dates had images (17, 18, 20, 25 October, 1, 2, 11 November); all lie in the excluded block, so the pool and the order do not change.
 4. ERA5 profiles of the chosen nights (Copernicus), then the power again with the real profiles, and the candidate list from ZTF's exposure log (a query, no image).
 5. The final script, rehearsed on the seen samples and reviewed; the scripts of the power estimate and of the table of seen nights, committed with it; then the registration commit; only then the first image.
