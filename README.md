@@ -77,7 +77,9 @@ calibrated on one quadrant, then followed through every quadrant the streak cros
   third of the prediction. A test on eight unseen nights was pre-registered on 25 December 2026, before any of their images
   was requested ([`docs/prereg_wind_sign.md`](docs/prereg_wind_sign.md)). **Result (29 December 2026): confirmed by the
   pre-registered rule; not yet reviewed independently.** On 394 streak sections from the 8 unseen nights the measured
-  signal is +0.163 ± 0.060 of the prediction, and none of 2000 swaps of the nights' wind profiles reaches the true value.
+  signal is +0.163 ± 0.060 of the prediction, and none of 2000 swaps of the nights' wind profiles reaches the true value
+  (of all 14,833 possible swaps three do; they exchange nights whose winds point the same way, so the test shows that the
+  link follows the wind's direction).
   Two further runs that guard against numerical noise of the streak fit agree. The signal is a sixth of what a single
   frozen layer would give, and the test says nothing about whether the satellite's speed sets the spectrum.
 - **The ZTF pilot is frozen** (December 2026): [`docs/ztf_record.md`](docs/ztf_record.md) lists every test, its

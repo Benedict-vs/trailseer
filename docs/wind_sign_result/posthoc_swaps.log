@@ -1,0 +1,34 @@
+layer 4 km (the test): recomputed m +0.1633, G +204.42  (log of run 0: +0.1633, +204.42)
+   all 14833 arrangements with no night in place: 3 reach G (0.020%); mean -112.9, SD 136.0, 99% +80.8, 99.9% +168.9, highest +265.1
+      G  +265.1: 0424 gets 0509, 0509 gets 0424, 0610 gets 1009, 0617 gets 0921, 0921 gets 0617, 1006 gets 1222, 1009 gets 0610, 1222 gets 1006
+      G  +242.9: 0424 gets 0509, 0509 gets 1222, 0610 gets 1009, 0617 gets 0921, 0921 gets 0617, 1006 gets 0424, 1009 gets 0610, 1222 gets 1006
+      G  +205.5: 0424 gets 0509, 0509 gets 0424, 0610 gets 1006, 0617 gets 0921, 0921 gets 0617, 1006 gets 1222, 1009 gets 0610, 1222 gets 1009
+      G  +200.1: 0424 gets 0509, 0509 gets 0424, 0610 gets 1009, 0617 gets 1222, 0921 gets 0617, 1006 gets 0921, 1009 gets 0610, 1222 gets 1006
+      G  +186.8: 0424 gets 0509, 0509 gets 1222, 0610 gets 1006, 0617 gets 0921, 0921 gets 0617, 1006 gets 0424, 1009 gets 0610, 1222 gets 1009
+      G  +186.3: 0424 gets 0509, 0509 gets 0921, 0610 gets 1009, 0617 gets 1222, 0921 gets 0617, 1006 gets 0424, 1009 gets 0610, 1222 gets 1006
+   all 40320 arrangements, nights left in place allowed: the true one ranks 63; 62 others reach it (0.154%)
+      without 20220424: m +0.163, G +193.1 (382 sections)
+      without 20220509: m +0.168, G +206.0 (385 sections)
+      without 20220610: m +0.126, G +111.1 (294 sections)
+      without 20220617: m +0.186, G +213.2 (347 sections)
+      without 20220921: m +0.200, G +211.3 (338 sections)
+      without 20221006: m +0.165, G +206.2 (363 sections)
+      without 20221009: m +0.154, G +181.0 (345 sections)
+      without 20221222: m +0.156, G +130.3 (304 sections)
+layer 10 km (comparison): recomputed m +0.4029, G +269.53  (log of run 0: +0.4029, +269.53)
+   all 14833 arrangements with no night in place: 0 reach G (0.000%); mean -159.5, SD 160.9, 99% +36.4, 99.9% +97.2, highest +169.1
+      G  +169.1: 0424 gets 0509, 0509 gets 0424, 0610 gets 1009, 0617 gets 0921, 0921 gets 0617, 1006 gets 1222, 1009 gets 0610, 1222 gets 1006
+      G  +155.5: 0424 gets 0509, 0509 gets 0424, 0610 gets 1222, 0617 gets 0921, 0921 gets 0617, 1006 gets 1009, 1009 gets 0610, 1222 gets 1006
+      G  +149.3: 0424 gets 0509, 0509 gets 1222, 0610 gets 1009, 0617 gets 0921, 0921 gets 0617, 1006 gets 0424, 1009 gets 0610, 1222 gets 1006
+      G  +145.4: 0424 gets 0509, 0509 gets 0424, 0610 gets 1222, 0617 gets 1009, 0921 gets 0617, 1006 gets 0921, 1009 gets 0610, 1222 gets 1006
+      G  +128.0: 0424 gets 0921, 0509 gets 0424, 0610 gets 1222, 0617 gets 1009, 0921 gets 0617, 1006 gets 0509, 1009 gets 0610, 1222 gets 1006
+      G  +127.6: 0424 gets 0509, 0509 gets 1009, 0610 gets 1222, 0617 gets 0921, 0921 gets 0617, 1006 gets 0424, 1009 gets 0610, 1222 gets 1006
+   all 40320 arrangements, nights left in place allowed: the true one ranks 5; 4 others reach it (0.010%)
+      without 20220424: m +0.363, G +203.7 (382 sections)
+      without 20220509: m +0.404, G +264.6 (385 sections)
+      without 20220610: m +0.302, G +136.8 (294 sections)
+      without 20220617: m +0.469, G +284.7 (347 sections)
+      without 20220921: m +0.464, G +272.0 (338 sections)
+      without 20221006: m +0.420, G +284.4 (363 sections)
+      without 20221009: m +0.426, G +299.4 (345 sections)
+      without 20221222: m +0.388, G +170.7 (304 sections)

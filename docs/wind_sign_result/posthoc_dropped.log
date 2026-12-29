@@ -1,0 +1,12 @@
+160 usable quadrants are not among the 394 analysed sections; losses recorded by the run: {('cuts', 'no positive net brightness power at 15-45 Hz'): 27, ('cuts', 'star term above the cut'): 122, ('cross-spectrum', 'ValueError'): 11}
+   20221222076296_STARLINK-3603 c10 q2: dropped at 'cross-spectrum': ValueError: wobble and brightness series not aligned
+   20221222076296_STARLINK-3603 c10 q4: dropped at 'cross-spectrum': ValueError: wobble and brightness series not aligned
+   20221222076296_STARLINK-3603 c5 q1: dropped at 'cross-spectrum': ValueError: wobble and brightness series not aligned
+   20221222562292_STARLINK-3358 c16 q4: dropped at 'cross-spectrum': ValueError: wobble and brightness series not aligned
+   20221222558241_STARLINK-3390 c3 q2: dropped at 'cross-spectrum': ValueError: wobble and brightness series not aligned
+   20221006514491_STARLINK-1030 c8 q2: dropped at 'cross-spectrum': ValueError: wobble and brightness series not aligned
+   20220509456146_STARLINK-1910 c5 q2: dropped at 'cross-spectrum': ValueError: wobble and brightness series not aligned
+   20220509194363_STARLINK-3137 c9 q1: dropped at 'cross-spectrum': ValueError: wobble and brightness series not aligned
+   20220424496134_STARLINK-3554 c11 q1: dropped at 'cross-spectrum': ValueError: wobble and brightness series not aligned
+   20221009524421_STARLINK-2392 c11 q1: dropped at 'cross-spectrum': ValueError: wobble and brightness series not aligned
+   20220921526354_STARLINK-3763 c4 q3: dropped at 'cross-spectrum': ValueError: wobble and brightness series not aligned

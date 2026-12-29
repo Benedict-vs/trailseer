@@ -329,3 +329,35 @@ All numbers below are taken from the three logs, which are in `docs/wind_sign_re
 
 **Files.** `docs/wind_sign_result/run0.log`, `run1.log`, `run2.log`: the scripts' output, unedited. The result files and
 quadrant tables of the three runs are kept outside the repository.
+
+## After the result (post hoc, 2026-12-29; no weight in the verdict)
+Made after the RESULT section above was committed (97da589). Script `scripts/ztf_wind_sign_posthoc.py`, run on the result
+file of the registered run; its output is in `docs/wind_sign_result/posthoc_swaps.log`, `posthoc_heights.log` and
+`posthoc_dropped.log`.
+
+1. **Every possible exchange of the nights' winds, and a correction.** The registered test drew 2000 exchanges at random.
+   Of all 14,833 exchanges that leave no night its own wind, **3 reach $G$ (0.02%)**, and the best of them gives +265.1,
+   more than the true winds (+204.4). All three exchange winds only between nights whose winds point within about 50° of
+   each other (04-24 with 05-09, 06-10 with 10-09, 06-17 with 09-21, 10-06 with 12-22, or close variants). If nights may
+   also keep their own wind, 62 of the 40,319 other arrangements reach $G$ (0.15%).
+   - **Correction.** The sentence above that the link "does not follow another night's wind" is too strong. What the test
+     shows is that the link follows the **direction** of the wind: it is lost when nights with different wind directions
+     are exchanged, and kept when nights with similar winds are. The pre-registration had named two such pairs of nights.
+   - The verdict is unchanged: 0.02% is far below the rule's 1%. As a strength this corresponds to about three standard
+     deviations, like the night bootstrap (2.7).
+2. **Which nights carry the result** (the 4 km layer with one night removed): without 06-10 $m$ = +0.126 and $G$ = +111;
+   without 12-22 +0.156 and +130; without 10-09 +0.154 and +181; without any other night $G$ stays between +193 and +213.
+   Nearly half of $G$ comes from 06-10 and a third from 12-22. Four nights with 143 sections (05-09, 06-17, 09-21, 10-06)
+   add nothing to it.
+3. **The size does not follow the prediction from night to night.** The three nights with the strongest predicted signal
+   (09-21, 12-22, 06-17: 31%, 30% and 20% of the summed predicted power) have $m$ of +0.08, +0.18 and +0.07. The two
+   nights with the weakest (06-10 with 8%, 10-09 with 1%) have +0.58 and +1.16. So the sign follows the wind, but the
+   measured size does not grow with the predicted one.
+4. **Height: no single height fits all nights.** The predictions for 4 km and 10 km correlate +0.84 over all sections.
+   Gain night by night, each with its own $m$, 4 km / 10 km: 04-24 +11 / +101; 05-09 +2 / +5; 06-10 +213 / +292; 06-17
+   +8 / +10; 09-21 +16 / +17; 10-06 0 / −1; 10-09 +92 / −94; 12-22 +75 / +100. On 10-09, where the two winds differ in
+   direction, the data follow the 4 km wind and contradict the 10 km wind; on 04-24 the 10 km wind fits far better. For
+   the 10 km layer none of the 14,833 exchanges reaches $G$ (highest +169.1 against +269.5).
+5. **The 11 sections dropped in the cross-spectrum step** were stopped by the chain's own guard, "wobble and brightness
+   series not aligned": the two series of a section could not be matched sample for sample. They lie on six nights; three
+   belong to one pass. The rehearsal on seen data lost 8 of 299 the same way.
