@@ -39,3 +39,11 @@ def test_a_line_beside_the_streak_costs_no_bins():
     u, n = np.array([np.cos(a), np.sin(a)]), np.array([-np.sin(a), np.cos(a)]); off = streak.StreakGeometry(g.centre + 4.75 * n, u, n)
     b, _, info = _fit(img, off); d = b.mu - (_wobble(b.s) - 4.75 - 1.5 / 900 * b.s)
     assert info["missing"] == 0 and info["faint"] == 0 and np.nanstd(d) < 0.05
+
+
+def test_a_streak_on_a_third_of_the_line_is_fitted():
+    """The shutter opens or closes inside the image: most of the line then holds no light."""
+    img, g = _streak(angle=1.0, sigma=1.1); dark = np.random.default_rng(5).poisson(1375 * 6, img.shape) / 6; img[:, :660] = dark[:, :660]
+    yy, xx = np.mgrid[0:img.shape[0], 0:img.shape[1]]; mask = (np.abs((yy - 60) - np.tan(np.radians(1.0)) * (xx - 500)) < 3).astype(np.int32)
+    _, b, _, info = streakfit.extract(img, mask, mode="hard"); lit = np.isfinite(b.mu)
+    assert info["missing"] == 0 and 330 < lit.sum() < 350 and b.s[lit].min() > 150
