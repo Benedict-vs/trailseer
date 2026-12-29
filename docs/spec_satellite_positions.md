@@ -42,3 +42,55 @@ wrong by 60 to 150″ (about 0.3 km) in the three cases checked. The effect on e
   partial derivatives with respect to radial, in-track and cross-track displacement; errors from a bootstrap over nights.
 - Conversion to metres uses the predicted range. Limits that repeat passes cannot show: site coordinates (four decimals,
   ~10 m; height ~20 m) and the astrometric solution (header rms ~0.08″).
+
+# RESULT (2026-12-29, exploratory)
+
+920 of 921 quadrants measured (one failed), 495 passes, 24 nights of 2022. Figure: `figures/ztf_satellite_positions.png`. Scripts:
+`ztf_satpos_measure.py`, `ztf_satpos_analyse.py`, `ztf_satpos_population.py`, `ztf_satpos_epochs.py`, `ztf_satpos_figure.py`.
+
+## 1. Precision
+- **Across the motion, within a pass:** quadrants scatter by 0.16″ or 0.70 m about a straight line in time (397 quadrants
+  of passes with at least four; the line itself takes up any slow drift and a common offset).
+- **Across the motion, between exposures:** in 51 pairs of exposures of one satellite within 10 minutes, the second offset agrees with the
+  one predicted from the first to 7 m (robust scatter), for offsets of 117 m. This includes the real change of the orbit
+  error between the exposures, so it is an upper limit on the measurement error, except for errors common to both.
+- **Not covered by either number:** site coordinates (~10 m, height ~20 m) and errors common to a whole field.
+- **Along the motion:** 84 shutter ends in 83 passes. All but one share one shape (Gaussian width 50 ms); formal error of the half-light time 1.4 ms
+  (~11 m). Three pairs of ends of the same satellite agree to 9, 10 and 21 ms (70 to 160 m): one within an exposure, two between
+  exposures 41 s apart.
+
+## 2. Header times: NOT SEPARATED from the orbits
+- The light starts and stops 0.41 s (median) before the header times, if the published orbits are taken as right
+  (opening −0.44 ± 0.03 s, closing −0.26 ± 0.14 s). Pass to pass the scatter is 0.29 s. It follows the satellite, not the exposure
+  (the pairs above), so it is mostly orbit error.
+- The planned separation through the line offsets does not work. They give a mean in-track lag of 0.31 ± 0.03 s, which
+  would leave only about 0.1 s for the clock. But the same pattern arises if the published orbits are displaced by about
+  120 m to the west at Palomar, and a displacement of that size exists: a 120 m northward shift, which no timing error
+  can produce, is seen as well. The site coordinates are not the cause (they agree with the Minor Planet Center and
+  OpenStreetMap to about 5 m).
+- So **ZTF header times 0.4 s late, Starlink elements 0.4 s late, or a mixture** all remain possible. Halferty et al. 2022
+  (arXiv:2208.03226) report 0.3 ± 0.28 s between Starlink elements and observed positions, without stating the sign.
+- What would decide it: navigation satellites (GPS, Galileo) in ZTF images. Their orbits are known to centimetres and their
+  trails begin and end inside one image.
+
+## 3. Published orbits
+- Nearest element set: median miss 119 m across the motion, 95% below 340 m; along the motion a scatter of 0.29 s (~2 km) about the common
+  0.41 s.
+- By age (all element sets within 6 days; pairs are not independent): across 115 to 160 m within half a day, 250 to 270 m at two
+  days, 640 to 730 m at five days; along 1.5 to 2 km within half a day, 3 to 10 km at two days, 13 to 29 km at five days.
+- So a single streak fixes a Starlink satellite about 20 to 100 times better than its published elements, across the motion.
+
+## 4. The fault in `kinematics.altaz_track`
+- 15 passes: directions wrong by 78″ (median; 29 to 132″). With the exact prediction the scatter of the measured offsets falls from 51″ to
+  32″, so the images confirm the correction.
+- Effect on earlier results: angular rates change by at most 0.07%, footprint velocities at 10 km by at most 0.03% and 0.007°.
+  No earlier spectrum, wind or sweep-speed number changes noticeably. Affected are only statements about how far streaks
+  lie from their predicted tracks, for example "TLE offsets 25 to 350 px".
+- The function is part of frozen analyses and was not changed.
+
+## Deviations from the spec
+- Repeat exposures were compared by carrying the first offset to the second geometry, as a cross-track or as a radial
+  displacement (7.2 and 7.9 m), since two offsets cannot fix three components.
+- Site-displacement and aberration terms were tried in addition to the planned regression (post hoc). The aberration term came out at
+  −0.6 ± 0.2 where 0 is expected; unexplained, probably orbit errors that vary over the sky.
+- One end (STARLINK-2164, −2.50 s) lies at the edge of the search window and may be wrong; medians are not affected.
