@@ -1,0 +1,6 @@
+920 quadrants with a stored fit; 47 begin with the shutter opening
+ 2.5-6 Hz: first 0.8 s after opening against ordinary sections: +1.29 dex, 95% [+1.10, +1.47]  (44 and 701 sections)
+   5-15 Hz: first 0.8 s after opening against ordinary sections: +0.01 dex, 95% [-0.06, +0.16]  (44 and 701 sections)
+  15-45 Hz: first 0.8 s after opening against ordinary sections: -0.04 dex, 95% [-0.19, +0.07]  (44 and 701 sections)
+  45-75 Hz: first 0.8 s after opening against ordinary sections: +0.05 dex, 95% [-0.02, +0.12]  (44 and 701 sections)
+decay of the 2.5-6 Hz excess after opening [dex]: {'0.0-0.8 s': (1.29, 44), '0.4-1.2 s': (1.05, 37), '0.8-1.6 s': (1.1, 27), '1.2-2.0 s': (0.83, 20)}
