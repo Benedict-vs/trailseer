@@ -19,3 +19,11 @@ Made after the result, with no weight in the verdict (`scripts/ztf_wind_sign_pos
 | `posthoc_heights.log` | the 4 km and the 10 km prediction compared, night by night |
 | `posthoc_dropped.log` | the error of the sections the chain dropped in the cross-spectrum step |
 | `posthoc_donors.log` | each night's own prediction against the prediction from every other night's wind, with the angle between the winds |
+
+The independent review of 2026-12-29 (post hoc):
+
+| File | Content |
+|---|---|
+| `review.md` | the reviewer's report |
+| `review_check.md` | how the review was made, which numbers were reproduced, where it goes too far, and the second signal in the first 2022 sample |
+| `second_signal.md` | follow-up: what the second signal is (exploratory) |
