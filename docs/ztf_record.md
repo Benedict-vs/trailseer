@@ -375,12 +375,13 @@ before the run)
   not examined, so it is not shown that only similar winds keep the link. Nearly half of the gain comes from one night
   (2022-06-10) and a third from another (2022-12-22); four nights add nothing. The measured size does not grow with the
   predicted one from night to night. No single height fits all nights (`docs/wind_sign_result/posthoc_*.log`).
-- **Independent review (same day; `docs/wind_sign_result/review.md`, our check in `review_check.md`).** The verdict stands, at about 2.5 to 3 standard
+- **Independent review (this replaces "Not yet reviewed independently" above; same day; `docs/wind_sign_result/review.md`, our check in `review_check.md`).** The verdict stands, at about 2.5 to 3 standard
   deviations. "Part of the wobble and part of the flicker come from the same wind-carried air" is the simplest explanation, not proven: the sample
   also contains a stronger quarter-period signal along the image $x$ axis that does not follow the wind. It is unexplained, a quarter as large in the
   first 2022 sample and near zero (nights disagree) in the confirmation sample. It explains most of the third exchange and of the scatter of $m$
   between nights. With it fitted, $m$ is 0.19 to 0.21 in all three samples. Two June nights used the 09 UT wind where the rule gives 10 UT;
   the verdict does not depend on it.
 - **Follow-up on the second signal (same day, exploratory; `docs/wind_sign_result/second_signal.md`).** It is what image motion gives that is larger
-  along the horizontal than along the vertical (about 1.3 times in power at 30° elevation). One number fits all three samples. The cause is open:
-  turbulence with a preferred axis, or shaking along the horizontal. Models of the wobble here have assumed equal motion in both directions.
+  along the horizontal than along the vertical (about 1.2 to 1.35 times in power at 30° elevation). The sign and the axis are the same in all three
+  samples; the size differs between samples and nights. The cause is open: turbulence with a preferred axis, ordinary turbulence in horizontal winds of
+  unknown direction, or shaking along the horizontal. Models of the wobble here assume turbulence without a preferred axis.
