@@ -78,7 +78,8 @@ wrong by 60 to 150″ (about 0.3 km) in the three cases checked. The effect on e
   0.41 s.
 - By age (all element sets within 6 days; pairs are not independent): across 115 to 160 m within half a day, 250 to 270 m at two
   days, 640 to 730 m at five days; along 1.5 to 2 km within half a day, 3 to 10 km at two days, 13 to 29 km at five days.
-- So a single streak fixes a Starlink satellite about 20 to 100 times better than its published elements, across the motion.
+- So across the motion a single streak fixes a Starlink satellite at least 15 times better than its published elements
+  (7 m against 119 m).
 
 ## 4. The fault in `kinematics.altaz_track`
 - 15 passes: directions wrong by 78″ (median; 29 to 132″). With the exact prediction the scatter of the measured offsets falls from 51″ to
