@@ -361,3 +361,35 @@ file of the registered run; its output is in `docs/wind_sign_result/posthoc_swap
 5. **The 11 sections dropped in the cross-spectrum step** were stopped by the chain's own guard, "wobble and brightness
    series not aligned": the two series of a section could not be matched sample for sample. They lie on six nights; three
    belong to one pass. The rehearsal on seen data lost 8 of 299 the same way.
+
+**Correction of 2026-12-29, 11:15 UT, to the two sections above.** Nothing above is edited; what is wrong is listed here.
+`docs/wind_sign_result/posthoc_donors.log` (`scripts/ztf_wind_sign_posthoc.py donors`) compares, for every night, the
+prediction from its own wind with the prediction from each other night's wind.
+
+- **Item 1 above is wrong about the three exchanges that reach $G$.** I had written that all three exchange winds only
+  between nights whose winds point within about 50° of each other, without computing it for all three. Computed:
+
+  | Exchange | Largest angle between a night's own wind and the wind it receives | Correlation of each night's prediction with its own-wind prediction |
+  |---|---|---|
+  | $G$ = +265.1 | 49° | +0.53 to +0.99 |
+  | $G$ = +242.9 | 63° | +0.22 to +0.99 |
+  | $G$ = +205.5 | 92° | +0.13 to +0.99 |
+
+  In the third, the two nights that carry most of the result receive winds far from their own: 06-10 gets the wind of
+  10-06 (92° away, correlation of the predictions +0.13) and 12-22 that of 10-09 (84°, +0.28).
+- **The "Correction" under item 1 is therefore withdrawn.** It is not shown that the link "follows the direction of the
+  wind" in the sense that only exchanges between similar winds keep it. What stands: the true winds give a larger gain
+  than 99.98% of all exchanges that leave no night its own wind, and three specific exchanges reach or exceed it. Why
+  the third does is not examined. One candidate: $G$ is normalised by the predicted power, so an exchange that gives weak
+  winds to nights with a strong predicted but weak measured signal can raise it (item 3). This is a question for an
+  independent review.
+- **The sentence in RESULT** that the link "does not follow another night's wind" stays too strong, for the reason just
+  given: with three specific exchanges it does as well or better.
+- **"The pre-registration had named two such pairs":** it named 06-17 with 09-21 and 04-24 with 12-22. Only the first is
+  among these exchanges.
+- **"About three standard deviations":** 3 of 14,833 corresponds to about 3.5 for a one-sided test, and the 0.15% with
+  nights left in place to about 3.0.
+- **"Six dated notes"** in the list of deviations: there are five (three changes to the download supervisor, the move of
+  the download, the note before the run).
+
+The verdict is not affected by any of this: it is fixed by the rule and the 2000 registered swaps.
