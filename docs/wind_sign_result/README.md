@@ -10,3 +10,11 @@ The three files are the output of `scripts/ztf_wind_sign_test.py new` as written
 | `run2.log` | guard run | the same with seed 2 |
 
 All three were started on 2026-12-28 at 20:34:34 UT at commit f88c395 and ended on 2026-12-29 between 09:33 and 09:42 UT.
+
+Made after the result, with no weight in the verdict (`scripts/ztf_wind_sign_posthoc.py` on the result file of run 0):
+
+| File | Content |
+|---|---|
+| `posthoc_swaps.log` | the statistic for every possible exchange of the nights' wind profiles; one night left out at a time |
+| `posthoc_heights.log` | the 4 km and the 10 km prediction compared, night by night |
+| `posthoc_dropped.log` | the error of the sections the chain dropped in the cross-spectrum step |
