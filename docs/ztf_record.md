@@ -375,3 +375,10 @@ before the run)
   not examined, so it is not shown that only similar winds keep the link. Nearly half of the gain comes from one night
   (2022-06-10) and a third from another (2022-12-22); four nights add nothing. The measured size does not grow with the
   predicted one from night to night. No single height fits all nights (`docs/wind_sign_result/posthoc_*.log`).
+
+## Added 2026-12-29: satellite positions from the streaks (exploratory, `docs/spec_satellite_positions.md`)
+- 495 Starlink passes of 2022: a streak gives the satellite's position across its motion to 0.7 m within a pass and to 7 m between
+  exposures; the published elements miss by 119 m (median). Along the motion 84 shutter ends agree to 10 to 20 ms per satellite.
+- Header times and orbits disagree by 0.41 s (median). Which of the two is late is not decided.
+- Fault found: `kinematics.altaz_track` gives directions wrong by 30 to 130″. Rates and footprint velocities change by less than
+  0.1%, so the results in this record stand; statements about streak-to-prediction offsets do not.
