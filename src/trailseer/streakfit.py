@@ -86,9 +86,10 @@ def bin_weights(s: np.ndarray, edges: np.ndarray, u: np.ndarray, mode: str) -> s
 
 # ----------------------------------------------------------------------------------------------------------- profile
 def knot_vector(xmax: float) -> np.ndarray:
-    """Knots every 0.25 px in the core (|x| <= 3), every 0.5 px to 6 px and every 1 px beyond: fine where the profile has
-    structure, coarse where it is noise-limited."""
-    pos = np.r_[np.arange(0.0, 3.0 + 1e-9, 0.25), np.arange(3.5, 6.0 + 1e-9, 0.5), np.arange(7.0, xmax - 1.0 + 1e-9, 1.0)]
+    """Knots every 0.5 px for |x| <= 6 px and every 1 px beyond. A finer core (0.25 px until 2026-12-29) lets the profile take
+    up a ripple at the pixel spacing across the streak (0.71 px at 45 degrees), which the centres then follow: 15% more noise
+    on simulated streaks at 45 degrees (docs/spec_own_bins_validation.md)."""
+    pos = np.r_[np.arange(0.0, 6.0 + 1e-9, 0.5), np.arange(7.0, xmax - 1.0 + 1e-9, 1.0)]
     return np.r_[[-xmax] * 4, -pos[:0:-1], pos, [xmax] * 4]
 
 
