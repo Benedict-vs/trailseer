@@ -1,0 +1,23 @@
+SECOND WIND TEST, sample 'new'  (REHEARSAL on seen nights, not the test)
+pass table 599 quadrants, usable 415, sections 415; dropped: not listed
+sections per night: 20220424 14, 20220509 12, 20220610 100, 20220617 47, 20220921 59, 20221006 33, 20221009 50, 20221222 100
+check 0, counts: 8 nights with at least 6 sections (at least 12), 415 sections (at least 250) -> VOID
+checks 1 and 2: taken from the first test's result file (rehearsal)
+ERA5 hours (evening, morning): 20220424 04 12, 20220509 05 11, 20220610 04 11, 20220617 04 11, 20220921 03 12, 20221006 03 12, 20221009 12 12, 20221222 02 13
+
+PRIMARY: m = +0.387 +- 0.058 (night bootstrap), G = +316.5, p = 3.06e-04 (1000000 permutations)
+VERDICT, primary claim (rehearsal): VOID   [confirmed: m > 0 and p <= 0.001; not confirmed: m <= 0 or p > 0.05]
+SECOND CLAIM: more motion along the horizontal on 7 of 8 nights, one-sided p = 0.0352
+VERDICT, second claim: VOID   [confirmed: p <= 0.01; not confirmed: p > 0.05]
+
+Without weight:
+   m night by night: 20220424 +0.66, 20220509 +0.21, 20220610 +0.72, 20220617 +0.31, 20220921 +0.27, 20221006 +0.11, 20221009 +1.06, 20221222 +0.44
+   V_up - V_right night by night (1e-5 arcsec^2/Hz, 20 Hz, airmass 2): 20220424 -14.9, 20220509 +11.0, 20220610 -6.4, 20220617 -8.1, 20220921 -10.1, 20221006 -5.9, 20221009 -9.2, 20221222 -5.2
+   single layers, m / G: 2 km +0.09 / 92, 4 km +0.20 / 216, 6 km +0.30 / 296, 8 km +0.37 / 304, 10 km +0.47 / 313, 12 km +0.53 / 277, 14 km +0.75 / 217, 16 km +1.12 / 171
+   G at 10 km above G at 4 km in 99.6% of night bootstraps (at least 95%)
+   without the horizontal term: m +0.316, G 247
+   one night left out: m +0.359 to +0.437, G 189 (without 20221222) to 321
+   permutations within half-years (5 nights April-September, 3 October-March): p = 1.10e-02
+   band from 10 Hz: m +0.389, G 334, p 2.3e-04
+   without the 69 sections that begin less than 5 s after the true opening: m +0.392, G 291, p 4.7e-04
+   one common size of the horizontal term times the night's wobble power: m +0.399, G 386; one common size: m +0.399, G 385

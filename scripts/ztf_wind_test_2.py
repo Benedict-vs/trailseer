@@ -1,21 +1,18 @@
 #!/usr/bin/env python
 """Second wind test: one fixed chain from a fetched sample to the verdict (docs/draft_wind_test_2.md; DRAFT, not registered).
 
-  1. sections: v2 quadrant analysis, brightness series, star control, cuts and cross-spectrum exactly as in the first test (functions of
-     ztf_wind_sign_test.py). Written to data/ztf/wind2_sections_<tag>.pkl. No wind enters.
+  1. sections: v2 quadrant analysis, brightness series, star control, cuts and cross-spectrum as in the first test (functions of
+     ztf_wind_sign_test.py), with the own-bins streak fit in place of the frozen one (ztf_wind_sign_ownbins.py). Written to data/ztf/wind2_sections_<tag>.pkl. No wind enters.
   2. test: q (imaginary part of <W* F> in time order, 15-70 Hz) = m p + a_n c, with p the mean of the predictions for frozen layers at 6, 8 and
      10 km (two ERA5 profiles per night: evening and morning candidates, split at 08 UT), c the horizontal term (ztf_image_motion_axis.py) with a free
      size a_n on every night n. G = signed chi^2 gain of p after c is projected out night by night.
      Null: random permutations of the nights' winds (each night's two profiles stay together), own night allowed.
      Second claim: sign of a_n, one-sided sign test over nights.
 
-  3. verdict: run 0 against the two guard runs (images changed by 1e-9 of a count, ztf_wind_sign_realisation.py), for both claims.
-
 The test (tag wind2) stops if a candidate is not finished (fetched, dropped, skipped or lost), if a wind profile is missing, if the quadrant table does not
 hold every row of the pass table, or if a result exists already. --complete-nights-only leaves out the nights with unfinished candidates (download ended early).
 
 usage: ztf_wind_test_2.py TAG [--stage hours|sections|test|all] [--workers 8] [--complete-nights-only]
-       ztf_wind_test_2.py wind2 --stage verdict --results RUN0.pkl RUN1.pkl RUN2.pkl
        rehearsal: ztf_wind_test_2.py new|conf --stage test --rehearse FIRST_RESULT.pkl [--power POWER.pkl]   (sections of the first test's result file)"""
 import argparse
 import csv
@@ -32,6 +29,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]; D = ROOT / "data/ztf"
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts")]
+import ztf_wind_sign_ownbins  # noqa: E402,F401   streak fit with own bins (streakfit.py): replaces the frozen fit at import, also in worker processes
 import fetch_supervised as FS, ztf_v2_rerun as V, ztf_wind_cross as WC, ztf_wind_sign_test as W1  # noqa: E402
 
 warnings.simplefilter("ignore")
@@ -188,20 +186,10 @@ def test(R: dict, workers: int, rehearsal: bool) -> dict:
     return dict(tag=tag, nights=U, m=m, sd=sd, G=G, p=p, verdict=verdict, second=second, neg=neg, p2=p2, mn=mn, axis=a, N=f.Np, D=f.Dp)
 
 
-def final(paths: list[str]) -> None:
-    """Verdict of run 0, if both guard runs give the same one. A void run 0 stays void."""
-    if len(paths) != 3: sys.exit("three results are needed: run 0 (images as downloaded) and the two guard runs")
-    R = [pickle.load(open(p, "rb")) for p in paths]
-    for i, r in enumerate(R): print(f"run {i}: m {r['m']:+.3f}, G {r['G']:.1f}, p {r['p']:.2e}, {r['verdict']}; second claim {r['neg']} of {len(r['nights'])} nights, {r['second']}")
-    for lab, k in (("PRIMARY CLAIM", "verdict"), ("SECOND CLAIM", "second")):
-        v = [r[k] for r in R]; print(f"FINAL VERDICT, {lab}: " + (v[0] if v[0] == "VOID" or len(set(v)) == 1 else f"NOT STABLE (the verdict depends on the numerical noise of the streak fit: {', '.join(v)})"))
-
-
 def main() -> None:
-    ap = argparse.ArgumentParser(); ap.add_argument("tag", choices=list(SAMPLES)); ap.add_argument("--stage", choices=("hours", "sections", "test", "all", "verdict"), default="all"); ap.add_argument("--workers", type=int, default=8)
-    ap.add_argument("--complete-nights-only", action="store_true"); ap.add_argument("--results", nargs="*", default=[]); ap.add_argument("--rehearse", default=""); ap.add_argument("--power", default=""); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("tag", choices=list(SAMPLES)); ap.add_argument("--stage", choices=("hours", "sections", "test", "all"), default="all"); ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--complete-nights-only", action="store_true"); ap.add_argument("--rehearse", default=""); ap.add_argument("--power", default=""); a = ap.parse_args()
     if a.stage == "hours": print(" ".join(sorted({h for v in night_hours(D / SAMPLES[a.tag]["cand"]).values() for h in v}))); return
-    if a.stage == "verdict": final(a.results); return
     result = D / f"wind2_result_{a.tag}{'_rehearsal' if a.rehearse else ''}.pkl"
     if result.exists() and a.stage in ("test", "all") and a.tag == "wind2": sys.exit(f"{result.name} exists: the test is run once")
     if a.stage in ("sections", "all") and not a.rehearse: sections(a.tag, a.workers, a.complete_nights_only)
