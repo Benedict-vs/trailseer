@@ -92,27 +92,31 @@ def injections(m: dict, mu: float, sg: float, peak: float, out: list, n: int = 4
     return [(np.nanmedian(v), 1.4826 * np.nanmedian(np.abs(np.array(v) - np.nanmedian(v)))) if np.isfinite(v).sum() > 5 else (np.nan, np.nan) for v in err]
 
 
+def analyse(d: Path, sat: str, a=None) -> dict:
+    """One image: offset across the motion, trail ends against the header times, injected trails. `a`: three axes to draw on."""
+    m = measure(d, sat); S, p, ts, T = m["S"], m["p"], m["ts"], m["T"]
+    nb = 10; tb = ts[:len(ts) // nb * nb].reshape(-1, nb).mean(1); Sb = np.nanmean(S[:len(ts) // nb * nb].reshape(-1, nb, len(p)), 1)
+    k = (tb > 1) & (tb < T - 1); prof = np.nanmedian(Sb[k], 0)
+    q = np.abs(p) < 20; i = np.nanargmax(np.where(q, prof, -np.inf))
+    r = least_squares(lambda u: u[0] * np.exp(-.5 * ((p - u[1]) / u[2]) ** 2) + u[3] - prof, [prof[i], p[i], 1.2, 0], loss="soft_l1", f_scale=max(np.nanstd(prof[np.abs(p - p[i]) > 6]), 1e-3))
+    mu, sg = r.x[1], abs(r.x[2]); noise = float(np.nanstd(prof[np.abs(p - mu) > 6])); lc = light(Sb, p, mu, sg)
+    out = ends(tb, lc, T, sg, m["rate"]); inj = injections(m, mu, sg, r.x[0], out)
+    if a is not None:
+        vv = np.nanpercentile(Sb, [5, 99]); a[0].imshow(Sb.T, aspect="auto", origin="lower", extent=[ts[0], ts[-1], p[0], p[-1]], vmin=vv[0], vmax=vv[1], cmap="gray")
+        a[0].set(title=f"{d.name} {sat}", xlabel="t (orbit, header clock) [s]", ylabel="across [px]"); a[1].plot(p, prof)
+        a[2].plot(tb, lc, lw=.6); a[2].set_ylim(np.nanpercentile(lc, 2) * 1.5 - 20, np.nanpercentile(lc, 90) * 2)
+        for (e, _), nom in zip(out, (0.0, T)):
+            a[0].axvline(nom, color="r", lw=.5); a[2].axvline(nom + e, color="r", lw=.5)
+    return dict(dir=d.name, night=d.name[:8], sat=sat, el=90 - m["z"], range_Mm=m["rho"] / 1e6, rate=m["rate"], peak=r.x[0], noise=noise, width=sg, across=mu * 1.012,
+                wcs=m["h"]["ASTRRMS1"] * 3600, ha=m["h"]["HOURANGD"], fit_err=m["fit_err"],
+                **{f"{l}{c}": float(v) for l, o, j in zip(("start", "stop"), out, inj) for c, v in zip(("", "_sig", "_injmed", "_injsd"), (*o, *j))})
+
+
 def main() -> None:
     items = sys.argv[2:]
     fig, ax = plt.subplots(len(items), 3, figsize=(17, 4 * len(items)), squeeze=False, constrained_layout=True)
     for a, it in zip(ax, items):
-        d, sat = it.rsplit(":", 1); m = measure(BASE / d, sat); S, p, ts, T = m["S"], m["p"], m["ts"], m["T"]
-        nb = 10; tb = ts[:len(ts) // nb * nb].reshape(-1, nb).mean(1)
-        Sb = np.nanmean(S[:len(ts) // nb * nb].reshape(-1, nb, len(p)), 1)
-        vv = np.nanpercentile(Sb, [5, 99]); a[0].imshow(Sb.T, aspect="auto", origin="lower", extent=[ts[0], ts[-1], p[0], p[-1]], vmin=vv[0], vmax=vv[1], cmap="gray")
-        a[0].axvline(0, color="r", lw=.5); a[0].axvline(T, color="r", lw=.5); a[0].set(title=f"{Path(d).name} {sat}", xlabel="t (orbit, header clock) [s]", ylabel="across [px]")
-        k = (tb > 1) & (tb < T - 1); prof = np.nanmedian(Sb[k], 0); a[1].plot(p, prof)
-        # cross-track centre by a Gaussian fit to the median profile
-        q = np.abs(p) < 20; i = np.nanargmax(np.where(q, prof, -np.inf))
-        r = least_squares(lambda u: u[0] * np.exp(-.5 * ((p - u[1]) / u[2]) ** 2) + u[3] - prof, [prof[i], p[i], 1.2, 0], loss="soft_l1", f_scale=max(np.nanstd(prof[np.abs(p - p[i]) > 6]), 1e-3))
-        mu, sg = r.x[1], abs(r.x[2]); noise = np.nanstd(prof[np.abs(p - mu) > 6])
-        lc = light(Sb, p, mu, sg); a[2].plot(tb, lc, lw=.6); a[2].set_ylim(np.nanpercentile(lc, 2) * 1.5 - 20, np.nanpercentile(lc, 90) * 2)
-        out = ends(tb, lc, T, sg, m["rate"])
-        for (e, _), nom in zip(out, (0.0, T)):
-            a[2].axvline(nom + e, color="r", lw=.5)
-        inj = injections(m, mu, sg, r.x[0], out)
-        print(f"{Path(d).name} {sat}: el {90 - m['z']:.0f}, range {m['rho'] / 1e6:.1f} Mm, rate {m['rate']:.1f} px/s, peak {r.x[0]:.1f} DN (noise {noise:.2f}), width {sg:.2f} px; across {mu * 1.012:+.2f}\"; "
-              f"start - SHUTOPEN {out[0][0] * 1e3:+.0f} +- {out[0][1] * 1e3:.0f} ms, stop - SHUTCLSD {out[1][0] * 1e3:+.0f} +- {out[1][1] * 1e3:.0f} ms; injected trails (error median, scatter): start {inj[0][0] * 1e3:+.0f}, {inj[0][1] * 1e3:.0f}; stop {inj[1][0] * 1e3:+.0f}, {inj[1][1] * 1e3:.0f} ms; track fit error {m['fit_err']:.3f} px; WCS rms {m['h']['ASTRRMS1'] * 3600:.2f}\"")
+        d, sat = it.rsplit(":", 1); print({k: (round(v, 3) if isinstance(v, float) else v) for k, v in analyse(BASE / d, sat, a).items()})
     fig.savefig(sys.argv[1], dpi=65)
 
 
