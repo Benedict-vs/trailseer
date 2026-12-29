@@ -381,3 +381,6 @@ before the run)
   first 2022 sample and near zero (nights disagree) in the confirmation sample. It explains most of the third exchange and of the scatter of $m$
   between nights. With it fitted, $m$ is 0.19 to 0.21 in all three samples. Two June nights used the 09 UT wind where the rule gives 10 UT;
   the verdict does not depend on it.
+- **Follow-up on the second signal (same day, exploratory; `docs/wind_sign_result/second_signal.md`).** It is what image motion gives that is larger
+  along the horizontal than along the vertical (about 1.3 times in power at 30° elevation). One number fits all three samples. The cause is open:
+  turbulence with a preferred axis, or shaking along the horizontal. Models of the wobble here have assumed equal motion in both directions.
