@@ -88,7 +88,7 @@ def unit(ra_deg: np.ndarray, dec_deg: np.ndarray) -> np.ndarray:
 def project(q: np.ndarray, trk: Track) -> tuple[np.ndarray, np.ndarray]:
     """Closest approach of sky directions q (M, 3) to the predicted track.
     Returns (t [s] at which the prediction is abreast of q, signed offset [arcsec]); positive offset = towards
-    n = u x du/dt, i.e. to the left of the motion as seen from the origin looking outward."""
+    n = u x du/dt, which on the sky, seen from the ground, lies to the RIGHT of the motion."""
     k = np.clip(np.argmax(q @ trk.u.T, axis=1), 1, len(trk.t) - 2)
     a, b = trk.u[k - 1], trk.u[k + 1]
     e = (b - a); L = np.linalg.norm(e, axis=1); e = e / L[:, None]
@@ -102,7 +102,7 @@ def project(q: np.ndarray, trk: Track) -> tuple[np.ndarray, np.ndarray]:
 
 
 def left_normal(trk: Track, t: float) -> tuple[np.ndarray, np.ndarray, float]:
-    """(along e, normal n = u x e, rate [rad/s]) of the predicted motion at time t."""
+    """(along e, normal n = u x e, rate [rad/s]) of the predicted motion at time t. Despite the function's name, n points to the right of the motion on the sky."""
     k = int(np.clip(np.searchsorted(trk.t, t), 1, len(trk.t) - 2))
     e = trk.u[k + 1] - trk.u[k - 1]; L = np.linalg.norm(e)
     e = e / L; n = np.cross(trk.u[k], e)
