@@ -393,3 +393,41 @@ prediction from its own wind with the prediction from each other night's wind.
   the download, the note before the run).
 
 The verdict is not affected by any of this: it is fixed by the rule and the 2000 registered swaps.
+
+## Independent review (2026-12-29, 15:58 UT; post hoc, no weight in the verdict)
+A reviewer with fresh context (an AI process on a clean clone, without the project's working notes) examined the test. Its report is
+`docs/wind_sign_result/review.md`; our check of it, with three corrections to it, is `docs/wind_sign_result/review_check.md`. Nothing above is
+edited, and the frozen analysis and the verdict stay as they are. This replaces "The result has not yet been reviewed by anyone independent".
+
+**Outcome.** The verdict is right under the registered rule. The reviewer found no error in sign, geometry or code. It puts the evidence for a link
+to the nights' own winds at about 2.5 to 3 standard deviations: if each night's signal had a random sign, the registered rule would say "confirmed"
+in 7 to 8% of cases, and as few as 3 exchanges would reach $G$ in 2 to 2.5%.
+
+**A second signal, not known before.** The new sample also contains a quarter-period link that does not follow the night's wind. It is described by
+one vector along the image $x$ axis (sky east-west) and improves the fit more than the nights' own winds do: gain 453 for the vector alone, 204 for
+the wind alone, 718 for both. Its cause is unknown. Anisotropic telescope shake fits worse, and ERA5 winds at 10 to 19 km do not explain it. It is
+above 2 standard deviations on four of the eight nights. In the first 2022 sample it is a quarter as large and rests on one night; in the
+confirmation sample it is zero when pooled, with nights that disagree. With the vector fitted alongside, $m$ = +0.187 ± 0.034 at 4 km.
+
+**Corrections to the sections above**
+1. **"Therefore come from the same wind-carried air"** (What the result shows) is too strong. A quarter-period link alone is no proof of wind-carried
+   air, because the second signal has one too. The part that follows the nights' winds is most simply explained by wind-carried air; this is not proven.
+2. **"Does not show"** must also list the second signal, which is not explained.
+3. **Why the third exchange reaches $G$** (left open above). Mainly because the winds it gives to 06-10, 10-09 and 12-22 have a westward part, along
+   the second signal: without that signal the exchange falls from 205 to 142, and the true winds rise from 204 to 268. One pass on 04-24 adds 228 to
+   its numerator of 1161. The candidate named above, weaker predicted power, is a minor part.
+4. **Why $m$ differs between nights** (item 3 above). Mostly the same signal: it does not scale with the prediction, so it changes the ratio most
+   where the prediction is small. With it fitted, one $m$ of 0.19 is compatible with all nights (chi-squared 10.1 for 7; 22.7 without it). Why $m$ is
+   about 0.2 and not 1 stays open.
+5. **"About 3.5" and "about 3.0" standard deviations** for the counts of exchanges: the exchanges are not independent trials. Read 2.5 to 3.
+6. **10-09 "contradicts the 10 km wind"** (item 4 above) is weak evidence: 16 passes.
+7. **The wind hour of 06-10 and 06-17** (found in our check, not by the reviewer). The registered rule, the full hour nearest the median pass time,
+   gives 10 UT. The median is stored as 09:59:59.999987, and the script kept only the hour, so 09 UT was used. The table of hours in the
+   registration has the same error, so the run did what the table says. With the mean of the 09 and 11 UT profiles for both nights, $m$ = +0.155,
+   $G$ = 182.8 and 5 of the 14,833 exchanges (0.03%) reach $G$; the verdict would be the same.
+
+**Follow-up on the second signal (2026-12-29, 16:08 UT; exploratory).** `docs/wind_sign_result/second_signal.md`. The vector along the image $x$ axis is
+the wrong description. Image motion that is larger along the horizontal than along the vertical fits better and has the same sign in all three
+samples (gains 669, 204 and 90), including the confirmation sample, where the vector was zero when pooled. Its size differs by a factor of two between
+samples, and between nights. The cause of the unequal motion is open. The
+wind-following part stays ($m$ = 0.17 to 0.21), its evidence does not get stronger, and the verdict is unchanged.

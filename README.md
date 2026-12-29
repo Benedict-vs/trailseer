@@ -76,10 +76,12 @@ calibrated on one quadrant, then followed through every quadrant the streak cros
   wind-carried air predicts; with the winds of other nights the signal vanishes (0 of 200 swaps). Its size is a fifth to a
   third of the prediction. A test on eight unseen nights was pre-registered on 25 December 2026, before any of their images
   was requested ([`docs/prereg_wind_sign.md`](docs/prereg_wind_sign.md)). **Result (29 December 2026): confirmed by the
-  pre-registered rule; not yet reviewed independently.** On 394 streak sections from the 8 unseen nights the measured
+  pre-registered rule.** A later review puts the strength at about 2.5 to 3 standard deviations. On 394 streak sections from the 8 unseen nights the measured
   signal is +0.163 ± 0.060 of the prediction, and none of 2000 swaps of the nights' wind profiles reaches the true value
-  (counted afterwards: of all 14,833 possible swaps three do, the best with a larger gain than the true winds; why is not
-  yet examined).
+  (counted afterwards: of all 14,833 possible swaps three do, the best with a larger gain than the true winds).
+  An independent review found no error, but also a second, stronger quarter-period signal that does not follow the wind, so a
+  quarter-period link alone is no proof of wind-carried air. It fits image motion that is larger along the horizontal than along the
+  vertical (exploratory); the cause is open ([`docs/wind_sign_result/second_signal.md`](docs/wind_sign_result/second_signal.md)).
   Two further runs that guard against numerical noise of the streak fit agree. The signal is a sixth of what a single
   frozen layer would give, and the test says nothing about whether the satellite's speed sets the spectrum.
 - **The ZTF pilot is frozen** (December 2026): [`docs/ztf_record.md`](docs/ztf_record.md) lists every test, its
