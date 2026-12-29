@@ -394,3 +394,10 @@ before the run)
 - **The telescope oscillates at about 4 Hz for 2 to 3 s after the shutter opens** (post hoc): the Starlink wobble has 1.29 dex more power at 2.5 to 6 Hz in the first 0.8 s, and no excess from 5 to 75 Hz.
 - Fault found: `kinematics.altaz_track` gives directions wrong by 30 to 130″. Rates and footprint velocities change by less than
   0.1% (15 passes checked), so the results in this record stand; statements about streak-to-prediction offsets do not.
+
+## Added 2026-12-29: wobble from image to image and from night to night (`docs/wobble_nights.md`; exploratory)
+- 1483 sections, 35 nights of 2022. The waveform does not repeat. The spectrum keeps its shape at 15-75 Hz (8% between nights). The strength differs by typically a factor of 1.2 within a streak, 1.6 between streaks of the same hour, 2.1 between nights.
+- Power rises with the header's SEEING also on the eight nights of the wind test, which had not been looked at for this (slope +1.21 +- 0.17 within, +1.16 +- 0.36 between nights).
+- The horizontal excess partly follows the night's wobble power (0.04% of random deals do as well), not the wind, and is not stronger just after the shutter opened. This fits air better than shaking by wind or shutter; dome air stays possible.
+- The excess is not seen in the strength of the wobble alone. That test is undecided, on the edge of contradiction, because the direction of a streak and its speed are tied together by the orbit.
+- The telescope's 4 Hz oscillation after the shutter opens leaks into the 10 Hz bin of 0.2 s spectra for the first 4 to 5 s.

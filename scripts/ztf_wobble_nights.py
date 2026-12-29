@@ -48,7 +48,11 @@ class Mixed:
 
 def boot_coef(M: Mixed, T: list, n: int, rng) -> np.ndarray:
     """Night bootstrap of the coefficients at fixed scatters."""
-    return np.array([M.solve(T, np.bincount(rng.integers(0, len(T), len(T)), minlength=len(T)).astype(float))[0] for _ in range(n)])
+    out = []
+    while len(out) < n:
+        try: out.append(M.solve(T, np.bincount(rng.integers(0, len(T), len(T)), minlength=len(T)).astype(float))[0])
+        except np.linalg.LinAlgError: pass                                                              # a draw without any night of one sample
+    return np.array(out)
 
 
 def load(path: str):
@@ -255,6 +259,9 @@ def follows(T, d, nb, rng):
         o = []
         for v in (0, 1): d1 = dict(d); d1["A_mid"] = d["A_mid"] - v * Zp; kk = k & ok; s = sub(d1, kk); M = Mixed(s["A_mid"], X[kk], s["night"], s["pid"], s["e_mid"] ** 2, True); th, cc, _, Tm = M.fit(); B = boot_coef(M, Tm, 1000, rng).std(0); o.append((f"size {v}: airmass {cc[0]:+.2f}+-{B[0]:.2f}, rate {cc[1]:+.2f}+-{B[1]:.2f}", M.solve(Tm)[2]))
         print(f"   {g:5s} {o[0][0]} | {o[1][0]} | -2 ln L, size 1 minus size 0: {o[1][1] - o[0][1]:+.1f}")
+    print("== one coefficient for all samples, airmass and rate exponents free in each sample (asked for by the reviewer)"); G3 = [np.where(d["tag"] == t, v, 0.) for t in LAB for v in (d["lX"], d["lr"])]; n3 = [f"{v} {t}" for t in LAB for v in ("airmass", "rate")]
+    for nm, z in (("one size per sample", Z), ("size follows the night's power", Zp)):
+        cc, _, M, Tm = reg(d, np.ones(len(ok), bool), G3 + [z], n3 + ["expected"], nb, rng, nm); print(f"      model error of the last coefficient {np.sqrt(np.linalg.inv(M.solve(Tm)[1])[-1, -1]):.2f}")
     print("== control axes north-south/east-west: is it the pixel grid? Streaks within 15 degrees of a pixel axis left out"); a = np.array([abs(((x["angle"] + 45) % 90) - 45) for x in T]); ang = np.array([x["angle"] for x in T]); al = np.ones(len(ok), bool)
     for b in ("lo", "mid", "hi"):
         d0 = dict(d); d0["e_mid"] = d["e_" + b]; g0 = [d["lX"], d["lr"]]; x, r = g0
