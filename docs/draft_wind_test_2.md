@@ -1,6 +1,6 @@
 # DRAFT: second wind test, on new nights with varied winds
 
-**Status: draft of 2026-12-29, 19:51 UT. Not registered. No image of the planned nights has been requested.** ZTF's exposure log was queried for the dates of 2021 to 2023 (times, fields and exposure times; no images). Points still open are marked OPEN.
+**Status: draft of 2026-12-29, 22:41 UT. Not registered. No image of the planned nights has been requested.** ZTF's exposure log was queried for the dates of 2021 to 2023 (times, fields and exposure times; no images). Points still open are marked OPEN.
 It becomes a registration only through a later commit that says so, after the project owner has approved it. Two reviewers with fresh context have read earlier versions; their findings are worked in.
 
 ## Why a second test
@@ -18,29 +18,31 @@ This test fits both signals together, uses more nights and chooses them so that 
 Neither tests whether the satellite's sweep speed sets the spectrum, and neither says what causes the horizontal term.
 
 ## What the seen nights show (exploratory)
-The 28 nights seen so far that have at least 6 sections (969 sections: first test, first 2022 sample, confirmation sample), with the statistic below (`scripts/ztf_wind_test_2_seen.py`). The statistic was chosen on
+The 28 nights seen so far that have at least 6 sections (1000 sections: first test and confirmation sample with the new streak fit, first 2022 sample with the old one), with the statistic below (`scripts/ztf_wind_test_2_seen.py`). The statistic was chosen on
 these nights, so its numbers there are not evidence of the same rank as a test. m is the measured signal divided by the predicted one; G is how much the prediction improves the fit (chi-squared gain, with the sign of m).
 
 | Layer whose wind is used | m | Gain G | Nights with m > 0 |
 |---|---|---|---|
-| 2 km | 0.09 | 212 | 24 of 28 |
-| 4 km (first test) | 0.21 | 405 | 24 |
-| 6 km | 0.32 | 545 | 25 |
-| 8 km | 0.38 | 559 | 26 |
-| 10 km | 0.46 | 544 | 27 |
-| 14 km | 0.78 | 370 | 23 |
-| **mean of 6, 8 and 10 km (chosen)** | **0.40 +- 0.04** | **581** | **27** |
+| 2 km | 0.09 | 224 | 24 of 28 |
+| 4 km (first test) | 0.21 | 443 | 26 |
+| 6 km | 0.32 | 573 | 25 |
+| 8 km | 0.38 | 586 | 26 |
+| 10 km | 0.46 | 571 | 27 |
+| 14 km | 0.79 | 396 | 23 |
+| **mean of 6, 8 and 10 km (chosen)** | **0.40 +- 0.04** | **610** | **26** |
 
 - For the chosen layers none of 1,000,000 random permutations of the nights' winds reaches G.
-- The three samples agree: m = 0.39, 0.39 and 0.43 for the chosen layers.
+- The three samples agree: m = 0.39, 0.39 and 0.44 for the chosen layers.
 - The choice of layers matters little: chosen on a random half of the nights, m falls by about 5% on the other half (calculated for an earlier version of the statistic).
-- Winds at 6 to 10 km fit better than those at 4 km or 14 km (G at 10 km above G at 4 km in 99% of night bootstraps). This is new and is a secondary question below.
+- Winds at 6 to 10 km fit better than those at 4 km or 14 km (G at 10 km above G at 4 km in 98% of night bootstraps). This is new and is a secondary question below.
 
 ## Analysis (to be fixed)
 1. Quadrant analysis, brightness series, star control, cuts and cross-spectrum as in the first test (`scripts/ztf_wind_sign_test.py`, steps 1 to 3).
-   **Streak fit: the frozen one** (`streak.py`). The repaired fit missed three of its eight validation criteria on 29 December; a later improved fit could only be an additional analysis without weight.
-   The last step of the frozen fit has no unique result, so the **two guard runs** of the first test are repeated (images changed by 10^-9 of a count, `scripts/ztf_wind_sign_realisation.py`).
-   Known limit: where stars pull the fitted line off the streak the fit loses part of the motion (in one of 59 test sections it returned 79% of it at 45 to 90 Hz). This can make m slightly too small. It does not know the wind.
+   **Streak fit: the new one with own bins** (`src/trailseer/streakfit.py`), put into the chain by `scripts/ztf_wind_sign_ownbins.py`. The project owner chose it on 29 December. It passed its second validation (`docs/spec_own_bins_validation.md`), has
+   4 to 11% less noise than the frozen fit, and gives one answer on every machine. The guard runs of the first test are therefore not needed.
+   On both seen samples it gives the same wind signal as the frozen fit: with the statistic below m = 0.387 against 0.390 (first test's nights) and 0.442 against 0.433 (confirmation sample).
+   **Outlier rule: kept.** Positions farther than 5 robust standard deviations from a running median over 31 bins are replaced by it. This removes stars, and with them some real fast motion. See "Outlier rule" below.
+   **OPEN: the frozen fit as a second analysis.** Proposal: one run on the same images in a folder of its own, after the verdict is on record, without weight in it. It would show whether the result depends on the fit; about 420 core hours.
 2. **All quadrants of a pass**, as in the first test. Sections of one pass are not independent; the permutations exchange whole nights, so p does not assume that they are.
 3. Prediction p: mean of the predictions for frozen layers at 6, 8 and 10 km above the telescope, each scaled to the section's own brightness power at 15 to 45 Hz; outer scale 8 m. **Two ERA5 profiles per
    night**, at the full hours nearest the median times of its evening and of its morning candidates (before and after 08 UT); they are exchanged together, as one pair per night. A night with only one group
@@ -69,7 +71,6 @@ these nights, so its numbers there are not evidence of the same rank as a test. 
 - Between the two: undecided.
 - **Void** (both claims): fewer than 12 nights with at least 6 sections, fewer than 250 sections, median |cos| between orbit and streak below 0.99, or the 81-82 Hz check with the wrong sign by 2 SD or more.
 - An 81-82 Hz check with fewer than 20 usable sections cannot be tested and does not void the test.
-- The verdict of each claim is that of run 0. If a guard run gives another verdict, the result is **"not stable"**: it depends on the numerical noise of the fit. A void run 0 stays void.
 
 **Second claim** (its own rule, no weight in the first)
 - Size of the horizontal term per night, next to the own wind with the common m of the primary fit; one-sided sign test over the nights, for more motion along the horizontal.
@@ -137,7 +138,23 @@ sections per night was taken from the seen nights and not from the planned ones.
   random order with a fixed seed, committed with the list, so that the stop does not favour the evening.
 - From the first test: 43% of the candidates gave a usable pass, and finding the streak and failed candidates cost about 65 MB per candidate. At 0.7 MB/s A takes about 53 hours and B about 50.
 - One IRSA stream through `scripts/fetch_supervised.py`, not at the same time as another download.
-- The frozen fit takes about 9 minutes per quadrant on the loaded server. About 1400 quadrants and three runs are about 630 core hours, 15 hours on 42 cores. The images take about 80 GB and the two changed copies about 210 GB; 5.2 TB are free.
+- With the new fit the first test's 599 quadrants took 40 minutes on 28 cores. About 1400 quadrants take 1.5 to 3 hours, depending on the load of the server. The images take about 80 GB; 5.2 TB are free.
+
+## Outlier rule
+Exploratory check on 396 seen sections of 20 nights (`scripts/ztf_outlier_rule.py`), with the new fit and the statistic of this test:
+
+| Positions replaced by the running median | Share (median) | m | m relative to the rule | G |
+|---|---|---|---|---|
+| **beyond the limit (the rule as it is)** | 0.43% | 0.389 +- 0.047 | 1 | 272 |
+| beyond the limit and badly fitted | 0.26% | 0.404 +- 0.049 | 1.04 +- 0.02 | 272 |
+| badly fitted, no limit | 0.47% | 0.404 +- 0.050 | 1.04 +- 0.03 | 274 |
+| none | 0 | 0.443 +- 0.064 | 1.14 +- 0.10 | 194 |
+
+- The rule makes m about 4% too small, a third of its error. It changes neither G nor p, and it does not know the wind, so it cannot make a false "confirmed".
+- Without any rule the stars stay in and G falls by almost a third.
+- The two gentler versions gain nothing for this test and would need a validation of their own. **So the rule stays.** For statements about the size of m, or about fast wobble above 45 Hz, the loss has to be allowed for: in single sections it reaches 5% of the
+  response at 15 to 45 Hz and 14% at 45 to 90 Hz (`docs/spec_own_bins_validation.md`).
+- Logs: `docs/wind_test_2/`.
 
 ## Two satellites in one exposure
 It was considered to prefer exposures with two satellites, to test for shaking along the horizontal. That needs both streaks to begin or end inside an image, so that their clocks can be aligned to milliseconds.
@@ -147,8 +164,8 @@ None of the 12 pairs seen so far is known to have both. This test therefore does
 Done:
 - Pool checked against the lists of all files ever fetched on every machine, for 2022 and 2023.
 - Orbit elements of 2022, exposure log of 2021 to 2023, ERA5 profiles (`scripts/fetch_era5_public.py`), candidate list of A.
-- Test script `scripts/ztf_wind_test_2.py`, rehearsed from the images to the verdict on two seen samples. Its sections are identical to those of the first test's chain, and its statistic agrees with an independent least-squares calculation.
-  Confirmation sample (12 nights, 183 sections): m = +0.43 +- 0.07, p = 0.0001. First test's nights (8 nights, 394 sections): m = +0.39 +- 0.07, p = 0.0002. Both samples helped to shape the statistic.
+- Test script `scripts/ztf_wind_test_2.py`, rehearsed from the images to the verdict on two seen samples. With the frozen fit its sections are identical to those of the first test's chain, and its statistic agrees with an independent least-squares calculation.
+  With the new fit: confirmation sample (12 nights, 193 sections) m = +0.44 +- 0.08, p = 0.0001; first test's nights (8 nights, 415 sections) m = +0.39 +- 0.06, p = 0.0003. Both samples helped to shape the statistic.
 - Fault tests: missing values, a missing wind profile, an incomplete download, a lost candidate, a second run.
 
 Left:
