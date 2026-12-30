@@ -3,6 +3,7 @@
 
   1. sections: v2 quadrant analysis, brightness series, star control, cuts and cross-spectrum as in the first test (functions of
      ztf_wind_sign_test.py), with the own-bins streak fit in place of the frozen one (ztf_wind_sign_ownbins.py). Written to data/ztf/wind2_sections_<tag>.pkl. No wind enters.
+     Left out: streaks outside the range the new fit is validated for (function in_range).
   2. test: q (imaginary part of <W* F> in time order, 15-70 Hz) = m p + a_n c, with p the mean of the predictions for frozen layers at 6, 8 and
      10 km (two ERA5 profiles per night: evening and morning candidates, split at 08 UT), c the horizontal term (ztf_image_motion_axis.py) with a free
      size a_n on every night n. G = signed chi^2 gain of p after c is projected out night by night.
@@ -65,6 +66,20 @@ def profile(key: str) -> dict:
 
 
 # ---------------------------------------------------------------- step 1
+MIN_PEAK, MIN_LIT_SHARE = 24.0, 0.9                                                                    # range of docs/spec_own_bins_validation.md; seen sections: at least 26.9 and 0.99
+
+
+def light(r: dict) -> tuple[float, float]:
+    """Median fitted peak in the analysed stretch, in units of the sky's expected pixel noise, and the share of its bins with more than 5% of the median light."""
+    from astropy.io import fits
+    d = ROOT / r["dir"]; m = pickle.load(open(d / f"framespectrum_v2_{r['name']}.pkl", "rb")).meta; h = fits.getheader(d / r["sci"]); g, rn = float(h.get("GAIN", 6.0)), float(h.get("READNOI", 8.7))
+    a = m["amp"] if m["s_window"] is None else m["amp"][(m["s_bins"] >= m["s_window"][0]) & (m["s_bins"] < m["s_window"][1])]; med = float(np.median(a))
+    return med / np.sqrt(max(float(np.median(fits.getdata(d / r["sci"]))), 0.0) / g + (rn / g) ** 2), float(np.mean(a > 0.05 * med)) if med > 0 else 0.0
+
+
+def in_range(l: tuple[float, float]) -> bool: return l[0] >= MIN_PEAK and l[1] >= MIN_LIT_SHARE            # very faint, flashing or mostly dark streaks: False
+
+
 def unfinished(tag: str) -> set[str]:
     """Nights with candidates that are neither in the pass table nor finished in the fetch log (dropped, skipped and lost candidates have their line there)."""
     done = FS.completed(D / f"fetch_{tag}.log", D / f"manifest_{tag}.csv"); return {r["filefracday"][:8] for r in csv.DictReader(open(D / SAMPLES[tag]["cand"])) if f"{r['filefracday']}_{r['name']}" not in done}
@@ -82,14 +97,17 @@ def sections(tag: str, workers: int, partial: bool) -> None:
     Q = {(q["pass_id"], q["ccd"], q["qid"]): q for q in csv.DictReader(open(qcsv))}; M = {(r["pass_id"], r["ccd"], r["qid"]): r for r in rows}
     if gone := [k for k in M if k not in Q]: sys.exit(f"{len(gone)} rows of the pass table are missing in {qcsv.name}, first {gone[0]}: the quadrant table is older than the pass table")
     use = [(M[k], float(Q[k]["jd_mid"])) for k in M if Q[k]["usable"] == "True" and not Q[k]["error"]]
+    with ProcessPoolExecutor(workers) as ex: L = list(ex.map(light, [r for r, _ in use], chunksize=8))
+    n_use = len(use); use = [u for u, l in zip(use, L) if in_range(l)]
+    print(f"usable quadrants {n_use}; left out as outside the fit's validated range (peak below {MIN_PEAK:.0f} times the noise, or more than {1 - MIN_LIT_SHARE:.0%} dark bins): {n_use - len(use)}")
     with ProcessPoolExecutor(workers) as ex: T = list(ex.map(W1.section, use, chunksize=2))
     b = (WC.G5 >= F[0]) & (WC.G5 <= F[-1]); b15 = (WC.G5 >= 15) & (WC.G5 <= 45); out = []
     for t, (r, jd) in zip(T, use):
         if t["error"]: continue
         out.append(dict(key=t["key"], jd=jd, t0=min(float(r["t_in_s"]), float(r["t_out_s"])) + OPENING, q=t["Sim"][b], w=(2 * t["K"] / (t["Py"] * t["Px"]))[b], re=t["Sre"][b], F15=t["F15"], g=t["g"],
                         cosb=t["cosb"], rate=t["rate"], angle=t["angle"], line_net=t["line_net"], logP=float(np.log10(np.nanmean(t["Py"][b15])))))
-    pickle.dump(dict(tag=tag, T=out, n_rows=len(rows), n_use=len(use), lost=dict(Counter((t["stage"], t["error"].split(":")[0]) for t in T if t["error"]))), open(out_file, "wb"))
-    print(f"sections written: {len(out)} of {len(use)} usable quadrants, {len(rows)} in the pass table")
+    pickle.dump(dict(tag=tag, T=out, n_rows=len(rows), n_use=n_use, n_out_of_range=n_use - len(use), lost=dict(Counter((t["stage"], t["error"].split(":")[0]) for t in T if t["error"]))), open(out_file, "wb"))
+    print(f"sections written: {len(out)} of {n_use} usable quadrants, {len(rows)} in the pass table")
 
 
 def from_first(tag: str, path: str, power: str) -> dict:
