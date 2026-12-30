@@ -220,3 +220,73 @@ used the fit in a way the validation had not covered.
 
 **Change:** `streakfit.extract` now finds the lit part from the first pass (`quality.lit_window`, as the validation did) and fits that
 part with a margin of 60 px. `fit_bins`, which was validated, is unchanged. The rerun is repeated in new folders; both are reported.
+
+### Result of the repeated rerun (2026-12-30; exploratory, no weight in the registered verdict; logs `ownbins_rerun/new_lit.log`, `conf_lit.log`)
+**The result is the same, and no quadrant stops in the fit any more.** These numbers replace the ones above as the fit's result; the first ones stay for the record. The comparison section by section with the frozen fit
+(common sections, white level, quadrants gained and lost) was made for the first rerun only.
+
+| | Wind-sign nights: repeated | first rerun | Confirmation sample: repeated | first rerun |
+|---|---|---|---|---|
+| Usable quadrants | 590 of 599 | 589 | 316 of 322 | 311 |
+| Stopped in the fit | 0 | 1 | 0 | 2 |
+| Sections analysed | 417 | 415 | 204 | 201 |
+| m at 4 km | +0.165 +- 0.056 | +0.166 +- 0.056 | +0.195 +- 0.049 | +0.196 +- 0.049 |
+| G at 4 km | +220 | +220 | +133 | +134 |
+| Random night swaps reaching G | 0 of 2000 | 0 of 2000 | 0 of 2000 | 0 of 2000 |
+| All 14,833 exchanges reaching G | 2 | 2 | - | - |
+| Nights with the predicted sign | 8 of 8 | 8 of 8 | 12 of 15 | 12 of 15 |
+| m at 10 km | +0.401 +- 0.139 | +0.402 +- 0.139 | +0.355 +- 0.087 | +0.355 +- 0.087 |
+| Second signal V_up - V_right [1e-5 arcsec^2/Hz] | -5.9 +- 0.5 | -5.9 +- 0.5 | -3.0 +- 0.7 | -3.0 +- 0.8 |
+| m with the second signal fitted alongside | +0.185 +- 0.028 | +0.186 +- 0.028 | +0.208 +- 0.037 | +0.209 +- 0.039 |
+
+All sections of the first rerun are in the second; in 383 of 415 and 169 of 201 the measured cross-spectrum is identical; in each of the others at most 97% of the line is lit (median 72% and 78%).
+The scripts' line "VERDICT (pre-registered test)" does not apply here either.
+
+## Independent review and corrections (2026-12-29)
+A reviewer with fresh context (`docs/own_bins_validation/REVIEW.md`, unedited except for the line about the reviewer) found no error that changes a result, reproduced the numbers with own code and recommends
+the fit "for new analyses of streaks like the validated ones", with limits this text had left out. The criteria and their outcome stand. Added or corrected:
+
+**Limits of the recommendation**
+- **Brightness.** The validated sections have a peak of 24 to 565 times the pixel noise. On a simulated straight streak at 5 times the noise the own-bins fit scatters
+  8.7 +- 1.2% more than the frozen fit, at 10 times equally (0.99 +- 0.02). Below 24 it is not validated, below about 10 it should not be used without a test. Cause not examined.
+  All sections of the wind-sign rerun lie inside the range (faintest 27 on the wind-sign nights, 28 in the confirmation sample).
+- **Deep, short dips in brightness.** Bins below 5% of the median light are dropped. On a simulated streak with dips to 3% the frozen fit still places them, with an error
+  of 0.28 px rms. Tumbling or flashing satellites are not covered.
+- **Bright stars.** Wrong centres under stars are returned as valid, as by the frozen fit. On 59,820 bins of the 19 old sections 573 are wrong by more than 0.5 px (frozen
+  fit 971), of these 159 without a high chi2 (frozen 132). A bin that ends at a limit of the stretch is wrong by more than 0.5 px in 87% of cases; such bins are now marked
+  (`info["at_limit"]`). Returning them as missing does not help (reviewer's test).
+
+**Spread behind the medians (V4).** At 15-45 Hz 26% of the 65 sections have more noise than with the frozen fit, 5 more than 1.2 times as much and the worst (n = 62, a star over
+more than a dozen bins) 2.05 times. Seven are below 0.8, some far below, because the frozen fit fails on a star there.
+
+**What single criteria show**
+- **V2** compares with the shift at the bin's own pixels, using the fit's own rule for which pixel belongs to which bin. Any reasonable fit passes (the Gaussian first pass
+  gives 1.000-1.001). It shows that profile and solver add no error; it does not test that rule, and neither does V3. Against the bin truth the same noise-free fits give
+  0.996 / 0.985 / 0.963 at 45-90 / 90-150 / 150-300 Hz.
+- **Absolute gains against the bin truth**, so far only in the log: real images 0.999 / 0.994 / 0.972 / 0.981 in the four bands (SD 0.004-0.009), simulated streaks 1.03-1.06.
+  The frozen fit gives nearly the same, except at 45 degrees above 45 Hz, where the new fit responds 1-2% more strongly in the median (2-4% in the mean);
+  which of the two is nearer the truth there is open.
+- **V3** at 45 degrees and 90-150 Hz is met by the median (+0.018), which was the criterion; the mean is +0.036 +- 0.011.
+- **V8** went from missed to met through the smooth injected profile, a change of the test and not of the fit (reason in the first round's correction).
+- **V6b** was run on the walk-through quadrant and the 19 old sections, not on fresh ones.
+
+**Wording.** "Held-out nights" means that no quadrant or pass of the second round was used before. The nights were: 3 of the 19 old sections and the first round's sections lie
+on them. The 67 sections come from seven nights, not eight. "The result does not depend on the fit" in the rerun means profile and solver: both fits share the line, the first
+pass, the pixel-to-bin rule and the outlier rule.
+
+**Rerun.** 4 (wind-sign nights) and 2 (confirmation sample) quadrants are lost at "star control", which happened in neither frozen run (4 and 3 in the repeated rerun). The three the reviewer traced say "trend not positive"; one of them was usable with the frozen fit.
+
+**Code.** The error `sig_mu` of bins solved in the last step belonged to earlier parameters; corrected. The centres of four
+sections checked are identical to the last digit, and all 13 tests pass. No spectrum uses `sig_mu`.
+
+### Second look at what changed after that review (2026-12-30)
+A further reviewer with fresh context read only the later changes (`docs/own_bins_validation/REVIEW_second_look.md`, unedited): "I found no error that changes a result." Added from it:
+- **`extract` needs a streak.** If less than about 10% of the line is lit, or nothing, `quality.lit_window` finds no edge and dark bins come back with finite centres and no error
+  (simulated lines of 1000 px with 0 to 80 px lit; right from 130 px on). A faint streak (5 times the noise) brought dark bins too. Not repaired: check the peak against the noise before
+  using `extract` on such images. The rerun is not affected, its analysed sections have peaks of at least 27 times the noise.
+- **Only the longest lit piece is fitted.** A dark gap of 60 px costs all bins on its shorter side. The wind-sign chain cuts in the same way afterwards and loses nothing by it.
+- In the faintest quarter of the validated sections (24-40 times the noise) the new fit has no less noise at 5-15 Hz (1.01).
+- V1 is also met without the exemption of bins with fewer than 10 usable pixels (mean 0.17%, worst 1.37%).
+- The mark `at_limit` does not reach the wind-sign chain: `scripts/ztf_wind_sign_ownbins.py` passes on the centres only.
+- "The validation had always given the fit the lit part" does not hold for the walk-through quadrant of V6b, which was fitted on its whole line.
+- Log of the check that the centres are unchanged: `docs/own_bins_validation/centres_after_correction.log`.
