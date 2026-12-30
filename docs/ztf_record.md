@@ -404,6 +404,6 @@ before the run)
 
 ## Added 2026-12-30: the own-bins streak fit (`docs/spec_own_bins_validation.md`)
 - A second streak fit (`streakfit.py`, mode "hard") passed a validation with criteria fixed beforehand on 65 unused sections, after a first round on 59 sections had failed.
-  Noise 4-11% below the frozen fit (median; more in a quarter of the sections), same response, 22 s instead of about 10 minutes per section on compgpu10, same result on two machines.
+  Noise 4-11% below the frozen fit (median; more in a quarter of the sections), response within 0.5% of it (simulated streaks at 45 degrees above 45 Hz: 1-2% higher), 22 s instead of about 10 minutes per section on compgpu10, same result on two machines.
 - Recommended for new analyses of streaks with a peak of at least 24 times the pixel noise and steady brightness. All results in this record used the frozen fit and are unchanged.
 - Exploratory rerun of the wind-sign data: m +0.165 +- 0.056 (registered +0.163 +- 0.060); the second signal is the same too. Same images, so no independent confirmation.

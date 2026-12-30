@@ -422,7 +422,9 @@ LIT_MARGIN = 60.0            # px: bins kept beyond each end of the lit part, as
 def extract(img: np.ndarray, mask: np.ndarray, *, mode: str = "area", gain: float = 6.0, read_noise_e: float = 8.7):
     """Counterpart of `streak.extract`: the same line (mask geometry, refined), then the fit of this module on the lit part of
     the line (longest run with streak light in the first pass, `quality.lit_window`) and LIT_MARGIN px on either side. The
-    fit compares bins with the median bin, so it needs most of its bins to hold the streak."""
+    fit compares bins with the median bin, so it needs most of its bins to hold the streak.
+    Two limits: a line with less than about 10% of its length lit, or a peak below about 10 times the pixel noise, can return
+    dark bins as finite centres; and a dark gap costs everything on its shorter side, because only the longest run is kept."""
     from . import quality
     geom = streak.refine_geometry(img, streak.geometry_from_mask(mask), gain=gain, read_noise_e=read_noise_e)
     first = streak.fit_bins_gaussian(img, geom, gain=gain, read_noise_e=read_noise_e); win = quality.lit_window(first.s, first.amp)
