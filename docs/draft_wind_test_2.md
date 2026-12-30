@@ -42,6 +42,8 @@ these nights, so its numbers there are not evidence of the same rank as a test. 
    4 to 11% less noise than the frozen fit, and gives one answer on every machine. The guard runs of the first test are therefore not needed.
    On both seen samples it gives the same wind signal as the frozen fit: with the statistic below m = 0.386 against 0.390 (first test's nights) and 0.438 against 0.433 (confirmation sample).
    **Outlier rule: kept.** Positions farther than 5 robust standard deviations from a running median over 31 bins are replaced by it. This removes stars, and with them some real fast motion. See "Outlier rule" below.
+   **Streaks outside the range the new fit is validated for are left out:** median fitted peak below 24 times the sky's expected pixel noise, or more than 10% of the bins with less than 5% of the median light. This covers very faint, flashing and
+   mostly dark streaks. See "Range of the new fit" below.
    **OPEN: the frozen fit as a second analysis.** Proposal: one run on the same images in a folder of its own, after the verdict is on record, without weight in it. It would show whether the result depends on the fit; about 420 core hours.
 2. **All quadrants of a pass**, as in the first test. Sections of one pass are not independent; the permutations exchange whole nights, so p does not assume that they are.
 3. Prediction p: mean of the predictions for frozen layers at 6, 8 and 10 km above the telescope, each scaled to the section's own brightness power at 15 to 45 Hz; outer scale 8 m. **Two ERA5 profiles per
@@ -157,6 +159,15 @@ Exploratory check on 396 seen sections of 20 nights (`scripts/ztf_outlier_rule.p
 - The two gentler versions gain nothing for this test and would need a validation of their own. **So the rule stays.** For statements about the size of m, or about fast wobble above 45 Hz, the loss has to be allowed for: in single sections it reaches 5% of the
   response at 15 to 45 Hz and 14% at 45 to 90 Hz (`docs/spec_own_bins_validation.md`).
 - Logs: `docs/wind_test_2/`.
+
+## Range of the new fit
+The fit is validated for steady streaks with a peak of 24 to 565 times the pixel noise. It is not tested for much fainter ones, flashing satellites are not covered, and on a line with less than about 10% of its length lit it can return positions where there is no
+light (`docs/spec_own_bins_validation.md`). This could matter for the satellites of 2023, whose brightness is not known in advance. The rule in step 1 leaves such streaks out before any wind is used.
+- **On the seen samples it removes nothing:** the 621 sections have peaks of at least 26.9 times the noise and at least 99% of their bins lit. A run of the section stage on the confirmation sample gives the same 204 sections, number for number.
+  Constructed cases (20 times fainter, 15% dark bins, 92% of the line dark, no light) are left out.
+- **The download already keeps most of them away:** it only takes streaks whose median peak in the middle 1600 px is above 20 times the scatter of the sky.
+- **New satellite type:** 42 of the 993 candidates (4%, on 7 nights) are the larger satellites launched since February 2023 (names from STARLINK-30000). The others are of the types already seen. If all of the new type were lost, the test would lose about as many percent of its sections.
+- The number of streaks left out is reported.
 
 ## Two satellites in one exposure
 It was considered to prefer exposures with two satellites, to test for shaking along the horizontal. That needs both streaks to begin or end inside an image, so that their clocks can be aligned to milliseconds.
