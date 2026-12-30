@@ -1,0 +1,65 @@
+errors: []
+sections/streaks: {'A': 65, 'B 3 deg': 32, 'B 15 deg': 32, 'B 45 deg': 32}
+V1 missing bins [%]: Test A mean 0.154, largest 0.57, sections above 0.5%: 2; with bins that have fewer than 10 usable pixels: mean 0.171, largest 1.37; Test B mean 0.000; frozen A 0.007, smooth21 A 0.007
+V2/V7a noise-free, pixels' own positions: gain without the outlier rule | with it | phase without it [rad]
+   x1 5-15     1.0000±0.0000 | 0.9999±0.0001 | -0.0000±0.0000
+   x1 15-45    1.0001±0.0001 | 0.9998±0.0002 | +0.0000±0.0001
+   x1 45-90    1.0001±0.0001 | 0.9993±0.0007 | -0.0000±0.0001
+   x1 90-150   1.0006±0.0003 | 0.9987±0.0010 | +0.0003±0.0003
+   x1 150-300  1.0017±0.0006 | 0.9999±0.0006 | +0.0002±0.0003
+   x2 5-15     1.0000±0.0000 | 0.9984±0.0006 | -0.0000±0.0000
+   x2 15-45    1.0001±0.0000 | 0.9901±0.0024 | -0.0000±0.0000
+   x2 45-90    1.0001±0.0001 | 0.9684±0.0058 | +0.0000±0.0001
+   x2 90-150   1.0007±0.0003 | 0.9761±0.0058 | +0.0002±0.0001
+   x2 150-300  1.0014±0.0004 | 0.9810±0.0033 | +0.0002±0.0003
+   x4 5-15     1.0000±0.0000 | 0.9953±0.0011 | -0.0000±0.0000
+   x4 15-45    1.0000±0.0000 | 0.9760±0.0029 | -0.0000±0.0000
+   x4 45-90    1.0002±0.0000 | 0.9209±0.0097 | -0.0001±0.0001
+   x4 90-150   1.0007±0.0002 | 0.9264±0.0135 | -0.0001±0.0002
+   x4 150-300  1.0014±0.0005 | 0.9325±0.0081 | +0.0005±0.0003
+   outlier rule at x1, 5-15: costs more than 0.01 of gain in 1 of 65 sections, worst -0.016
+   outlier rule at x1, 15-45: costs more than 0.01 of gain in 10 of 65 sections, worst -0.054
+   outlier rule at x1, 45-90: costs more than 0.01 of gain in 18 of 65 sections, worst -0.142
+   outlier rule at x1, 90-150: costs more than 0.01 of gain in 16 of 65 sections, worst -0.116
+V3 gain (bin truth) of hard minus frozen on the same image; gains; V4 noise at equal response, hard/frozen and hard/smooth21
+   A         5-15    smooth21-frozen -0.0002±0.0008 noise 0.967±0.009 || hard-frozen +0.0006±0.0012 | frozen 0.998±0.004, smooth21 0.998±0.004, hard 0.999±0.004 | 0.955±0.015  0.995±0.006
+   A         15-45   smooth21-frozen +0.0000±0.0009 noise 0.942±0.008 || hard-frozen +0.0008±0.0012 | frozen 0.992±0.004, smooth21 0.994±0.005, hard 0.994±0.005 | 0.936±0.014  0.986±0.010
+   A         45-90   smooth21-frozen +0.0035±0.0028 noise 0.924±0.013 || hard-frozen +0.0047±0.0033 | frozen 0.969±0.011, smooth21 0.973±0.009, hard 0.972±0.009 | 0.910±0.012  0.990±0.007
+   A         90-150  smooth21-frozen -0.0029±0.0071 noise 0.905±0.017 || hard-frozen -0.0013±0.0054 | frozen 0.969±0.014, smooth21 0.985±0.010, hard 0.981±0.007 | 0.891±0.019  0.990±0.006
+   B 3 deg   5-15    smooth21-frozen +0.0009±0.0006 noise 0.926±0.009 || hard-frozen +0.0005±0.0007 | frozen 1.038±0.007, smooth21 1.037±0.007, hard 1.037±0.007 | 0.921±0.013  0.994±0.003
+   B 3 deg   15-45   smooth21-frozen +0.0001±0.0004 noise 0.907±0.010 || hard-frozen +0.0003±0.0005 | frozen 1.033±0.005, smooth21 1.036±0.006, hard 1.035±0.006 | 0.907±0.012  0.994±0.003
+   B 3 deg   45-90   smooth21-frozen +0.0007±0.0013 noise 0.907±0.007 || hard-frozen -0.0009±0.0019 | frozen 1.035±0.007, smooth21 1.032±0.007, hard 1.032±0.008 | 0.903±0.010  0.995±0.002
+   B 3 deg   90-150  smooth21-frozen +0.0027±0.0032 noise 0.867±0.025 || hard-frozen -0.0029±0.0058 | frozen 1.052±0.011, smooth21 1.038±0.011, hard 1.036±0.009 | 0.864±0.044  0.985±0.011
+   B 15 deg  5-15    smooth21-frozen +0.0007±0.0007 noise 0.909±0.012 || hard-frozen +0.0004±0.0007 | frozen 1.039±0.008, smooth21 1.039±0.007, hard 1.039±0.007 | 0.897±0.013  0.992±0.002
+   B 15 deg  15-45   smooth21-frozen +0.0009±0.0010 noise 0.890±0.011 || hard-frozen +0.0005±0.0008 | frozen 1.032±0.004, smooth21 1.030±0.005, hard 1.029±0.005 | 0.887±0.011  0.992±0.002
+   B 15 deg  45-90   smooth21-frozen -0.0012±0.0025 noise 0.880±0.011 || hard-frozen -0.0007±0.0032 | frozen 1.039±0.012, smooth21 1.038±0.009, hard 1.037±0.008 | 0.876±0.014  0.993±0.002
+   B 15 deg  90-150  smooth21-frozen -0.0024±0.0031 noise 0.889±0.015 || hard-frozen -0.0057±0.0031 | frozen 1.063±0.014, smooth21 1.048±0.010, hard 1.046±0.009 | 0.879±0.014  0.998±0.002
+   B 45 deg  5-15    smooth21-frozen +0.0015±0.0023 noise 0.650±0.040 || hard-frozen -0.0005±0.0023 | frozen 1.034±0.008, smooth21 1.036±0.006, hard 1.034±0.005 | 0.642±0.041  0.965±0.014
+   B 45 deg  15-45   smooth21-frozen +0.0105±0.0077 noise 0.585±0.026 || hard-frozen +0.0048±0.0044 | frozen 1.022±0.007, smooth21 1.037±0.004, hard 1.031±0.002 | 0.562±0.034  0.954±0.018
+   B 45 deg  45-90   smooth21-frozen +0.0220±0.0078 noise 0.623±0.039 || hard-frozen +0.0111±0.0073 | frozen 1.020±0.011, smooth21 1.042±0.009, hard 1.036±0.008 | 0.625±0.045  0.977±0.008
+   B 45 deg  90-150  smooth21-frozen +0.0152±0.0130 noise 0.624±0.045 || hard-frozen +0.0182±0.0140 | frozen 1.018±0.019, smooth21 1.061±0.012, hard 1.056±0.012 | 0.598±0.039  0.985±0.005
+V5 gain x2 and x4 minus x1 (bin truth), and x4 without the outlier rule (pixels' own positions)
+   5-15    x2 +0.0001±0.0018  x4 +0.0006±0.0039  | x4 without the rule 1.0044±0.0032
+   15-45   x2 -0.0027±0.0023  x4 -0.0109±0.0037  | x4 without the rule 1.0034±0.0028
+   45-90   x2 -0.0021±0.0059  x4 -0.0325±0.0086  | x4 without the rule 1.0052±0.0068
+   90-150  x2 -0.0078±0.0091  x4 -0.0236±0.0142  | x4 without the rule 0.9970±0.0063
+V6a last digit, 13 sections: smallest share within 1e-6 px 1.00000, largest change 1.8e-07 px (under stars 3.3e-08 px), same bins fitted in 13
+V7b phase on real images [rad]
+   frozen    5-15 +0.0065±0.0047 | 15-45 +0.0007±0.0045 | 45-90 +0.0138±0.0098 | 90-150 -0.0081±0.0117
+   smooth21  5-15 +0.0037±0.0037 | 15-45 +0.0053±0.0046 | 45-90 +0.0098±0.0088 | 90-150 -0.0106±0.0102
+   hard      5-15 +0.0039±0.0039 | 15-45 +0.0031±0.0052 | 45-90 +0.0140±0.0086 | 90-150 -0.0053±0.0135
+V8 pixel-grid lines of the control streak, hard/frozen: 1.011±0.019 (65 sections)
+seconds per fit: {'frozen': 583.7, 'smooth21': 161.5, 'hard': 22.3}
+
+V1: MET
+V2: MET
+V3: MET
+V4: MET
+V4b (against smooth21): MET
+V5: MET
+V6a: MET
+V7: MET
+V8: MET
+fallback smooth21 within V3 and V4 itself: MET
+(V6b, laptop against server, is run separately)
+report : 2 s

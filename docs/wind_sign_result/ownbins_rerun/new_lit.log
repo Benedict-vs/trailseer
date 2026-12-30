@@ -1,0 +1,17 @@
+EXPLORATORY rerun with the own-bins streak fit: no weight in the registered verdict
+WIND-SIGN TEST, sample 'new'; layer 4 km above the telescope, star cut 2.65e-06 /Hz, 2000 night swaps
+quadrants in the manifest 599 (174 passes); usable in the v2 analysis 590
+   dropped at 'cuts':  141  star term above the cut
+   dropped at 'cuts':   28  no positive net brightness power at 15-45 Hz
+   dropped at 'star control':    4  ValueError
+sections analysed: 417 from 133 passes on 8 nights: 20220424 14, 20220509 12, 20220610 100, 20220617 48, 20220921 59, 20221006 33, 20221009 50, 20221222 101
+check 0, counts: 417 sections (at least 150), 8 nights (at least 6) -> ok
+check 1, direction of motion from the orbit against the streak: |cos| median 1.0000 (at least 0.99), 1st percentile 0.9997; predicted / measured rate median 0.996 -> ok
+check 2, 81-82 Hz quadrature term, north-south minus east-west motion, neighbouring bins subtracted: 2.67e-05 ± 3.3e-06 arcsec^2/Hz (+8.0 SD; void if -2 SD or lower; 289 sections); without the subtraction 2.85e-05 ± 3.6e-06 -> ok
+ERA5 profile per night (date_hour UT): 20220424: 20220424_12, 20220509: 20220509_11, 20220610: 20220610_09, 20220617: 20220617_09, 20220921: 20220921_12, 20221006: 20221006_12, 20221009: 20221009_12, 20221222: 20221222_02
+layer 4 km (the test): m = measured / predicted = +0.165 ± 0.056 (night bootstrap); G = +220.0; night swaps: -111.4 ± 136.1, highest +192.9; 0 of 2000 reach G (0.00%); nights with the predicted sign 8 of 8
+layer 10 km (comparison): m = measured / predicted = +0.401 ± 0.139 (night bootstrap); G = +281.6; night swaps: -157.5 ± 165.3, highest +138.9; 0 of 500 reach G (0.00%); nights with the predicted sign 6 of 8
+night by night, m at the test height: 20220424 +0.18, 20220509 +0.10, 20220610 +0.58, 20220617 +0.08, 20220921 +0.08, 20221006 +0.06, 20221009 +1.15, 20221222 +0.18
+in-phase term (no weight in the verdict): mean section z +0.47, SD 1.89
+
+VERDICT (pre-registered test): CONFIRMED   [confirmed: m > 0 and at most 1% of swaps reach G; not confirmed: more than 5%]
