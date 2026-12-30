@@ -84,6 +84,9 @@ calibrated on one quadrant, then followed through every quadrant the streak cros
   vertical (exploratory); the cause is open ([`docs/wind_sign_result/second_signal.md`](docs/wind_sign_result/second_signal.md)).
   Two further runs that guard against numerical noise of the streak fit agree. The signal is a sixth of what a single
   frozen layer would give, and the test says nothing about whether the satellite's speed sets the spectrum.
+- **A faster streak fit for new analyses** (December 2026): validated on unused sections with rules fixed in advance, with 4–11% less noise
+  than the frozen fit in the median and one answer on different machines ([`docs/spec_own_bins_validation.md`](docs/spec_own_bins_validation.md), with its limits).
+  Rerunning the wind-sign data with it gives the same result (exploratory).
 - **The ZTF pilot is frozen** (December 2026): [`docs/ztf_record.md`](docs/ztf_record.md) lists every test, its
   pre-registration status and result, the post-hoc findings, and what the data do and do not establish. ZTF cannot
   deliver a C_n²(h) profile (one usable half-decade in frequency, no choice of passes).
