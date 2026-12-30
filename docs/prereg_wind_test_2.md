@@ -1,7 +1,8 @@
-# DRAFT: second wind test, on new nights with varied winds
+# Second wind test, on new nights with varied winds: pre-registration
 
-**Status: draft of 2026-12-30, 00:45 UT. Not registered. No image of the planned nights has been requested.** ZTF's exposure log was queried for the dates of 2021 to 2023 (times, fields and exposure times; no images). Points still open are marked OPEN.
-It becomes a registration only through a later commit that says so, after the project owner has approved it. Three reviewers with fresh context have read it at different stages, the last one with the final list and power; their findings are worked in.
+**Status: registered on 2026-12-30 by the commit that adds this file under this name, before any image of the planned nights was requested.** The project owner approved it on 2026-12-30. Only ZTF's exposure log was queried for the dates of 2021 to 2023
+(times, fields and exposure times; no images). From here on the analysis and the decision rules are fixed; anything that happens later is added at the end as a dated note.
+Three reviewers with fresh context read it at different stages, the last one with the final list and power; their findings are worked in. Earlier versions: `docs/draft_wind_test_2.md` in the history of this repository.
 
 ## Why a second test
 The first wind-sign test (`docs/prereg_wind_sign.md`) was confirmed, at about 2.5 to 3 standard deviations. Its review showed two weaknesses:
@@ -36,7 +37,7 @@ these nights, so its numbers there are not evidence of the same rank as a test. 
 - The choice of layers matters little: chosen on a random half of the nights, m falls by about 5% on the other half (calculated for an earlier version of the statistic).
 - Winds at 6 to 10 km fit better than those at 4 km or 14 km (G at 10 km above G at 4 km in 99% of night bootstraps). This is new and is a secondary question below.
 
-## Analysis (to be fixed)
+## Analysis (fixed)
 1. Quadrant analysis, brightness series, star control, cuts and cross-spectrum as in the first test (`scripts/ztf_wind_sign_test.py`, steps 1 to 3).
    **Streak fit: the new one with own bins** (`src/trailseer/streakfit.py`), put into the chain by `scripts/ztf_wind_sign_ownbins.py`. The project owner chose it on 29 December. It passed its second validation (`docs/spec_own_bins_validation.md`), has
    4 to 11% less noise than the frozen fit, and gives one answer on every machine. The guard runs of the first test are therefore not needed.
@@ -44,7 +45,8 @@ these nights, so its numbers there are not evidence of the same rank as a test. 
    **Outlier rule: kept.** Positions farther than 5 robust standard deviations from a running median over 31 bins are replaced by it. This removes stars, and with them some real fast motion. See "Outlier rule" below.
    **Streaks outside the range the new fit is validated for are left out:** median fitted peak below 24 times the sky's expected pixel noise, or more than 10% of the bins with less than 5% of the median light. This covers very faint, flashing and
    mostly dark streaks. See "Range of the new fit" below.
-   **OPEN: the frozen fit as a second analysis.** Proposal: one run on the same images in a folder of its own, after the verdict is on record, without weight in it. It would show whether the result depends on the fit; about 420 core hours.
+   **Second analysis with the frozen fit, without weight** (decided by the project owner on 2026-12-30): one run of the same two steps on the same images with `WIND2_FIT=frozen`, in a folder of its own, only after the verdict is on record here. It shows whether
+   the result depends on the fit and changes neither verdict. It takes about 420 core hours. The rule for faint and dark streaks applies to its own fitted peaks.
 2. **All quadrants of a pass**, as in the first test. Sections of one pass are not independent; the permutations exchange whole nights, so p does not assume that they are.
 3. Prediction p: mean of the predictions for frozen layers at 6, 8 and 10 km above the telescope, each scaled to the section's own brightness power at 15 to 45 Hz; outer scale 8 m. **Two ERA5 profiles per
    night**, at the full hours nearest the median times of its evening and of its morning candidates (before and after 08 UT); they are exchanged together, as one pair per night. A night with only one group
@@ -98,14 +100,14 @@ seen so far would be confirmed in 20% of cases only.
 
 ## Nights
 Chosen from the ERA5 wind at 250 hPa (about 9 km above the telescope, 08 UT) alone; the number of images and satellites only decides whether a date can be used.
-- **Rule and table:** `scripts/select_wind_nights.py` with `docs/draft_wind_test_2_winds.csv`. Two people get the same list.
+- **Rule and table:** `scripts/select_wind_nights.py` with `docs/prereg_wind_test_2_winds.csv`. Two people get the same list.
 - **Pool:** 191 dates of 2022 and 304 of 2023 with at least 12 m/s, at least 2 days from every night of which an image has ever been fetched (no night of 2023), and outside 14 October to 12 November 2022 (OneWeb and Starlink samples).
 - **Order:** first the date with the strongest wind. Then always the date that maximises s1 + 0.1 s2, with s1 <= s2 the eigenvalues of the sum over the chosen dates of (v - mean v)(v - mean v)^T, v the wind vector with
   its speed capped at 35 m/s; at least 2 days from every date chosen; ties: the earlier date.
 - **Check:** dates are checked one at a time in this order against ZTF's exposure log (`scripts/prepare_wind_test_2.py`). A date without 30 s images or with fewer than 25 candidate passes is removed, and the same step is repeated
   without it. The nights and the candidate list are committed before the first image. No night is replaced or added after that.
 
-**Result: 16 nights with 993 candidate passes**, 4 nights of 2022 and 12 of 2023, in the order of the choice (candidate passes in brackets; list: `docs/draft_wind_test_2_candidates.csv`):
+**Result: 16 nights with 993 candidate passes**, 4 nights of 2022 and 12 of 2023, in the order of the choice (candidate passes in brackets; list: `docs/prereg_wind_test_2_candidates.csv`):
 2022-02-15 (41), 2023-10-19 (100), 2023-10-10 (61), 2023-05-03 (37), 2023-12-13 (143), 2023-02-03 (35), 2022-07-18 (62), 2023-10-24 (36), 2023-03-26 (63), 2023-02-19 (54), 2023-07-22 (82), 2023-01-25 (42), 2023-11-15 (74), 2022-08-05 (42),
 2023-02-21 (48), 2022-12-24 (73).
 - 46 dates were removed on the way: 38 without a 30 s image and 8 with fewer than 25 candidates (2023-01-23 with 24).
@@ -179,8 +181,7 @@ light (`docs/spec_own_bins_validation.md`). This could matter for the satellites
 It was considered to prefer exposures with two satellites, to test for shaking along the horizontal. That needs both streaks to begin or end inside an image, so that their clocks can be aligned to milliseconds.
 None of the 12 pairs seen so far is known to have both. This test therefore does not depend on such pairs; any that turn up are kept for a separate analysis.
 
-## Before it can be registered
-Done:
+## Done before the registration
 - Pool checked against the lists of all files ever fetched on every machine, for 2022 and 2023.
 - Orbit elements of 2022 and 2023, exposure log of 2021 to 2023, night list, candidate list, ERA5 profiles (`scripts/fetch_era5_public.py`), power with the counted candidates.
 - Test script `scripts/ztf_wind_test_2.py`, rehearsed from the images to the verdict on two seen samples. With the frozen fit its sections are identical to those of the first test's chain, and its statistic agrees with an independent least-squares calculation.
@@ -189,6 +190,5 @@ Done:
 - Fault tests: missing values, a missing wind profile, an incomplete download, a lost candidate, a second run, a missing or cut-off image, a cut-off result file, another candidate list, missing orbit elements, a crash of the supervisor.
 - Fixed by the commit: `docs/wind_test_2/inputs.sha256` (candidate list, wind profiles, orbit elements) and `docs/wind_test_2/packages.txt` (program versions). The orbit files themselves may not be passed on.
 
-Left:
-1. The project owner sees the final version and decides on the frozen fit as a second analysis.
-2. The registration commit, and only then the first image.
+## Notes after the registration
+None yet.

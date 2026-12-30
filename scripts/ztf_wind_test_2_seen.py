@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Table 'What the seen nights show' of docs/draft_wind_test_2.md: the statistic of the second wind test on the 28 seen nights (exploratory; the statistic was chosen on them).
+"""Table 'What the seen nights show' of docs/prereg_wind_test_2.md: the statistic of the second wind test on the 28 seen nights (exploratory; the statistic was chosen on them).
 Profile of a section: the public ERA5 profile of its night nearest in time; under another night's wind: that night's evening or morning profile (the only one, if there is one).
 
 usage: ztf_wind_test_2_seen.py --sections new=FILE conf=FILE first=FILE [--workers 12]          FILE: result files of ztf_wind_sign_test.py"""

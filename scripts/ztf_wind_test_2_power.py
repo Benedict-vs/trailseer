@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Power of the second wind test for its own nights, winds and candidate numbers (docs/draft_wind_test_2.md).
+"""Power of the second wind test for its own nights, winds and candidate numbers (docs/prereg_wind_test_2.md).
 
 Every planned night borrows a seen night at random: geometry, weights and residuals of its sections (measured minus MSEEN times the own-wind prediction, so
 the horizontal term and the scatter between nights stay in), and gets s x MSEEN x the prediction of its own planned winds (evening and morning profile).
