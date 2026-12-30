@@ -10,7 +10,43 @@ sections per test: median 958; trials 1200
    full size, random sign per night: p <= 0.001 in 2%, p <= 0.01 in 6%, p <= 0.05 in 13%
    SEASONAL, size as seen but the mean wind of the half-year instead of the night's own: p <= 0.001 in 1%, p <= 0.01 in 7%, p <= 0.05 in 25%
    second claim confirmed (horizontal term as seen): 100%
-== chosen nights, yield 0.6 of the first test's
+== chosen nights, 0.8 of the first test's rate of surviving the cuts
+16 nights, 993 candidates; all quadrant(s) per pass; seen nights to borrow from: 14
+sections per test: median 667; trials 1200
+   as seen: p <= 0.001 in 100%, p <= 0.01 in 100%, p <= 0.05 in 100%
+   half: p <= 0.001 in 70%, p <= 0.01 in 94%, p <= 0.05 in 99%
+   quarter: p <= 0.001 in 8%, p <= 0.01 in 34%, p <= 0.05 in 66%
+   none: p <= 0.001 in 0%, p <= 0.01 in 1%, p <= 0.05 in 5%
+   as seen, 60% scatter between nights: p <= 0.001 in 95%, p <= 0.01 in 99%, p <= 0.05 in 100%
+   half, 60% scatter: p <= 0.001 in 55%, p <= 0.01 in 85%, p <= 0.05 in 96%
+   full size, random sign per night: p <= 0.001 in 1%, p <= 0.01 in 6%, p <= 0.05 in 13%
+   SEASONAL, size as seen but the mean wind of the half-year instead of the night's own: p <= 0.001 in 1%, p <= 0.01 in 10%, p <= 0.05 in 30%
+   second claim confirmed (horizontal term as seen): 100%
+== chosen nights, 0.7 of the first test's rate of surviving the cuts
+16 nights, 993 candidates; all quadrant(s) per pass; seen nights to borrow from: 14
+sections per test: median 565; trials 1200
+   as seen: p <= 0.001 in 100%, p <= 0.01 in 100%, p <= 0.05 in 100%
+   half: p <= 0.001 in 56%, p <= 0.01 in 88%, p <= 0.05 in 98%
+   quarter: p <= 0.001 in 8%, p <= 0.01 in 29%, p <= 0.05 in 56%
+   none: p <= 0.001 in 0%, p <= 0.01 in 1%, p <= 0.05 in 7%
+   as seen, 60% scatter between nights: p <= 0.001 in 93%, p <= 0.01 in 99%, p <= 0.05 in 100%
+   half, 60% scatter: p <= 0.001 in 46%, p <= 0.01 in 78%, p <= 0.05 in 94%
+   full size, random sign per night: p <= 0.001 in 2%, p <= 0.01 in 5%, p <= 0.05 in 13%
+   SEASONAL, size as seen but the mean wind of the half-year instead of the night's own: p <= 0.001 in 1%, p <= 0.01 in 10%, p <= 0.05 in 30%
+   second claim confirmed (horizontal term as seen): 100%
+== chosen nights, 0.6 of the first test's rate of surviving the cuts
+16 nights, 993 candidates; all quadrant(s) per pass; seen nights to borrow from: 14
+sections per test: median 467; trials 1200
+   as seen: p <= 0.001 in 99%, p <= 0.01 in 100%, p <= 0.05 in 100%
+   half: p <= 0.001 in 43%, p <= 0.01 in 79%, p <= 0.05 in 95%
+   quarter: p <= 0.001 in 5%, p <= 0.01 in 24%, p <= 0.05 in 50%
+   none: p <= 0.001 in 0%, p <= 0.01 in 1%, p <= 0.05 in 6%
+   as seen, 60% scatter between nights: p <= 0.001 in 89%, p <= 0.01 in 98%, p <= 0.05 in 100%
+   half, 60% scatter: p <= 0.001 in 38%, p <= 0.01 in 70%, p <= 0.05 in 90%
+   full size, random sign per night: p <= 0.001 in 1%, p <= 0.01 in 4%, p <= 0.05 in 12%
+   SEASONAL, size as seen but the mean wind of the half-year instead of the night's own: p <= 0.001 in 1%, p <= 0.01 in 9%, p <= 0.05 in 27%
+   second claim confirmed (horizontal term as seen): 99%
+== chosen nights, 0.6 of the usable passes, lost already in the download
 16 nights, 993 candidates; all quadrant(s) per pass; seen nights to borrow from: 14
 sections per test: median 590; trials 1200
    as seen: p <= 0.001 in 100%, p <= 0.01 in 100%, p <= 0.05 in 100%
@@ -34,3 +70,25 @@ sections per test: median 807; trials 1200
    full size, random sign per night: p <= 0.001 in 1%, p <= 0.01 in 5%, p <= 0.05 in 12%
    SEASONAL, size as seen but the mean wind of the half-year instead of the night's own: p <= 0.001 in 2%, p <= 0.01 in 9%, p <= 0.05 in 31%
    second claim confirmed (horizontal term as seen): 100%
+== 2022 only, 16 nights, all quadrants (frozen fit)
+16 nights, 798 candidates; all quadrant(s) per pass; seen nights to borrow from: 12
+sections per test: median 768; trials 600
+   as seen: p <= 0.001 in 100%, p <= 0.01 in 100%, p <= 0.05 in 100%
+   half: p <= 0.001 in 46%, p <= 0.01 in 82%, p <= 0.05 in 96%
+   quarter: p <= 0.001 in 7%, p <= 0.01 in 29%, p <= 0.05 in 57%
+   none: p <= 0.001 in 0%, p <= 0.01 in 1%, p <= 0.05 in 7%
+   as seen, 60% scatter between nights: p <= 0.001 in 86%, p <= 0.01 in 97%, p <= 0.05 in 100%
+   half, 60% scatter: p <= 0.001 in 36%, p <= 0.01 in 75%, p <= 0.05 in 92%
+   full size, random sign per night: p <= 0.001 in 1%, p <= 0.01 in 5%, p <= 0.05 in 14%
+   second claim confirmed (horizontal term as seen): 100%
+== 2022 only, 16 nights, one quadrant (frozen fit)
+16 nights, 798 candidates; one quadrant(s) per pass; seen nights to borrow from: 25
+sections per test: median 194; trials 600
+   as seen: p <= 0.001 in 73%, p <= 0.01 in 93%, p <= 0.05 in 99%
+   half: p <= 0.001 in 16%, p <= 0.01 in 45%, p <= 0.05 in 71%
+   quarter: p <= 0.001 in 3%, p <= 0.01 in 14%, p <= 0.05 in 35%
+   none: p <= 0.001 in 0%, p <= 0.01 in 2%, p <= 0.05 in 8%
+   as seen, 60% scatter between nights: p <= 0.001 in 56%, p <= 0.01 in 84%, p <= 0.05 in 96%
+   half, 60% scatter: p <= 0.001 in 14%, p <= 0.01 in 40%, p <= 0.05 in 66%
+   full size, random sign per night: p <= 0.001 in 1%, p <= 0.01 in 4%, p <= 0.05 in 12%
+   second claim confirmed (horizontal term as seen): 98%

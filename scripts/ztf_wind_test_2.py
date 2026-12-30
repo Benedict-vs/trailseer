@@ -10,10 +10,12 @@
      Null: random permutations of the nights' winds (each night's two profiles stay together), own night allowed.
      Second claim: sign of a_n, one-sided sign test over nights.
 
-The test (tag wind2) stops if a candidate is not finished (fetched, dropped, skipped or lost), if a wind profile is missing, if the quadrant table does not
+The test is run in two steps, so that technical faults are seen before the verdict: --stage sections, then --stage test, once.
+The test (tag wind2) stops if the candidate list is not the committed one, if a file is missing or cut off, if more than 1% of the quadrants have a technical error,
+if a candidate is not finished (fetched, dropped, skipped or lost), if a wind profile is missing, if the quadrant table does not
 hold every row of the pass table, or if a result exists already. --complete-nights-only leaves out the nights with unfinished candidates (download ended early).
 
-usage: ztf_wind_test_2.py TAG [--stage hours|sections|test|all] [--workers 8] [--complete-nights-only]
+usage: ztf_wind_test_2.py TAG --stage hours|sections|test [--workers 8] [--complete-nights-only]
        rehearsal: ztf_wind_test_2.py new|conf --stage test --rehearse FIRST_RESULT.pkl [--power POWER.pkl]   (sections of the first test's result file)"""
 import argparse
 import csv
@@ -31,7 +33,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]; D = ROOT / "data/ztf"
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts")]
 import ztf_wind_sign_ownbins  # noqa: E402,F401   streak fit with own bins (streakfit.py): replaces the frozen fit at import, also in worker processes
-import fetch_supervised as FS, ztf_v2_rerun as V, ztf_wind_cross as WC, ztf_wind_sign_test as W1  # noqa: E402
+import fetch_supervised as FS, ztf_fetch_crossings_capped as FC, ztf_v2_rerun as V, ztf_wind_cross as WC, ztf_wind_sign_test as W1  # noqa: E402
 
 warnings.simplefilter("ignore")
 SAMPLES = {"wind2": dict(man=["manifest_wind2.csv"], cand="crossings_starlink_wind2.csv"),                                      # the test
@@ -66,14 +68,14 @@ def profile(key: str) -> dict:
 
 
 # ---------------------------------------------------------------- step 1
-MIN_PEAK, MIN_LIT_SHARE = 24.0, 0.9                                                                    # range of docs/spec_own_bins_validation.md; seen sections: at least 26.9 and 0.99
+MIN_PEAK, MIN_LIT_SHARE, MAX_ERRORS = 24.0, 0.9, 0.01                                                                    # range of docs/spec_own_bins_validation.md; seen sections: at least 26.9 and 0.99
 
 
 def light(r: dict) -> tuple[float, float]:
     """Median fitted peak in the analysed stretch, in units of the sky's expected pixel noise, and the share of its bins with more than 5% of the median light."""
     from astropy.io import fits
     d = ROOT / r["dir"]; m = pickle.load(open(d / f"framespectrum_v2_{r['name']}.pkl", "rb")).meta; h = fits.getheader(d / r["sci"]); g, rn = float(h.get("GAIN", 6.0)), float(h.get("READNOI", 8.7))
-    a = m["amp"] if m["s_window"] is None else m["amp"][(m["s_bins"] >= m["s_window"][0]) & (m["s_bins"] < m["s_window"][1])]; med = float(np.median(a))
+    a = np.nan_to_num(m["amp"]); a = a if m["s_window"] is None else a[(m["s_bins"] >= m["s_window"][0]) & (m["s_bins"] < m["s_window"][1])]; med = float(np.median(a))
     return med / np.sqrt(max(float(np.median(fits.getdata(d / r["sci"]))), 0.0) / g + (rn / g) ** 2), float(np.mean(a > 0.05 * med)) if med > 0 else 0.0
 
 
@@ -85,6 +87,19 @@ def unfinished(tag: str) -> set[str]:
     done = FS.completed(D / f"fetch_{tag}.log", D / f"manifest_{tag}.csv"); return {r["filefracday"][:8] for r in csv.DictReader(open(D / SAMPLES[tag]["cand"])) if f"{r['filefracday']}_{r['name']}" not in done}
 
 
+def check_files(tag: str, rows: list[dict]) -> None:
+    """Stops unless the candidate list is the committed one, every pass the log calls usable is in the pass table, and all its images are here at full size."""
+    if (D / SAMPLES[tag]["cand"]).read_bytes() != (ROOT / "docs/draft_wind_test_2_candidates.csv").read_bytes(): sys.exit("the candidate list in data/ztf is not the committed one")
+    pid, ok = None, set()
+    for line in (D / f"fetch_{tag}.log").read_text(errors="replace").splitlines():
+        if m := FS.HEADER.match(line): pid = m.group(1)
+        elif ": OK " in line and pid: ok.add(pid)
+    if miss := ok - {r["pass_id"] for r in rows} - {r["pass_id"] for r in FC.table(D / f"lost_{tag}.csv")}: sys.exit(f"{len(miss)} passes with usable quadrants in the log are not in the pass table: {sorted(miss)[:5]}")
+    for c in ("sci", "msk"):
+        size = {f: f.stat().st_size if f.exists() else 0 for r in rows for f in [ROOT / r["dir"] / r[c]]}; full = Counter(size.values()).most_common(1)[0][0]
+        if bad := [f"{f.name} ({n})" for f, n in size.items() if not n or abs(n - full) > 0.01 * full]: sys.exit(f"{len(bad)} files missing or not of full size ({full} bytes): {bad[:5]}")
+
+
 def sections(tag: str, workers: int, partial: bool) -> None:
     S = SAMPLES[tag]; out_file = D / f"wind2_sections_{tag}.pkl"; rows = [r for m in S["man"] for r in csv.DictReader(open(D / m))]; qcsv = D / f"v2_quadrants_{tag}.csv"; H = night_hours(D / S["cand"])
     if out_file.exists(): sys.exit(f"{out_file.name} exists: nothing is overwritten")
@@ -92,10 +107,14 @@ def sections(tag: str, workers: int, partial: bool) -> None:
     if tag == "wind2" and (bad := unfinished(tag)):
         if not partial: sys.exit(f"download not complete, nights {sorted(bad)}: finish it, or use --complete-nights-only if it ended for outside reasons")
         print(f"download ended early: nights left out because of unfinished candidates: {sorted(bad)}"); rows = [r for r in rows if r["pass_id"][:8] not in bad]
+    if tag == "wind2": check_files(tag, rows)
     if not qcsv.exists():
         with ProcessPoolExecutor(workers) as ex: V.write(list(ex.map(V.quadrant, rows, chunksize=2)), qcsv)
     Q = {(q["pass_id"], q["ccd"], q["qid"]): q for q in csv.DictReader(open(qcsv))}; M = {(r["pass_id"], r["ccd"], r["qid"]): r for r in rows}
     if gone := [k for k in M if k not in Q]: sys.exit(f"{len(gone)} rows of the pass table are missing in {qcsv.name}, first {gone[0]}: the quadrant table is older than the pass table")
+    if bad := [(k, Q[k]["error"]) for k in M if Q[k]["error"]]:
+        print(f"quadrants with a technical error: {len(bad)}", *bad[:20], sep="\n   ")
+        if len(bad) > MAX_ERRORS * len(M): sys.exit(f"more than {MAX_ERRORS:.0%}: find the cause, delete {qcsv.name} and the framespectrum_v2 files of these quadrants, run this step again")
     use = [(M[k], float(Q[k]["jd_mid"])) for k in M if Q[k]["usable"] == "True" and not Q[k]["error"]]
     with ProcessPoolExecutor(workers) as ex: L = list(ex.map(light, [r for r, _ in use], chunksize=8))
     n_use = len(use); use = [u for u, l in zip(use, L) if in_range(l)]
@@ -170,7 +189,7 @@ def tail(n: int, k: int) -> float: return sum(comb(n, j) for j in range(k, n + 1
 
 def test(R: dict, workers: int, rehearsal: bool) -> dict:
     rng, rng_line, rng_boot, rng_half = (np.random.default_rng(s) for s in np.random.SeedSequence(SEED).spawn(4)); T = R["T"]; tag = R["tag"]
-    print(f"SECOND WIND TEST, sample '{tag}'" + ("  (REHEARSAL on seen nights, not the test)" if rehearsal else "")); print(f"pass table {R['n_rows']} quadrants, usable {R['n_use']}, sections {len(T)}; dropped: " + (", ".join(f"{b} [{a}] {n}" for (a, b), n in sorted(R["lost"].items(), key=lambda x: -x[1])) or "not listed"))
+    print(f"SECOND WIND TEST, sample '{tag}'" + ("  (REHEARSAL on seen nights, not the test)" if rehearsal else "")); print(f"pass table {R['n_rows']} quadrants, usable {R['n_use']}, outside the fit's range {R.get('n_out_of_range', 'not checked')}, sections {len(T)}; dropped: " + (", ".join(f"{b} [{a}] {n}" for (a, b), n in sorted(R["lost"].items(), key=lambda x: -x[1])) or "not listed"))
     n0 = len(T); T = [t for t in T if np.isfinite(t["q"] * t["w"])[BAND].any() and np.isfinite(t["F15"])]
     if len(T) < n0: print(f"sections without a finite value, left out: {n0 - len(T)}")
     allN = Counter(t["key"][0][:8] for t in T); U = sorted(n for n, k in allN.items() if k >= MIN_PER_NIGHT); print("sections per night: " + ", ".join(f"{n} {k}" + ("" if k >= MIN_PER_NIGHT else " (left out)") for n, k in sorted(allN.items())))
@@ -205,13 +224,13 @@ def test(R: dict, workers: int, rehearsal: bool) -> dict:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(); ap.add_argument("tag", choices=list(SAMPLES)); ap.add_argument("--stage", choices=("hours", "sections", "test", "all"), default="all"); ap.add_argument("--workers", type=int, default=8)
+    ap = argparse.ArgumentParser(); ap.add_argument("tag", choices=list(SAMPLES)); ap.add_argument("--stage", choices=("hours", "sections", "test"), required=True); ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--complete-nights-only", action="store_true"); ap.add_argument("--rehearse", default=""); ap.add_argument("--power", default=""); a = ap.parse_args()
     if a.stage == "hours": print(" ".join(sorted({h for v in night_hours(D / SAMPLES[a.tag]["cand"]).values() for h in v}))); return
     result = D / f"wind2_result_{a.tag}{'_rehearsal' if a.rehearse else ''}.pkl"
-    if result.exists() and a.stage in ("test", "all") and a.tag == "wind2": sys.exit(f"{result.name} exists: the test is run once")
-    if a.stage in ("sections", "all") and not a.rehearse: sections(a.tag, a.workers, a.complete_nights_only)
-    if a.stage in ("test", "all"):
+    if result.exists() and a.stage == "test" and a.tag == "wind2": sys.exit(f"{result.name} exists: the test is run once")
+    if a.stage == "sections" and not a.rehearse: sections(a.tag, a.workers, a.complete_nights_only)
+    if a.stage == "test":
         out = test(from_first(a.tag, a.rehearse, a.power) if a.rehearse else pickle.load(open(D / f"wind2_sections_{a.tag}.pkl", "rb")), a.workers, a.tag != "wind2")
         if out: pickle.dump(out, open(result, "wb"))
 
