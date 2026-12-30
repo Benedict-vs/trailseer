@@ -191,4 +191,5 @@ None of the 12 pairs seen so far is known to have both. This test therefore does
 - Fixed by the commit: `docs/wind_test_2/inputs.sha256` (candidate list, wind profiles, orbit elements) and `docs/wind_test_2/packages.txt` (program versions). The orbit files themselves may not be passed on.
 
 ## Notes after the registration
-None yet.
+- **2026-12-30, 09:40 UT.** The download began at 00:57 UT, after the registration commit (00:56 UT). Two numbers under "Download and computing" were wrong; neither touches the analysis. (1) The free space of 5.2 TB was that of the whole disk; the share available here is 2.1 TB.
+  (2) After the first 91 candidates handled, each has cost about 190 MB and not the 150 MB planned, so the images will take about 120 to 150 GB instead of 119 GB.
