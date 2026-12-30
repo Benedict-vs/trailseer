@@ -221,6 +221,26 @@ used the fit in a way the validation had not covered.
 **Change:** `streakfit.extract` now finds the lit part from the first pass (`quality.lit_window`, as the validation did) and fits that
 part with a margin of 60 px. `fit_bins`, which was validated, is unchanged. The rerun is repeated in new folders; both are reported.
 
+### Result of the repeated rerun (2026-12-30; exploratory, no weight in the registered verdict; logs `ownbins_rerun/new_lit.log`, `conf_lit.log`)
+**The result is the same, and no quadrant stops in the fit any more.** These numbers replace the ones above as the fit's result; the first ones stay for the record.
+
+| | Wind-sign nights: repeated | first rerun | Confirmation sample: repeated | first rerun |
+|---|---|---|---|---|
+| Usable quadrants | 590 of 599 | 589 | 316 of 322 | 311 |
+| Stopped in the fit | 0 | 1 | 0 | 2 |
+| Sections analysed | 417 | 415 | 204 | 201 |
+| m at 4 km | +0.165 +- 0.056 | +0.166 +- 0.056 | +0.195 +- 0.049 | +0.196 +- 0.049 |
+| G at 4 km | +220 | +220 | +133 | +134 |
+| Random night swaps reaching G | 0 of 2000 | 0 of 2000 | 0 of 2000 | 0 of 2000 |
+| All 14,833 exchanges reaching G | 2 | 2 | - | - |
+| Nights with the predicted sign | 8 of 8 | 8 of 8 | 12 of 15 | 12 of 15 |
+| m at 10 km | +0.401 +- 0.139 | +0.402 +- 0.139 | +0.355 +- 0.087 | +0.355 +- 0.087 |
+| Second signal V_up - V_right [1e-5 arcsec^2/Hz] | -5.9 +- 0.5 | -5.9 +- 0.5 | -3.0 +- 0.7 | -3.0 +- 0.8 |
+| m with the second signal fitted alongside | +0.185 +- 0.028 | +0.186 +- 0.028 | +0.208 +- 0.037 | +0.209 +- 0.039 |
+
+All sections of the first rerun are in the second; in 383 of 415 and 169 of 201 the measured cross-spectrum is identical; in each of the others at most 97% of the line is lit (median 72% and 78%).
+The scripts' line "VERDICT (pre-registered test)" does not apply here either.
+
 ## Independent review and corrections (2026-12-29)
 A reviewer with fresh context (`docs/own_bins_validation/REVIEW.md`, unedited except for the line about the reviewer) found no error that changes a result, reproduced the numbers with own code and recommends
 the fit "for new analyses of streaks like the validated ones", with limits this text had left out. The criteria and their outcome stand. Added or corrected:
@@ -252,7 +272,7 @@ more than a dozen bins) 2.05 times. Seven are below 0.8, some far below, because
 on them. The 67 sections come from seven nights, not eight. "The result does not depend on the fit" in the rerun means profile and solver: both fits share the line, the first
 pass, the pixel-to-bin rule and the outlier rule.
 
-**Rerun.** 4 (wind-sign nights) and 2 (confirmation sample) quadrants are lost at "star control", which happened in neither frozen run. The three the reviewer traced say "trend not positive".
+**Rerun.** 4 (wind-sign nights) and 2 (confirmation sample) quadrants are lost at "star control", which happened in neither frozen run (4 and 3 in the repeated rerun). The three the reviewer traced say "trend not positive".
 
 **Code.** The error `sig_mu` of bins solved in the last step belonged to earlier parameters; corrected. The centres of four
 sections checked are identical to the last digit, and all 13 tests pass. No spectrum uses `sig_mu`.

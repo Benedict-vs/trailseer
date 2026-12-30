@@ -401,3 +401,9 @@ before the run)
 - The horizontal excess partly follows the night's wobble power (0.04% of random deals do as well), not the wind, and is not stronger just after the shutter opened. This fits air better than shaking by wind or shutter; dome air stays possible.
 - The excess is not seen in the strength of the wobble alone. That test is undecided, on the edge of contradiction, because the direction of a streak and its speed are tied together by the orbit.
 - The telescope's 4 Hz oscillation after the shutter opens leaks into the 10 Hz bin of 0.2 s spectra for the first 4 to 5 s.
+
+## Added 2026-12-30: the own-bins streak fit (`docs/spec_own_bins_validation.md`)
+- A second streak fit (`streakfit.py`, mode "hard") passed a validation with criteria fixed beforehand on 65 unused sections, after a first round on 59 sections had failed.
+  Noise 4-11% below the frozen fit (median; more in a quarter of the sections), same response, 22 s instead of about 10 minutes per section on compgpu10, same result on two machines.
+- Recommended for new analyses of streaks with a peak of at least 24 times the pixel noise and steady brightness. All results in this record used the frozen fit and are unchanged.
+- Exploratory rerun of the wind-sign data: m +0.165 +- 0.056 (registered +0.163 +- 0.060); the second signal is the same too. Same images, so no independent confirmation.
