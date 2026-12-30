@@ -1,23 +1,23 @@
 SECOND WIND TEST, sample 'conf'  (REHEARSAL on seen nights, not the test)
-pass table 322 quadrants, usable 201, sections 201; dropped: not listed
-sections per night: 20220405 12, 20220413 6, 20220417 2 (left out), 20220510 5 (left out), 20220524 8, 20220709 12, 20220722 9, 20220723 11, 20220919 24, 20220920 25, 20221007 19, 20221013 24, 20221114 17, 20221124 1 (left out), 20221219 26
-check 0, counts: 12 nights with at least 6 sections (at least 12), 193 sections (at least 250) -> VOID
+pass table 322 quadrants, usable 204, sections 204; dropped: not listed
+sections per night: 20220405 12, 20220413 6, 20220417 2 (left out), 20220510 5 (left out), 20220524 8, 20220709 12, 20220722 9, 20220723 11, 20220919 24, 20220920 26, 20221007 20, 20221013 24, 20221114 17, 20221124 1 (left out), 20221219 27
+check 0, counts: 12 nights with at least 6 sections (at least 12), 196 sections (at least 250) -> VOID
 checks 1 and 2: taken from the first test's result file (rehearsal)
 ERA5 hours (evening, morning): 20220405 03 12, 20220413 04 12, 20220524 04 11, 20220709 04 11, 20220722 05 11, 20220723 04 12, 20220919 03 12, 20220920 03 12, 20221007 03 13, 20221013 03 13, 20221114 02 13, 20221219 02 13
 
-PRIMARY: m = +0.442 +- 0.078 (night bootstrap), G = +149.4, p = 7.10e-05 (1000000 permutations)
+PRIMARY: m = +0.438 +- 0.077 (night bootstrap), G = +148.4, p = 8.30e-05 (1000000 permutations)
 VERDICT, primary claim (rehearsal): VOID   [confirmed: m > 0 and p <= 0.001; not confirmed: m <= 0 or p > 0.05]
 SECOND CLAIM: more motion along the horizontal on 12 of 12 nights, one-sided p = 0.0002
 VERDICT, second claim: VOID   [confirmed: p <= 0.01; not confirmed: p > 0.05]
 
 Without weight:
-   m night by night: 20220405 +0.76, 20220413 +0.29, 20220524 -0.03, 20220709 +0.66, 20220722 +0.29, 20220723 +0.84, 20220919 +0.46, 20220920 +0.32, 20221007 +0.18, 20221013 +0.54, 20221114 +0.15, 20221219 +0.81
-   V_up - V_right night by night (1e-5 arcsec^2/Hz, 20 Hz, airmass 2): 20220405 -10.2, 20220413 -0.5, 20220524 -4.3, 20220709 -4.9, 20220722 -11.0, 20220723 -5.9, 20220919 -10.5, 20220920 -5.6, 20221007 -10.5, 20221013 -7.3, 20221114 -8.3, 20221219 -0.2
-   single layers, m / G: 2 km +0.08 / 49, 4 km +0.28 / 164, 6 km +0.35 / 140, 8 km +0.41 / 138, 10 km +0.53 / 149, 12 km +0.63 / 138, 14 km +1.11 / 135, 16 km +1.79 / 127
-   G at 10 km above G at 4 km in 29.7% of night bootstraps (below 95%)
-   without the horizontal term: m +0.332, G 105
-   one night left out: m +0.385 to +0.488, G 98 (without 20221219) to 156
-   permutations within half-years (8 nights April-September, 4 October-March): p = 3.00e-05
-   band from 10 Hz: m +0.446, G 160, p 2.0e-05
-   without the 51 sections that begin less than 5 s after the true opening: m +0.447, G 120, p 2.0e-05
-   one common size of the horizontal term times the night's wobble power: m +0.422, G 164; one common size: m +0.393, G 143
+   m night by night: 20220405 +0.76, 20220413 +0.29, 20220524 -0.03, 20220709 +0.66, 20220722 +0.29, 20220723 +0.84, 20220919 +0.46, 20220920 +0.32, 20221007 +0.15, 20221013 +0.54, 20221114 +0.15, 20221219 +0.78
+   V_up - V_right night by night (1e-5 arcsec^2/Hz, 20 Hz, airmass 2): 20220405 -10.1, 20220413 -0.4, 20220524 -4.3, 20220709 -4.8, 20220722 -10.9, 20220723 -5.9, 20220919 -10.5, 20220920 -5.4, 20221007 -10.5, 20221013 -7.3, 20221114 -8.2, 20221219 -0.2
+   single layers, m / G: 2 km +0.08 / 48, 4 km +0.27 / 160, 6 km +0.35 / 139, 8 km +0.41 / 137, 10 km +0.53 / 148, 12 km +0.63 / 138, 14 km +1.11 / 135, 16 km +1.79 / 128
+   G at 10 km above G at 4 km in 33.8% of night bootstraps (below 95%)
+   without the horizontal term: m +0.331, G 105
+   one night left out: m +0.382 to +0.484, G 97 (without 20221219) to 155
+   permutations within half-years (8 nights April-September, 4 October-March): p = 4.00e-05
+   band from 10 Hz: m +0.442, G 159, p 3.0e-05
+   without the 53 sections that begin less than 5 s after the true opening: m +0.445, G 119, p 2.0e-05
+   one common size of the horizontal term times the night's wobble power: m +0.419, G 164; one common size: m +0.392, G 144
