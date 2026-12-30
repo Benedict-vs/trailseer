@@ -1,0 +1,68 @@
+20231117 (+66, +43) m/s: 0 candidates -> removed
+20230322 (+56, +42) m/s: 0 candidates -> removed
+20221229 (+33, -59) m/s: 0 candidates -> removed
+20230115 (+60, -32) m/s: 0 candidates -> removed
+20221230 (+35, -57) m/s: 0 candidates -> removed
+20230222 (+67, -11) m/s: 0 candidates -> removed
+20231116 (+52, +42) m/s: 0 candidates -> removed
+20230312 (+64, +9) m/s: 0 candidates -> removed
+20230321 (+62, +4) m/s: 0 candidates -> removed
+20230116 (+61, +10) m/s: 0 candidates -> removed
+20230225 (+36, +49) m/s: 0 candidates -> removed
+20221202 (+54, +27) m/s: 0 candidates -> removed
+20220328 (+56, +22) m/s: 0 candidates -> removed
+20230110 (+46, +39) m/s: 0 candidates -> removed
+20230123 (+19, -57) m/s: 24 candidates -> removed
+20230305 (+58, -10) m/s: 0 candidates -> removed
+20230106 (+54, +24) m/s: 0 candidates -> removed
+20230319 (+47, -35) m/s: 0 candidates -> removed
+20230206 (+58, +11) m/s: 11 candidates -> removed
+20220306 (+58, -3) m/s: 0 candidates -> removed
+20230224 (+51, +29) m/s: 0 candidates -> removed
+20231118 (+51, +27) m/s: 1 candidates -> removed
+20221213 (+54, -20) m/s: 0 candidates -> removed
+20230105 (+55, +18) m/s: 0 candidates -> removed
+20220215 (+57, +8) m/s: 41 candidates -> kept
+20231019 (-43, +6) m/s: 100 candidates -> kept
+20220321 (-3, -50) m/s: 0 candidates -> removed
+20230302 (+10, -52) m/s: 0 candidates -> removed
+20220120 (+10, -35) m/s: 0 candidates -> removed
+20220123 (-12, -36) m/s: 0 candidates -> removed
+20231010 (+17, -37) m/s: 61 candidates -> kept
+20230819 (+6, +34) m/s: 11 candidates -> removed
+20230503 (+21, +33) m/s: 37 candidates -> kept
+20231203 (+10, -29) m/s: 0 candidates -> removed
+20220203 (+7, -30) m/s: 0 candidates -> removed
+20230102 (+27, -48) m/s: 0 candidates -> removed
+20230820 (-4, +36) m/s: 0 candidates -> removed
+20231222 (-3, +33) m/s: 0 candidates -> removed
+20231213 (+23, -34) m/s: 143 candidates -> kept
+20230203 (+29, +21) m/s: 35 candidates -> kept
+20220718 (-11, +15) m/s: 62 candidates -> kept
+20220210 (-15, -23) m/s: 0 candidates -> removed
+20231024 (-1, -28) m/s: 36 candidates -> kept
+20230316 (+55, -12) m/s: 0 candidates -> removed
+20230326 (+51, -11) m/s: 63 candidates -> kept
+20220622 (+11, +30) m/s: 6 candidates -> removed
+20230219 (+24, +36) m/s: 54 candidates -> kept
+20230722 (-15, +8) m/s: 82 candidates -> kept
+20231231 (+37, -11) m/s: 0 candidates -> removed
+20230320 (+46, -14) m/s: 0 candidates -> removed
+20231123 (+39, -12) m/s: 0 candidates -> removed
+20230214 (+38, -11) m/s: 0 candidates -> removed
+20230103 (+49, -14) m/s: 0 candidates -> removed
+20230314 (+36, -10) m/s: 0 candidates -> removed
+20231124 (+40, -13) m/s: 0 candidates -> removed
+20230125 (+42, -11) m/s: 42 candidates -> kept
+20231115 (+25, +30) m/s: 74 candidates -> kept
+20220804 (-13, +9) m/s: 5 candidates -> removed
+20220805 (-10, +14) m/s: 42 candidates -> kept
+20230221 (-15, -20) m/s: 48 candidates -> kept
+20230324 (+39, -37) m/s: 0 candidates -> removed
+20221224 (+30, -29) m/s: 73 candidates -> kept
+16 nights: 20220215 20231019 20231010 20230503 20231213 20230203 20220718 20231024 20230326 20230219 20230722 20230125 20231115 20220805 20230221 20221224
+993 candidates -> data/ztf/crossings_starlink_wind2.csv
+20231213_02
+20231213_13
+18 fetched, 9 already there
+ALLDONE

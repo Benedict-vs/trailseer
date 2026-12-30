@@ -1,14 +1,14 @@
-28 nights with at least 6 sections, 1000 sections
-   2 km                 m +0.093 +- 0.014, G 224, m > 0 on 24 of 28; new +0.09, conf +0.08, first +0.12
-   4 km                 m +0.212 +- 0.029, G 443, m > 0 on 26 of 28; new +0.20, conf +0.28, first +0.18
-   6 km                 m +0.316 +- 0.026, G 573, m > 0 on 25 of 28; new +0.30, conf +0.35, first +0.32
-   8 km                 m +0.380 +- 0.043, G 586, m > 0 on 26 of 28; new +0.37, conf +0.41, first +0.37
-   10 km                m +0.458 +- 0.051, G 571, m > 0 on 27 of 28; new +0.47, conf +0.53, first +0.38
+28 nights with at least 6 sections, 1005 sections
+   2 km                 m +0.092 +- 0.014, G 221, m > 0 on 24 of 28; new +0.09, conf +0.08, first +0.12
+   4 km                 m +0.210 +- 0.029, G 440, m > 0 on 26 of 28; new +0.20, conf +0.27, first +0.18
+   6 km                 m +0.315 +- 0.026, G 572, m > 0 on 25 of 28; new +0.30, conf +0.35, first +0.32
+   8 km                 m +0.379 +- 0.043, G 584, m > 0 on 26 of 28; new +0.37, conf +0.41, first +0.37
+   10 km                m +0.457 +- 0.051, G 571, m > 0 on 27 of 28; new +0.47, conf +0.53, first +0.38
    12 km                m +0.538 +- 0.059, G 499, m > 0 on 24 of 28; new +0.53, conf +0.63, first +0.47
    14 km                m +0.786 +- 0.096, G 396, m > 0 on 23 of 28; new +0.75, conf +1.11, first +0.64
-   16 km                m +1.156 +- 0.194, G 299, m > 0 on 25 of 28; new +1.12, conf +1.79, first +0.73
-   mean of 6, 8, 10 km  m +0.397 +- 0.038, G 610, m > 0 on 26 of 28; new +0.39, conf +0.44, first +0.39
+   16 km                m +1.156 +- 0.194, G 300, m > 0 on 25 of 28; new +1.11, conf +1.80, first +0.73
+   mean of 6, 8, 10 km  m +0.396 +- 0.038, G 608, m > 0 on 26 of 28; new +0.39, conf +0.44, first +0.39
    permutations, mean of 6, 8, 10 km: p = 1.0e-06 (1000000)
-   G at 10 km above G at 4 km in 98.4% of night bootstraps
-   G at 10 km above G at 6 km in 48.1% of night bootstraps
+   G at 10 km above G at 4 km in 98.6% of night bootstraps
+   G at 10 km above G at 6 km in 48.4% of night bootstraps
    G at 10 km above G at 14 km in 100.0% of night bootstraps

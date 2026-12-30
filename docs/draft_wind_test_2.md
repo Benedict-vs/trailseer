@@ -1,6 +1,6 @@
 # DRAFT: second wind test, on new nights with varied winds
 
-**Status: draft of 2026-12-29, 22:41 UT. Not registered. No image of the planned nights has been requested.** ZTF's exposure log was queried for the dates of 2021 to 2023 (times, fields and exposure times; no images). Points still open are marked OPEN.
+**Status: draft of 2026-12-30, 00:40 UT. Not registered. No image of the planned nights has been requested.** ZTF's exposure log was queried for the dates of 2021 to 2023 (times, fields and exposure times; no images). Points still open are marked OPEN.
 It becomes a registration only through a later commit that says so, after the project owner has approved it. Two reviewers with fresh context have read earlier versions; their findings are worked in.
 
 ## Why a second test
@@ -18,29 +18,29 @@ This test fits both signals together, uses more nights and chooses them so that 
 Neither tests whether the satellite's sweep speed sets the spectrum, and neither says what causes the horizontal term.
 
 ## What the seen nights show (exploratory)
-The 28 nights seen so far that have at least 6 sections (1000 sections: first test and confirmation sample with the new streak fit, first 2022 sample with the old one), with the statistic below (`scripts/ztf_wind_test_2_seen.py`). The statistic was chosen on
+The 28 nights seen so far that have at least 6 sections (1005 sections: first test and confirmation sample with the new streak fit, first 2022 sample with the old one), with the statistic below (`scripts/ztf_wind_test_2_seen.py`). The statistic was chosen on
 these nights, so its numbers there are not evidence of the same rank as a test. m is the measured signal divided by the predicted one; G is how much the prediction improves the fit (chi-squared gain, with the sign of m).
 
 | Layer whose wind is used | m | Gain G | Nights with m > 0 |
 |---|---|---|---|
-| 2 km | 0.09 | 224 | 24 of 28 |
-| 4 km (first test) | 0.21 | 443 | 26 |
-| 6 km | 0.32 | 573 | 25 |
-| 8 km | 0.38 | 586 | 26 |
+| 2 km | 0.09 | 221 | 24 of 28 |
+| 4 km (first test) | 0.21 | 440 | 26 |
+| 6 km | 0.32 | 572 | 25 |
+| 8 km | 0.38 | 584 | 26 |
 | 10 km | 0.46 | 571 | 27 |
 | 14 km | 0.79 | 396 | 23 |
-| **mean of 6, 8 and 10 km (chosen)** | **0.40 +- 0.04** | **610** | **26** |
+| **mean of 6, 8 and 10 km (chosen)** | **0.40 +- 0.04** | **608** | **26** |
 
 - For the chosen layers none of 1,000,000 random permutations of the nights' winds reaches G.
 - The three samples agree: m = 0.39, 0.39 and 0.44 for the chosen layers.
 - The choice of layers matters little: chosen on a random half of the nights, m falls by about 5% on the other half (calculated for an earlier version of the statistic).
-- Winds at 6 to 10 km fit better than those at 4 km or 14 km (G at 10 km above G at 4 km in 98% of night bootstraps). This is new and is a secondary question below.
+- Winds at 6 to 10 km fit better than those at 4 km or 14 km (G at 10 km above G at 4 km in 99% of night bootstraps). This is new and is a secondary question below.
 
 ## Analysis (to be fixed)
 1. Quadrant analysis, brightness series, star control, cuts and cross-spectrum as in the first test (`scripts/ztf_wind_sign_test.py`, steps 1 to 3).
    **Streak fit: the new one with own bins** (`src/trailseer/streakfit.py`), put into the chain by `scripts/ztf_wind_sign_ownbins.py`. The project owner chose it on 29 December. It passed its second validation (`docs/spec_own_bins_validation.md`), has
    4 to 11% less noise than the frozen fit, and gives one answer on every machine. The guard runs of the first test are therefore not needed.
-   On both seen samples it gives the same wind signal as the frozen fit: with the statistic below m = 0.387 against 0.390 (first test's nights) and 0.442 against 0.433 (confirmation sample).
+   On both seen samples it gives the same wind signal as the frozen fit: with the statistic below m = 0.386 against 0.390 (first test's nights) and 0.438 against 0.433 (confirmation sample).
    **Outlier rule: kept.** Positions farther than 5 robust standard deviations from a running median over 31 bins are replaced by it. This removes stars, and with them some real fast motion. See "Outlier rule" below.
    **OPEN: the frozen fit as a second analysis.** Proposal: one run on the same images in a folder of its own, after the verdict is on record, without weight in it. It would show whether the result depends on the fit; about 420 core hours.
 2. **All quadrants of a pass**, as in the first test. Sections of one pass are not independent; the permutations exchange whole nights, so p does not assume that they are.
@@ -57,8 +57,8 @@ these nights, so its numbers there are not evidence of the same rank as a test. 
    permutation only through two tables (nights x winds), so this takes seconds.
    p = (1 + number that reach G) / (1 + number drawn), with a random generator of its own.
    **Condition:** p is exact only if, without the link, neither the data of a night nor its number of sections is related to its wind. This does not hold strictly:
-   - In A the nights with strong predicted signal have fewer satellites. Without a signal p <= 0.001 therefore occurs in about 0.2% of simulated tests instead of 0.1%; in B in 0.1% (second reviewer, own simulation).
-   - The winds partly follow the season. If the signal followed the mean wind of the half-year and not the night's own wind, p <= 0.001 would occur in about 1% (A) or 3% (B) of simulated tests, and p <= 0.05 in 26% or 50%. So "confirmed" is
+   - The number of sections per night is not independent of the night's wind. In the simulation of the chosen nights this does no harm: without a signal p <= 0.001 occurs in 0.1% and p <= 0.05 in 5% of 6000 simulated tests.
+   - The winds partly follow the season. If the signal followed the mean wind of the half-year and not the night's own wind, p <= 0.001 would occur in about 2% of simulated tests, and p <= 0.05 in 39%. So "confirmed" is
      well protected, and "undecided" says little against a seasonal signal. The permutations within half-years, reported below, do not separate the two either.
 8. Sections without a finite value are left out. Nights with fewer than 6 sections after all cuts are left out of G, of the permutations and of the second claim.
 9. **When the test runs:** once, after every listed candidate is finished: fetched, dropped by the fetch, skipped because its night has reached the stop, or lost. A candidate is lost if it fails twice for a reason other than the network; it is listed and not
@@ -89,20 +89,23 @@ begin less than 5 s after the true opening of the shutter (header time minus 0.2
 
 **What "confirmed" would mean:** part of the link turns with the nights' own winds, with the known second signal allowed for. It would not prove that wind-carried air makes it: anything else that turns with the
 wind from night to night would pass as well, such as shaking driven by the wind, or a signal that follows the season as the winds do. **"Not confirmed" would not exclude a small link:** a quarter of the signal
-seen so far would be confirmed in 8% (A) or 22% (B) of cases only.
+seen so far would be confirmed in 20% of cases only.
 
 ## Nights
 Chosen from the ERA5 wind at 250 hPa (about 9 km above the telescope, 08 UT) alone; the number of images and satellites only decides whether a date can be used.
 - **Rule and table:** `scripts/select_wind_nights.py` with `docs/draft_wind_test_2_winds.csv`. Two people get the same list.
-- **Pool:** 191 dates of 2022 (for B also 304 of 2023) with at least 12 m/s, at least 2 days from every night of which an image has ever been fetched (no night of 2023), and outside 14 October to 12 November 2022 (OneWeb and Starlink samples).
+- **Pool:** 191 dates of 2022 and 304 of 2023 with at least 12 m/s, at least 2 days from every night of which an image has ever been fetched (no night of 2023), and outside 14 October to 12 November 2022 (OneWeb and Starlink samples).
 - **Order:** first the date with the strongest wind. Then always the date that maximises s1 + 0.1 s2, with s1 <= s2 the eigenvalues of the sum over the chosen dates of (v - mean v)(v - mean v)^T, v the wind vector with
   its speed capped at 35 m/s; at least 2 days from every date chosen; ties: the earlier date.
 - **Check:** dates are checked one at a time in this order against ZTF's exposure log (`scripts/prepare_wind_test_2.py`). A date without 30 s images or with fewer than 25 candidate passes is removed, and the same step is repeated
   without it. The nights and the candidate list are committed before the first image. No night is replaced or added after that.
 
-**Result for 2022** (candidate passes in brackets; list: `docs/draft_wind_test_2_candidates.csv`). ZTF took no images on many dates from January to March and in December 2022.
-02-15 (41), 07-18 (62), 05-04 (25), 12-09 (38), 12-24 (73), 06-12 (73), 08-05 (42), 02-28 (30), 11-20 (89), 02-18 (46), 11-17 (73), 12-11 (33), 08-10 (45), 04-28 (56), 06-23 (44), 04-15 (28); then 04-10 (40), 06-19 (54), 02-26 (35), 07-14 (44).
-The first 16 nights have 798 candidates, all 20 have 971.
+**Result: 16 nights with 993 candidate passes**, 4 nights of 2022 and 12 of 2023, in the order of the choice (candidate passes in brackets; list: `docs/draft_wind_test_2_candidates.csv`):
+2022-02-15 (41), 2023-10-19 (100), 2023-10-10 (61), 2023-05-03 (37), 2023-12-13 (143), 2023-02-03 (35), 2022-07-18 (62), 2023-10-24 (36), 2023-03-26 (63), 2023-02-19 (54), 2023-07-22 (82), 2023-01-25 (42), 2023-11-15 (74), 2022-08-05 (42),
+2023-02-21 (48), 2022-12-24 (73).
+- 46 dates were removed on the way: 38 without a 30 s image and 8 with fewer than 25 candidates (2023-01-23 with 24).
+- **Orbit elements:** no element set is more than 0.7 days from its exposure, except on 2023-07-22, where the catalogue has a gap (median 1.2 days, at most 2.0; the limit is 3). Predicted positions are less exact there and more candidates may be lost.
+  The night stays, because the rule chose it. Without it the power is the same within the uncertainty (88% for half the signal).
 
 ## Size and power
 Every planned night borrows a seen night (geometry, weights and residuals, so the horizontal term and the scatter between nights stay in) and gets the signal of its own planned winds: two ERA5 profiles per night at 6, 8 and 10 km. The number of passes
@@ -110,25 +113,24 @@ follows from its candidates and the yield of the first test (0.32 passes with a 
 
 | | Candidates | Sections | Signal as seen (m = 0.37) | Same, 60% extra scatter | Half of it | Half, 60% extra scatter | Transfer |
 |---|---|---|---|---|---|---|---|
-| 2022, 16 nights, one quadrant (as first planned) | 798 | 194 | 73% | 56% | 16% | 14% | 64 GB |
-| 2022, 16 nights, all quadrants | 798 | 768 | 100% | 86% | 46% | 36% | 107 GB |
-| **A: 2022, 20 nights, all quadrants** | 971 | 951 | 100% | 91% | 54% | 44% | 133 GB |
-| **B: 2022 and 2023, 16 nights, all quadrants** | 1158 (estimated) | 912 | 100% | 98% | 92% | 79% | 126 GB |
-| 2022 and 2023, 20 nights, all quadrants | 1450 (estimated) | 1135 | 100% | 99% | 97% | 87% | 156 GB |
+| **2022 and 2023, 16 nights, all quadrants (chosen)** | 993 | 868 | 100% | 99% | **87%** | 76% | 119 GB |
+| the same, if 40% fewer candidates give a usable pass | 993 | 590 | 100% | 92% | 60% | 48% | |
+| 2022 only, 20 nights, all quadrants | 971 | 958 | 100% | 93% | 58% | 47% | 133 GB |
+| 2022 only, 16 nights, all quadrants (frozen fit) | 798 | 768 | 100% | 86% | 46% | 36% | 107 GB |
+| 2022 only, 16 nights, one quadrant (as first planned; frozen fit) | 798 | 194 | 73% | 56% | 16% | 14% | 64 GB |
 
 - On the first test's own nights the planned statistic gives G = 300 with all quadrants (394 sections) and 92 with one quadrant per pass (105 sections).
 - **More quadrants help more than more nights**, because their cost is only the image: finding a pass costs as much as an image and is paid anyway.
 - **2023 helps because of its winds:** more clear nights with strong winds from different directions, and more satellites.
 - **False alarms:** see step 7. If every night kept a signal of full size but with a random sign, 2% would be confirmed.
-- A reviewer's own simulation gives the same power within 3 points.
+- For the earlier version of this table a reviewer's own simulation gave the same power within 3 points.
+- **Power for a quarter of the signal:** 20%.
 - **Optimistic in one respect:** signal size and statistic come from the same seen nights.
-- The rows with all quadrants borrow from the 12 seen nights that have several quadrants per pass, the row with one quadrant from 25.
+- The rows with all quadrants borrow from the seen nights that have several quadrants per pass (14 with the new fit, 12 with the frozen one), the row with one quadrant from 25.
 
-**B was chosen by the project owner on 2026-12-29** (also recommended by the second reviewer).
-- B needs the orbit elements of 2023 (one yearly file from Space-Track). A can start without further data. B would have 14 nights of 2023 and 2 of 2022; the list is made by the same script and rule as that of A.
-- The candidate numbers of 2023 are estimated from the number of exposures and of satellites in orbit. For single dates of 2022 this estimate is off by factors of 0.7 to 1.45.
-- How well the streaks of the newer satellites pass the cuts is not known before the download. B loses to A only if they do so at less than about 60% of the rate of the first test.
-- **If the counted candidates give B less than 70% power for half the signal, A is used.** This is decided before any image.
+**Nights of 2022 and 2023 were chosen by the project owner on 2026-12-29** (also recommended by the second reviewer), with the condition, written down before the count, that the nights of 2022 alone are used if the counted candidates give less than 70%
+power for half the signal. The count gives 87%, so the condition is met. (The estimate before the count was 1158 candidates and 92%.)
+- How well the streaks of the newer satellites pass the cuts is not known before the download. The choice loses to 2022 alone only if they do so at less than about 60% of the rate of the first test.
 
 **Correction.** The earlier versions gave 16 nights with one quadrant 99% (signal as seen) and 67% (half of it), and said that more quadrants bring no clear gain. That was wrong for three reasons. The dates had not been checked for images. The number of
 sections per night was taken from the seen nights and not from the planned ones. And the comparison of one quadrant with all drew mostly on nights that have only one quadrant per pass.
@@ -136,9 +138,9 @@ sections per night was taken from the seen nights and not from the planned ones.
 ## Download and computing
 - Quadrant images and masks of 57 MB, all quadrants a streak crosses (3.4 per pass in the first test). A night is stopped after 25 passes that the fetch itself calls usable (`scripts/ztf_fetch_crossings_capped.py`, whose header has the full command). The candidates of a night are fetched in a
   random order with a fixed seed, committed with the list, so that the stop does not favour the evening.
-- From the first test: 43% of the candidates gave a usable pass, and finding the streak and failed candidates cost about 65 MB per candidate. At 0.7 MB/s A takes about 53 hours and B about 50.
+- From the first test: 43% of the candidates gave a usable pass, and finding the streak and failed candidates cost about 65 MB per candidate. At 0.7 MB/s the download takes about 47 hours (119 GB).
 - One IRSA stream through `scripts/fetch_supervised.py`, not at the same time as another download.
-- With the new fit the first test's 599 quadrants took 40 minutes on 28 cores. About 1400 quadrants take 1.5 to 3 hours, depending on the load of the server. The images take about 80 GB; 5.2 TB are free.
+- With the new fit the first test's 599 quadrants took 40 minutes on 28 cores. About 1200 quadrants take 1.5 to 3 hours, depending on the load of the server. The images take about 67 GB; 5.2 TB are free.
 
 ## Outlier rule
 Exploratory check on 396 seen sections of 20 nights (`scripts/ztf_outlier_rule.py`), with the new fit and the statistic of this test:
@@ -163,13 +165,12 @@ None of the 12 pairs seen so far is known to have both. This test therefore does
 ## Before it can be registered
 Done:
 - Pool checked against the lists of all files ever fetched on every machine, for 2022 and 2023.
-- Orbit elements of 2022, exposure log of 2021 to 2023, ERA5 profiles (`scripts/fetch_era5_public.py`), candidate list of A.
+- Orbit elements of 2022 and 2023, exposure log of 2021 to 2023, night list, candidate list, ERA5 profiles (`scripts/fetch_era5_public.py`), power with the counted candidates.
 - Test script `scripts/ztf_wind_test_2.py`, rehearsed from the images to the verdict on two seen samples. With the frozen fit its sections are identical to those of the first test's chain, and its statistic agrees with an independent least-squares calculation.
-  With the new fit: confirmation sample (12 nights, 193 sections) m = +0.44 +- 0.08, p = 0.0001; first test's nights (8 nights, 415 sections) m = +0.39 +- 0.06, p = 0.0003. Both samples helped to shape the statistic.
+  With the new fit: confirmation sample (12 nights, 196 sections) m = +0.44 +- 0.08, p = 0.0001; first test's nights (8 nights, 417 sections) m = +0.39 +- 0.06, p = 0.0003. Both samples helped to shape the statistic.
 - Fault tests: missing values, a missing wind profile, an incomplete download, a lost candidate, a second run.
 
 Left:
-1. Orbit elements of 2023, then nights, candidates and power of B with the counted satellites.
-2. A last check of the final list and power with fresh context.
-3. The project owner sees the final version.
-4. The registration commit, and only then the first image.
+1. A last check of the final list and power with fresh context.
+2. The project owner sees the final version and decides on the frozen fit as a second analysis.
+3. The registration commit, and only then the first image.
