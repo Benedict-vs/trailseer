@@ -1,7 +1,7 @@
 #!/usr/bin/env python
-"""Nights and candidate list of the second wind test (docs/draft_wind_test_2.md). No image is requested; ZTF's exposure log is asked once per date.
+"""Nights and candidate list of the second wind test (docs/prereg_wind_test_2.md). No image is requested; ZTF's exposure log is asked once per date.
 
-  --stage pool    compares the exclusions of docs/draft_wind_test_2_winds.csv with every night named in a list of all files ever fetched (--files LIST ...) and
+  --stage pool    compares the exclusions of docs/prereg_wind_test_2_winds.csv with every night named in a list of all files ever fetched (--files LIST ...) and
                   prints what is missing there; --write adds the missing nights ('seen') and their neighbours ('near') to the table.
   --stage orbits  writes the Starlink element sets of one year from the Space-Track file (--bulk) to one smaller file in the git-ignored data folder.
   --stage nights  follows the rule of select_wind_nights.py: dates are checked one at a time; a date without 30 s images or with fewer than MIN_CAND candidate
@@ -23,7 +23,7 @@ sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts")]
 import select_wind_nights as SW  # noqa: E402
 from trailseer import orbits  # noqa: E402
 
-TABLE, OUT, TLE = ROOT / "docs/draft_wind_test_2_winds.csv", ROOT / "data/ztf/crossings_starlink_wind2.csv", ROOT / "data/cache/orbits/tle"
+TABLE, OUT, TLE = ROOT / "docs/prereg_wind_test_2_winds.csv", ROOT / "data/ztf/crossings_starlink_wind2.csv", ROOT / "data/cache/orbits/tle"
 MIN_CAND, SEED, MAX_AGE = 25, 20261231, 3.0
 day = lambda n: date(int(n[:4]), int(n[4:6]), int(n[6:8]))
 

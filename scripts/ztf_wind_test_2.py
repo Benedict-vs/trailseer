@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Second wind test: one fixed chain from a fetched sample to the verdict (docs/draft_wind_test_2.md; DRAFT, not registered).
+"""Second wind test: one fixed chain from a fetched sample to the verdict (docs/prereg_wind_test_2.md).
 
   1. sections: v2 quadrant analysis, brightness series, star control, cuts and cross-spectrum as in the first test (functions of
      ztf_wind_sign_test.py), with the own-bins streak fit in place of the frozen one (ztf_wind_sign_ownbins.py). Written to data/ztf/wind2_sections_<tag>.pkl. No wind enters.
@@ -15,10 +15,13 @@ The test (tag wind2) stops if the candidate list is not the committed one, if a 
 if a candidate is not finished (fetched, dropped, skipped or lost), if a wind profile is missing, if the quadrant table does not
 hold every row of the pass table, or if a result exists already. --complete-nights-only leaves out the nights with unfinished candidates (download ended early).
 
+Second analysis without weight: the same two steps with WIND2_FIT=frozen in the environment, in a folder of its own on the same images, after the verdict is on record.
+
 usage: ztf_wind_test_2.py TAG --stage hours|sections|test [--workers 8] [--complete-nights-only]
        rehearsal: ztf_wind_test_2.py new|conf --stage test --rehearse FIRST_RESULT.pkl [--power POWER.pkl]   (sections of the first test's result file)"""
 import argparse
 import csv
+import os
 import pickle
 import sys
 import warnings
@@ -32,7 +35,9 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]; D = ROOT / "data/ztf"
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "scripts")]
-import ztf_wind_sign_ownbins  # noqa: E402,F401   streak fit with own bins (streakfit.py): replaces the frozen fit at import, also in worker processes
+FIT = os.environ.get("WIND2_FIT", "own bins")
+if FIT == "own bins": import ztf_wind_sign_ownbins  # noqa: E402,F401   streak fit with own bins (streakfit.py): replaces the frozen fit at import, also in worker processes
+elif FIT != "frozen": sys.exit(f"WIND2_FIT must be 'frozen' or not set, not '{FIT}'")
 import fetch_supervised as FS, ztf_fetch_crossings_capped as FC, ztf_v2_rerun as V, ztf_wind_cross as WC, ztf_wind_sign_test as W1  # noqa: E402
 
 warnings.simplefilter("ignore")
@@ -89,7 +94,7 @@ def unfinished(tag: str) -> set[str]:
 
 def check_files(tag: str, rows: list[dict]) -> None:
     """Stops unless the candidate list is the committed one, every pass the log calls usable is in the pass table, and all its images are here at full size."""
-    if (D / SAMPLES[tag]["cand"]).read_bytes() != (ROOT / "docs/draft_wind_test_2_candidates.csv").read_bytes(): sys.exit("the candidate list in data/ztf is not the committed one")
+    if (D / SAMPLES[tag]["cand"]).read_bytes() != (ROOT / "docs/prereg_wind_test_2_candidates.csv").read_bytes(): sys.exit("the candidate list in data/ztf is not the committed one")
     pid, ok = None, set()
     for line in (D / f"fetch_{tag}.log").read_text(errors="replace").splitlines():
         if m := FS.HEADER.match(line): pid = m.group(1)
@@ -189,7 +194,7 @@ def tail(n: int, k: int) -> float: return sum(comb(n, j) for j in range(k, n + 1
 
 def test(R: dict, workers: int, rehearsal: bool) -> dict:
     rng, rng_line, rng_boot, rng_half = (np.random.default_rng(s) for s in np.random.SeedSequence(SEED).spawn(4)); T = R["T"]; tag = R["tag"]
-    print(f"SECOND WIND TEST, sample '{tag}'" + ("  (REHEARSAL on seen nights, not the test)" if rehearsal else "")); print(f"pass table {R['n_rows']} quadrants, usable {R['n_use']}, outside the fit's range {R.get('n_out_of_range', 'not checked')}, sections {len(T)}; dropped: " + (", ".join(f"{b} [{a}] {n}" for (a, b), n in sorted(R["lost"].items(), key=lambda x: -x[1])) or "not listed"))
+    print(f"SECOND WIND TEST, sample '{tag}'" + ("  (REHEARSAL on seen nights, not the test)" if rehearsal else "") + ("  SECOND ANALYSIS with the frozen fit, WITHOUT WEIGHT" if FIT == "frozen" else "")); print(f"pass table {R['n_rows']} quadrants, usable {R['n_use']}, outside the fit's range {R.get('n_out_of_range', 'not checked')}, sections {len(T)}; dropped: " + (", ".join(f"{b} [{a}] {n}" for (a, b), n in sorted(R["lost"].items(), key=lambda x: -x[1])) or "not listed"))
     n0 = len(T); T = [t for t in T if np.isfinite(t["q"] * t["w"])[BAND].any() and np.isfinite(t["F15"])]
     if len(T) < n0: print(f"sections without a finite value, left out: {n0 - len(T)}")
     allN = Counter(t["key"][0][:8] for t in T); U = sorted(n for n, k in allN.items() if k >= MIN_PER_NIGHT); print("sections per night: " + ", ".join(f"{n} {k}" + ("" if k >= MIN_PER_NIGHT else " (left out)") for n, k in sorted(allN.items())))
