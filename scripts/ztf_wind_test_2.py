@@ -23,6 +23,7 @@ import argparse
 import csv
 import os
 import pickle
+import re
 import sys
 import warnings
 from collections import Counter
@@ -97,7 +98,7 @@ def check_files(tag: str, rows: list[dict]) -> None:
     if (D / SAMPLES[tag]["cand"]).read_bytes() != (ROOT / "docs/prereg_wind_test_2_candidates.csv").read_bytes(): sys.exit("the candidate list in data/ztf is not the committed one")
     pid, ok = None, set()
     for line in (D / f"fetch_{tag}.log").read_text(errors="replace").splitlines():
-        if m := FS.HEADER.match(line): pid = m.group(1)
+        if m := re.match(r"(\d{14}_.+?): ", line): pid = m.group(1)                                    # FS.HEADER does not know names with a space, "STARLINK-1130 (DARKSAT)"
         elif ": OK " in line and pid: ok.add(pid)
     if miss := ok - {r["pass_id"] for r in rows} - {r["pass_id"] for r in FC.table(D / f"lost_{tag}.csv")}: sys.exit(f"{len(miss)} passes with usable quadrants in the log are not in the pass table: {sorted(miss)[:5]}")
     for c in ("sci", "msk"):
