@@ -193,3 +193,7 @@ None of the 12 pairs seen so far is known to have both. This test therefore does
 ## Notes after the registration
 - **2026-12-30, 09:40 UT.** The download began at 00:57 UT, after the registration commit (00:56 UT). Two numbers under "Download and computing" were wrong; neither touches the analysis. (1) The free space of 5.2 TB was that of the whole disk; the share available here is 2.1 TB.
   (2) After the first 91 candidates handled, each has cost about 190 MB and not the 150 MB planned, so the images will take about 120 to 150 GB instead of 119 GB.
+- **2026-12-31, 21:10 UT. Download complete, one file check repaired before the analysis began.** All 993 candidates were finished at 20:57 UT: 306 usable passes, 1044 quadrants on 16 nights, 103 GB, none lost, 234 skipped because their night had its 25 passes. One candidate timed out and was
+  fetched again. The first start of the section step stopped at once with "1 passes with usable quadrants in the log are not in the pass table: ['20230125575544_STARLINK-1765']". The table is complete: the check read the log wrongly, because it did not recognise the next
+  satellite's name, "STARLINK-1130 (DARKSAT)", which contains a space, and so credited that satellite's quadrant to the one before. A separate count gives the same 306 passes with the same number of quadrants each in log and table. The line in `check_files` now accepts names with a space.
+  Nothing had been analysed at that time, and neither the analysis nor the decision rules are touched.
