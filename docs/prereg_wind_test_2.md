@@ -197,3 +197,46 @@ None of the 12 pairs seen so far is known to have both. This test therefore does
   fetched again. The first start of the section step stopped at once with "1 passes with usable quadrants in the log are not in the pass table: ['20230125575544_STARLINK-1765']". The table is complete: the check read the log wrongly, because it did not recognise the next
   satellite's name, "STARLINK-1130 (DARKSAT)", which contains a space, and so credited that satellite's quadrant to the one before. A separate count gives the same 306 passes with the same number of quadrants each in log and table. The line in `check_files` now accepts names with a space.
   Nothing had been analysed at that time, and neither the analysis nor the decision rules are touched.
+
+## RESULT (2026-12-31)
+**Primary claim: CONFIRMED by the registered rule.** m = +0.439 +- 0.040 (night bootstrap), G = +781.6, p = 2.0e-6: 1 of 1,000,000 random permutations of the nights' winds reaches G.
+**Second claim: CONFIRMED by its rule.** More image motion along the horizontal than along the vertical on 13 of 14 nights, one-sided p = 0.0009.
+Not yet reviewed independently. Logs, unedited: `docs/wind_test_2/result/`.
+
+**How it was run.** Section step from 21:03 to 22:01 UT, test step once at 22:03 UT on 2026-12-31, both on the server of the download, at commit 8d89657. (The last note above was written at 21:04 UT, not 21:10.) The counts were read between the two steps:
+- 1044 quadrants, none with a technical error; 1027 usable; 1 left out as outside the new fit's range; 648 sections from 206 passes. Dropped: 339 for too much star light, 27 without positive net brightness power, 12 in the star control ("trend not positive", a rule of the
+  chain and not a fault).
+- 648 sections are 75% of the 868 expected. 14 of the 16 nights have at least 6 sections: 2023-05-03 gave none and 2023-02-03 two.
+- Checks: 14 nights (at least 12), 646 sections (at least 250), median |cos| 1.0000, the 81-82 Hz term has the right sign (+2.2 SD). All ok.
+
+| Night | Sections | m | Horizontal minus vertical motion (1e-5 arcsec^2/Hz) |
+|---|---|---|---|
+| 2022-02-15 | 57 | +0.44 | +6.8 |
+| 2022-07-18 | 61 | +0.33 | +4.7 |
+| 2022-08-05 | 36 | +0.66 | +5.2 |
+| 2022-12-24 | 59 | +0.29 | +3.0 |
+| 2023-01-25 | 31 | +0.38 | +3.1 |
+| 2023-02-19 | 7 | +0.74 | +19.2 |
+| 2023-02-21 | 11 | +0.32 | +24.7 |
+| 2023-03-26 | 43 | +0.27 | +5.6 |
+| 2023-07-22 | 57 | +0.40 | +6.1 |
+| 2023-10-10 | 80 | +0.54 | +8.4 |
+| 2023-10-19 | 64 | +0.60 | +12.3 |
+| 2023-10-24 | 51 | +0.34 | -3.5 |
+| 2023-11-15 | 33 | +0.53 | +3.0 |
+| 2023-12-13 | 56 | +0.56 | +8.1 |
+
+**Reported without weight**
+- m is positive on all 14 nights. Without any one night G stays at 523 or more and m between 0.41 and 0.46, so no single night carries the result. In the first test two of eight nights did.
+- m agrees with the seen nights (0.40 +- 0.04).
+- Single layers: G is largest at 8 to 10 km (780 and 796), 360 at 4 km and 403 at 14 km. G at 10 km exceeds G at 4 km in 99.2% of night bootstraps. The seen nights showed the same.
+- Without the horizontal term m = +0.387, G = 847.
+- Permutations within half-years: p = 5e-5 (3 nights April to September, 11 October to March).
+- With the 10 Hz bin p = 1e-5; without the 81 sections that begin in the first 5 s p = 1e-5.
+- One common size of the horizontal term times the night's wobble power: m = +0.451, G = 1086; one common size for all nights: m = +0.453, G = 1094.
+
+**What this shows.** On 14 nights chosen before any of their images was seen, the quarter-period link between wobble and brightness fits each night's own wind at 6 to 10 km much better than the winds of the other nights, with the known second signal allowed for.
+**What it does not show.** As written before the test: it does not prove that wind-carried air makes the link. Anything else that turns with the wind from night to night would pass as well, such as shaking driven by the wind. It does not test whether the satellite's sweep speed sets the
+spectrum. The signal is 0.44 of what frozen layers with an outer scale of 8 m predict; why it is smaller is open. The cause of the horizontal term is open too.
+
+The second analysis with the frozen fit follows now, without weight.
