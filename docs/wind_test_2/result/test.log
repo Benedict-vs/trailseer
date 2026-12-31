@@ -1,0 +1,24 @@
+SECOND WIND TEST, sample 'wind2'
+pass table 1044 quadrants, usable 1027, outside the fit's range 1, sections 648; dropped: star term above the cut [cuts] 339, no positive net brightness power at 15-45 Hz [cuts] 27, ValueError [star control] 12
+sections per night: 20220215 57, 20220718 61, 20220805 36, 20221224 59, 20230125 31, 20230203 2 (left out), 20230219 7, 20230221 11, 20230326 43, 20230722 57, 20231010 80, 20231019 64, 20231024 51, 20231115 33, 20231213 56
+check 0, counts: 14 nights with at least 6 sections (at least 12), 646 sections (at least 250) -> ok
+check 1, direction of motion: |cos| median 1.0000 (at least 0.99; 0 sections without a value) -> ok
+check 2, 81-82 Hz quadrature term: 7.13e-06 +- 3.3e-06 (439 sections; void at -2 SD or below; not testable and counted as ok with fewer than 20) -> ok
+ERA5 hours (evening, morning): 20220215 03 13, 20220718 04 11, 20220805 12 12, 20221224 02 13, 20230125 03 13, 20230219 04 13, 20230221 03 13, 20230326 12 12, 20230722 04 11, 20231010 03 03, 20231019 03 13, 20231024 13 13, 20231115 02 12, 20231213 02 13
+
+PRIMARY: m = +0.439 +- 0.040 (night bootstrap), G = +781.6, p = 2.00e-06 (1000000 permutations)
+VERDICT, primary claim (registered test): CONFIRMED   [confirmed: m > 0 and p <= 0.001; not confirmed: m <= 0 or p > 0.05]
+SECOND CLAIM: more motion along the horizontal on 13 of 14 nights, one-sided p = 0.0009
+VERDICT, second claim: CONFIRMED   [confirmed: p <= 0.01; not confirmed: p > 0.05]
+
+Without weight:
+   m night by night: 20220215 +0.44, 20220718 +0.33, 20220805 +0.66, 20221224 +0.29, 20230125 +0.38, 20230219 +0.74, 20230221 +0.32, 20230326 +0.27, 20230722 +0.40, 20231010 +0.54, 20231019 +0.60, 20231024 +0.34, 20231115 +0.53, 20231213 +0.56
+   V_up - V_right night by night (1e-5 arcsec^2/Hz, 20 Hz, airmass 2): 20220215 -6.8, 20220718 -4.7, 20220805 -5.2, 20221224 -3.0, 20230125 -3.1, 20230219 -19.2, 20230221 -24.7, 20230326 -5.6, 20230722 -6.1, 20231010 -8.4, 20231019 -12.3, 20231024 +3.5, 20231115 -3.0, 20231213 -8.1
+   single layers, m / G: 2 km +0.06 / 73, 4 km +0.19 / 360, 6 km +0.31 / 618, 8 km +0.41 / 780, 10 km +0.54 / 796, 12 km +0.72 / 573, 14 km +0.96 / 403, 16 km +1.14 / 240
+   G at 10 km above G at 4 km in 99.2% of night bootstraps (at least 95%)
+   without the horizontal term: m +0.387, G 847
+   one night left out: m +0.409 to +0.460, G 523 (without 20231010) to 776
+   permutations within half-years (3 nights April-September, 11 October-March): p = 5.00e-05
+   band from 10 Hz: m +0.439, G 828, p 1.0e-05
+   without the 81 sections that begin less than 5 s after the true opening: m +0.432, G 677, p 1.0e-05
+   one common size of the horizontal term times the night's wobble power: m +0.451, G 1086; one common size: m +0.453, G 1094

@@ -407,3 +407,10 @@ before the run)
   Noise 4-11% below the frozen fit (median; more in a quarter of the sections), response within 0.5% of it (simulated streaks at 45 degrees above 45 Hz: 1-2% higher), 22 s instead of about 10 minutes per section on compgpu10, same result on two machines.
 - Recommended for new analyses of streaks with a peak of at least 24 times the pixel noise and steady brightness. All results in this record used the frozen fit and are unchanged.
 - Exploratory rerun of the wind-sign data: m +0.165 +- 0.056 (registered +0.163 +- 0.060); the second signal is the same too. Same images, so no independent confirmation.
+
+## Added 2026-12-31: second wind test, on new nights (`docs/prereg_wind_test_2.md`, pre-registered)
+- **Both claims confirmed by the registered rules; not yet reviewed independently.** 16 new nights of 2022 and 2023 chosen for varied winds, 14 of them usable, 646 sections, new own-bins fit.
+- Link between wobble and brightness follows the night's own wind at 6 to 10 km: m = +0.439 +- 0.040 of the prediction, positive on all 14 nights; 1 of 1,000,000 random permutations of the winds does as well (p = 2e-6). The horizontal term was fitted alongside.
+- The horizontal term is there on new nights too: more motion along the horizontal on 13 of 14 nights (p = 0.0009). Its cause is open.
+- Winds at 8 to 10 km fit best (without weight), as on the seen nights.
+- **Not shown:** that wind-carried air makes the link (anything that turns with the wind would pass), whether the sweep speed sets the spectrum, and why the signal is less than half of the prediction.
