@@ -1,0 +1,5 @@
+profile keys ['p_hpa', 'z_m', 'u', 'v']
+reg      m +0.439 G 782 nights positive 14/14, permutations 1/2000000 = 1.0e-06, winds of every night turned at random 10/2000000 = 5.5e-06; best turn per night [-50, 0, 10, 0, 30, 20, -50, 0, 30, -30, 40, -10, 0, 0]
+free     m +0.383 G 499 nights positive 14/14, permutations 30/2000000 = 1.5e-05, winds of every night turned at random 63/2000000 = 3.2e-05; best turn per night [-80, -10, -50, -10, 20, -10, -60, 0, 40, -30, 30, 30, -10, 10]
+free+am  m +0.423 G 457 nights positive 14/14, permutations 12/2000000 = 6.5e-06, winds of every night turned at random 22/2000000 = 1.1e-05; best turn per night [-70, 10, -50, -10, 30, 20, -60, 0, 40, -20, 30, 30, 10, 10]
+ev/mo    m +0.398 G 492 nights positive 14/14, permutations 51/2000000 = 2.6e-05, winds of every night turned at random 151/2000000 = 7.6e-05; best turn per night [-80, 0, -50, 0, 110, -40, -60, 0, 40, -30, 30, 30, -10, 10]
