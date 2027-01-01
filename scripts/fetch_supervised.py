@@ -32,8 +32,8 @@ HEALTH = ("https://irsa.ipac.caltech.edu/ibe/search/ztf/products/sci?WHERE=filef
 # the health check reads this much of HEALTH_FILE and wants it within HEALTH_READ_S (0.07 MB/s; below that a pass
 # cannot finish inside STALL_S)
 HEALTH_BYTES, HEALTH_READ_S = 2_000_000, 30.0
-HEADER = re.compile(r"^(\d{14}_\S+?): ")
-FAILED = re.compile(r"\s*FAILED (\d{14}_\S+?): (\w+)")
+HEADER = re.compile(r"^(\d{14}_.+?): ")                     # names may hold a space: "STARLINK-1130 (DARKSAT)"
+FAILED = re.compile(r"\s*FAILED (\d{14}_.+?): (\w+)")
 # exception names (as ztf_fetch_crossings.py prints them) that mean the transfer broke; anything else is a fault of
 # the candidate itself and is not retried for ever
 NETWORK = {"ConnectionResetError", "ConnectionAbortedError", "ConnectionRefusedError", "BrokenPipeError", "TimeoutError",
@@ -42,7 +42,8 @@ FAIL_RUN = 3     # candidates failing one after the other: the server is not del
 
 
 def completed(log: Path, manifest: Path) -> set[str]:
-    """Pass ids finished in an earlier run: in the manifest, or with a header line not followed by an interruption."""
+    """Pass ids finished in an earlier run: in the manifest, or with a header line not followed by an interruption.
+    Every line of the supervisor ('=== ...') counts as one: after a crash of the supervisor itself the log goes on with '=== run'."""
     done = {r["pass_id"] for r in csv.DictReader(open(manifest))} if manifest.exists() else set()
     if not log.exists():
         return done
@@ -58,7 +59,7 @@ def completed(log: Path, manifest: Path) -> set[str]:
             if cur and cur != f.group(1):      # the failure belongs to the next candidate: the one before it finished
                 done.add(cur)
             cur = None
-        elif line.startswith(("STOPPED", "=== killed")) or re.match(r"\s*FAILED ", line):
+        elif line.startswith(("STOPPED", "=== ")) or re.match(r"\s*FAILED ", line):
             cur = None
         elif line.startswith("done:") and cur:
             done.add(cur); cur = None
@@ -83,9 +84,12 @@ def failed_in_a_row(lines: list[str]) -> int:
 
 
 def faulty(log: Path) -> dict[str, list[str]]:
-    """Candidates that failed at least twice with something other than a network error: pass id -> error names."""
+    """Candidates that failed at least twice with something other than a network error: pass id -> error names.
+    A line '=== cleared: <reason>', written by hand into the log once the cause is repaired, starts the count again."""
     seen: dict[str, list[str]] = {}
     for line in log.read_text(errors="replace").splitlines() if log.exists() else []:
+        if line.startswith("=== cleared"):
+            seen.clear()
         f = FAILED.match(line)
         if f and f.group(2) not in NETWORK:
             seen.setdefault(f.group(1), []).append(f.group(2))

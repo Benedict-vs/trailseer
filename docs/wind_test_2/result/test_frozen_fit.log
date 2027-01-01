@@ -1,0 +1,24 @@
+SECOND WIND TEST, sample 'wind2'  SECOND ANALYSIS with the frozen fit, WITHOUT WEIGHT
+pass table 1044 quadrants, usable 964, outside the fit's range 1, sections 594; dropped: star term above the cut [cuts] 314, no positive net brightness power at 15-45 Hz [cuts] 28, ValueError [cross-spectrum] 26, ValueError [star control] 1
+sections per night: 20220215 51, 20220718 55, 20220805 33, 20221224 51, 20230125 29, 20230203 2 (left out), 20230219 6, 20230221 10, 20230326 33, 20230722 52, 20231010 80, 20231019 63, 20231024 47, 20231115 31, 20231213 51
+check 0, counts: 14 nights with at least 6 sections (at least 12), 592 sections (at least 250) -> ok
+check 1, direction of motion: |cos| median 1.0000 (at least 0.99; 0 sections without a value) -> ok
+check 2, 81-82 Hz quadrature term: 1.00e-05 +- 1.7e-06 (407 sections; void at -2 SD or below; not testable and counted as ok with fewer than 20) -> ok
+ERA5 hours (evening, morning): 20220215 03 13, 20220718 04 11, 20220805 12 12, 20221224 02 13, 20230125 03 13, 20230219 04 13, 20230221 03 13, 20230326 12 12, 20230722 04 11, 20231010 03 03, 20231019 03 13, 20231024 13 13, 20231115 02 12, 20231213 02 13
+
+PRIMARY: m = +0.442 +- 0.042 (night bootstrap), G = +722.0, p = 1.00e-06 (1000000 permutations)
+VERDICT, primary claim (registered test): CONFIRMED   [confirmed: m > 0 and p <= 0.001; not confirmed: m <= 0 or p > 0.05]
+SECOND CLAIM: more motion along the horizontal on 13 of 14 nights, one-sided p = 0.0009
+VERDICT, second claim: CONFIRMED   [confirmed: p <= 0.01; not confirmed: p > 0.05]
+
+Without weight:
+   m night by night: 20220215 +0.53, 20220718 +0.41, 20220805 +0.65, 20221224 +0.29, 20230125 +0.37, 20230219 +0.67, 20230221 +0.30, 20230326 +0.30, 20230722 +0.38, 20231010 +0.53, 20231019 +0.58, 20231024 +0.29, 20231115 +0.54, 20231213 +0.54
+   V_up - V_right night by night (1e-5 arcsec^2/Hz, 20 Hz, airmass 2): 20220215 -7.1, 20220718 -4.5, 20220805 -5.4, 20221224 -3.4, 20230125 -2.5, 20230219 -8.6, 20230221 -15.9, 20230326 -5.2, 20230722 -5.9, 20231010 -8.0, 20231019 -12.5, 20231024 +4.4, 20231115 -3.0, 20231213 -8.6
+   single layers, m / G: 2 km +0.06 / 58, 4 km +0.20 / 352, 6 km +0.32 / 570, 8 km +0.41 / 721, 10 km +0.55 / 751, 12 km +0.74 / 561, 14 km +1.01 / 409, 16 km +1.27 / 269
+   G at 10 km above G at 4 km in 99.1% of night bootstraps (at least 95%)
+   without the horizontal term: m +0.391, G 796
+   one night left out: m +0.413 to +0.471, G 477 (without 20231010) to 717
+   permutations within half-years (3 nights April-September, 11 October-March): p = 6.00e-05
+   band from 10 Hz: m +0.442, G 767, p 1.0e-05
+   without the 73 sections that begin less than 5 s after the true opening: m +0.437, G 627, p 1.0e-05
+   one common size of the horizontal term times the night's wobble power: m +0.454, G 1012; one common size: m +0.457, G 1025

@@ -431,3 +431,17 @@ the wrong description. Image motion that is larger along the horizontal than alo
 samples (gains 669, 204 and 90), including the confirmation sample, where the vector was zero when pooled. Its size differs by a factor of two between
 samples, and between nights. The cause of the unequal motion is open. The
 wind-following part stays ($m$ = 0.17 to 0.21), its evidence does not get stronger, and the verdict is unchanged.
+
+## Shutter oscillation (2026-12-29, 17:27 UT; post hoc, no weight in the verdict)
+For some seconds after the shutter opens the telescope swings at about 4 Hz, and with segments of 0.2 s this leaks into the 10 Hz bin of the wobble (`docs/wobble_nights.md`, section 5). The test used 10 to 70 Hz and all sections. Repeated with the
+frozen statistic at 4 km on run 0 (65 of 394 sections begin less than 5 s after the true opening, header time minus 0.29 s):
+
+| | Sections | m | G | Of 2000 random swaps | Of all 14,833 exchanges | Nights with m > 0 |
+|---|---|---|---|---|---|---|
+| As registered | 394 | +0.163 +- 0.061 | 204.4 | 0 | 3 | 7 of 8 |
+| Without sections beginning in the first 5 s | 329 | +0.165 +- 0.057 | 186.0 | 1 | 4 | 7 of 8 |
+| Without the 10 Hz bin | 394 | +0.175 +- 0.065 | 205.1 | 0 | 4 | 8 of 8 |
+| Without both | 329 | +0.177 +- 0.060 | 187.1 | 0 | 4 | 8 of 8 |
+
+The registered rule would give the same verdict in every row. The lower G without the first 5 s is what fewer sections give: with 65 sections removed at random it is 172 +- 21. The random swaps were drawn anew for this table.
+So the oscillation does not make the result. This says nothing about the second signal or about the other limits listed above.

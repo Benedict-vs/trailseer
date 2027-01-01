@@ -1,0 +1,14 @@
+16 nights, 993 candidates; all quadrant(s) per pass; seen nights to borrow from: 14
+sections per test: median 868; trials 1200
+   as seen: p <= 0.001 in 100%, p <= 0.01 in 100%, p <= 0.05 in 100%
+   half: p <= 0.001 in 87%, p <= 0.01 in 99%, p <= 0.05 in 100%
+   quarter: p <= 0.001 in 20%, p <= 0.01 in 53%, p <= 0.05 in 80%
+   none: p <= 0.001 in 0%, p <= 0.01 in 1%, p <= 0.05 in 6%
+   as seen, 60% scatter between nights: p <= 0.001 in 99%, p <= 0.01 in 100%, p <= 0.05 in 100%
+   half, 60% scatter: p <= 0.001 in 76%, p <= 0.01 in 95%, p <= 0.05 in 99%
+   full size, random sign per night: p <= 0.001 in 2%, p <= 0.01 in 6%, p <= 0.05 in 11%
+   SEASONAL, size as seen but the mean wind of the half-year instead of the night's own: p <= 0.001 in 2%, p <= 0.01 in 14%, p <= 0.05 in 39%
+   second claim confirmed (horizontal term as seen): 100%
+16 nights, 993 candidates; all quadrant(s) per pass; seen nights to borrow from: 14
+sections per test: median 870; trials 6000
+   none: p <= 0.001 in 0.1%, p <= 0.01 in 1%, p <= 0.05 in 5%

@@ -1,0 +1,17 @@
+188 quadrants; largest difference from the chain's own series with the rule on: 0.0e+00 arcsec
+219 quadrants; largest difference from the chain's own series with the rule on: 0.0e+00 arcsec
+new and conf: 396 sections on 20 nights
+   on  : replaced 0.43% (median); m +0.389 +- 0.047, m / m(on) 1.000 +- 0.000; G 272, p 5e-06; horizontal term negative on 17 nights; wobble power 15-45 Hz / on: median 1.00, 95% 1.00; wobble power 50-70 Hz / on: median 1.00, 95% 1.00
+   star: replaced 0.26% (median); m +0.404 +- 0.049, m / m(on) 1.037 +- 0.023; G 272, p 1e-05; horizontal term negative on 18 nights; wobble power 15-45 Hz / on: median 1.01, 95% 1.25; wobble power 50-70 Hz / on: median 1.06, 95% 1.75
+   bad : replaced 0.47% (median); m +0.404 +- 0.050, m / m(on) 1.038 +- 0.025; G 274, p 5e-06; horizontal term negative on 17 nights; wobble power 15-45 Hz / on: median 1.01, 95% 1.25; wobble power 50-70 Hz / on: median 1.05, 95% 1.74
+   off : replaced 0.00% (median); m +0.443 +- 0.064, m / m(on) 1.138 +- 0.096; G 194, p 5e-06; horizontal term negative on 18 nights; wobble power 15-45 Hz / on: median 1.40, 95% 8.66; wobble power 50-70 Hz / on: median 2.93, 95% 29.07
+conf: 179 sections on 12 nights
+   on  : replaced 0.44% (median); m +0.429 +- 0.069, m / m(on) 1.000 +- 0.000; G 135, p 9e-05; horizontal term negative on 11 nights; wobble power 15-45 Hz / on: median 1.00, 95% 1.00; wobble power 50-70 Hz / on: median 1.00, 95% 1.00
+   star: replaced 0.27% (median); m +0.458 +- 0.077, m / m(on) 1.066 +- 0.044; G 144, p 5e-05; horizontal term negative on 11 nights; wobble power 15-45 Hz / on: median 1.01, 95% 1.25; wobble power 50-70 Hz / on: median 1.07, 95% 1.79
+   bad : replaced 0.43% (median); m +0.458 +- 0.079, m / m(on) 1.068 +- 0.049; G 145, p 2e-05; horizontal term negative on 11 nights; wobble power 15-45 Hz / on: median 1.01, 95% 1.25; wobble power 50-70 Hz / on: median 1.06, 95% 1.79
+   off : replaced 0.00% (median); m +0.501 +- 0.102, m / m(on) 1.166 +- 0.140; G 108, p 6e-04; horizontal term negative on 11 nights; wobble power 15-45 Hz / on: median 1.46, 95% 8.87; wobble power 50-70 Hz / on: median 3.02, 95% 28.77
+new: 217 sections on 8 nights
+   on  : replaced 0.42% (median); m +0.362 +- 0.066, m / m(on) 1.000 +- 0.000; G 139, p 1e-03; horizontal term negative on 7 nights; wobble power 15-45 Hz / on: median 1.00, 95% 1.00; wobble power 50-70 Hz / on: median 1.00, 95% 1.00
+   star: replaced 0.26% (median); m +0.366 +- 0.062, m / m(on) 1.012 +- 0.027; G 132, p 2e-03; horizontal term negative on 7 nights; wobble power 15-45 Hz / on: median 1.01, 95% 1.23; wobble power 50-70 Hz / on: median 1.05, 95% 1.69
+   bad : replaced 0.49% (median); m +0.366 +- 0.063, m / m(on) 1.012 +- 0.027; G 133, p 1e-03; horizontal term negative on 7 nights; wobble power 15-45 Hz / on: median 1.01, 95% 1.23; wobble power 50-70 Hz / on: median 1.04, 95% 1.69
+   off : replaced 0.00% (median); m +0.398 +- 0.085, m / m(on) 1.102 +- 0.172; G 89, p 1e-03; horizontal term negative on 7 nights; wobble power 15-45 Hz / on: median 1.40, 95% 8.37; wobble power 50-70 Hz / on: median 2.85, 95% 27.86
