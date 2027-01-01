@@ -265,3 +265,19 @@ log in `docs/wind_test_2/result/`). Corrections and additions to the RESULT sect
 6. **Season:** a link that followed the half-year's mean wind at full size would be called confirmed in 2 to 4% of cases, but never came near the measured G (at most 617 in 150 simulations). It is very unlikely to be the cause.
 7. **Height:** 6 to 10 km are the layers chosen in advance, not a measured height; winds at neighbouring heights are alike.
 8. Nothing was found for fixed effects of camera, pointing, direction of motion, filter or year. The largest uncertain point the reviewer could not check is the part they took over from us: star control, star cut, brightness power and weights.
+
+## Second analysis with the frozen fit (2027-01-01, planned, without weight)
+Run as registered: the same two steps on the same images in a folder of their own, started after the result above was on record (section step 2026-12-31, 22:04 UT to 2027-01-01, 08:18 UT; test step once at 08:18 UT). Logs: `docs/wind_test_2/result/*_frozen_fit.log`.
+
+| | New fit (the registered test) | Frozen fit |
+|---|---|---|
+| Usable quadrants | 1027 | 964 |
+| Sections (on nights with at least 6) | 646 | 592 |
+| m | +0.439 +- 0.040 | +0.442 +- 0.042 |
+| G | 782 | 722 |
+| Permutations that reach G | 1 of 1,000,000 | 0 of 1,000,000 |
+| Nights with m > 0 | 14 of 14 | 14 of 14 |
+| More motion along the horizontal | 13 of 14 | 13 of 14 |
+
+- **The result does not depend on which of the two fits is used.** m differs by at most 0.09 on any night. Both fits share the line, the first pass and the outlier rule, so this is no check of those.
+- The frozen fit loses 8% of the sections; 592 sections are common to both. 26 of its quadrants stop at the chain's guard "wobble and brightness series not aligned" (8 of 299 in the first test's rehearsal), none with the new fit.
