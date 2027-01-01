@@ -242,7 +242,7 @@ spectrum. The signal is 0.44 of what frozen layers with an outer scale of 8 m pr
 The second analysis with the frozen fit follows now, without weight.
 
 ## After the result (2026-12-31, post hoc, no weight in the verdicts)
-**Independent review:** `docs/wind_test_2/result/review.md`. "The test was run as registered. Both verdicts are correct, and I reproduce them with my own geometry, prediction and permutations." We repeated its two main new findings with our own code (`scripts/ztf_wind_test_2_posthoc.py`,
+**Independent review** (an AI process with fresh context, same data): `docs/wind_test_2/result/review.md`. "The test was run as registered. Both verdicts are correct, and I reproduce them with my own geometry, prediction and permutations." We repeated its two main new findings with our own code (`scripts/ztf_wind_test_2_posthoc.py`,
 log in `docs/wind_test_2/result/`). Corrections and additions to the RESULT section above:
 
 1. **Shaking of the telescope driven by the wind is not a likely explanation; the text above was too cautious.** When the whole image moves, its quarter-period term does not change when the force reverses, while the measured link does change sign with the wind. "Anything else that turns with the
@@ -257,14 +257,15 @@ log in `docs/wind_test_2/result/`). Corrections and additions to the RESULT sect
 
    m is positive on all 14 nights in every row. Not covered: shaking that is not steady within a night (or within its evening and morning).
 2. **Strength: about 4 standard deviations.** p = 2e-6 is the chance under the registered null, in which the data have no relation to any wind. If every night is granted a link of full size in a random direction, G is reached in 6e-5 of simulated samples (reviewer). Our simpler version, turning every
-   night's winds by a random angle, gives 5e-6 for the registered fit and up to 8e-5 with free shaking. G rests on about 7 effective nights: three nights of October to December 2023 hold 56% of its denominator.
-3. **The data point to the wind direction by themselves.** The turn of each night's ERA5 winds that fits best lies within 50 degrees of zero on all 14 nights (ours, steps of 10 degrees). Fitted freely, without ERA5, the directions agree with ERA5 within 55 degrees (reviewer).
-4. **The size 0.44 depends on how the prediction is scaled and weighted.** +-0.040 covers only the scatter between nights. With each night's typical brightness power in place of each section's own m = 0.16, with one value for all sections 0.10; these fit worse, and the link survives both. Errors for every night
+   night's winds by a random angle, gives 5e-6 for the registered fit and up to 8e-5 with free shaking. Permutations restricted to similar seasons or winds give up to 5.5e-4 (reviewer). G rests on about 7 effective nights: three nights of October to December 2023 hold 56% of its denominator.
+3. **The data point to the wind direction by themselves.** The turn of each night's ERA5 winds that fits best lies within 50 degrees of zero on all 14 nights (ours, steps of 10 degrees). With free shaking fitted alongside, single nights are less certain: up to 80 degrees, and 110 on one night with evening and morning separate. Fitted freely, without ERA5, the directions agree with ERA5 within 55 degrees (reviewer).
+4. **The size 0.44 depends on how the prediction is scaled and weighted.** +-0.040 covers only the scatter between nights. With each night's typical brightness power in place of each section's own m = 0.16, with one value for all sections 0.10 (reviewer); these fit worse, and the link survives both. Errors for every night
    are in the review: they are large (typically 0.1 to 0.25), and one common m fits all nights.
 5. **Two p-values are limits.** For the 10 Hz bin and for the first 5 s, none of 100,000 permutations reached G, so p <= 1e-5 in both.
-6. **Season:** a link that followed the half-year's mean wind at full size would be called confirmed in 2 to 4% of cases, but never came near the measured G (at most 617 in 150 simulations). It is very unlikely to be the cause.
+6. **Season:** a link that followed the half-year's mean wind at full size would be called confirmed in 2 to 4% of cases, but stayed below the measured G (at most 617 against 782, in 150 simulations; reviewer). It is very unlikely to be the cause.
 7. **Height:** 6 to 10 km are the layers chosen in advance, not a measured height; winds at neighbouring heights are alike.
-8. Nothing was found for fixed effects of camera, pointing, direction of motion, filter or year. The largest uncertain point the reviewer could not check is the part they took over from us: star control, star cut, brightness power and weights.
+8. No fixed effect of image axis, horizontal or direction of motion was found that could make the result (reviewer). m is positive in all 34 subsets; the lowest is filter g, 0.25 +- 0.06 against 0.45 +- 0.04 in r, which the reviewer does not interpret. Not checked by the reviewer, among others: star
+   control, star cut, brightness power and weights (taken over from us), the night selection, and the ERA5 files against the originals.
 
 ## Second analysis with the frozen fit (2027-01-01, planned, without weight)
 Run as registered: the same two steps on the same images in a folder of their own, started after the result above was on record (section step 2026-12-31, 22:04 UT to 2027-01-01, 08:18 UT; test step once at 08:18 UT). Logs: `docs/wind_test_2/result/*_frozen_fit.log`.
@@ -280,4 +281,4 @@ Run as registered: the same two steps on the same images in a folder of their ow
 | More motion along the horizontal | 13 of 14 | 13 of 14 |
 
 - **The result does not depend on which of the two fits is used.** m differs by at most 0.09 on any night. Both fits share the line, the first pass and the outlier rule, so this is no check of those.
-- The frozen fit loses 8% of the sections; 592 sections are common to both. 26 of its quadrants stop at the chain's guard "wobble and brightness series not aligned" (8 of 299 in the first test's rehearsal), none with the new fit.
+- The frozen fit loses 8% of the sections; 590 of these sections are common to both. 26 of its quadrants stop at the chain's guard "wobble and brightness series not aligned" (8 of 299 in the first test's rehearsal), none with the new fit.

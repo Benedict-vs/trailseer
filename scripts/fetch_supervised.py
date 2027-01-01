@@ -32,8 +32,8 @@ HEALTH = ("https://irsa.ipac.caltech.edu/ibe/search/ztf/products/sci?WHERE=filef
 # the health check reads this much of HEALTH_FILE and wants it within HEALTH_READ_S (0.07 MB/s; below that a pass
 # cannot finish inside STALL_S)
 HEALTH_BYTES, HEALTH_READ_S = 2_000_000, 30.0
-HEADER = re.compile(r"^(\d{14}_\S+?): ")
-FAILED = re.compile(r"\s*FAILED (\d{14}_\S+?): (\w+)")
+HEADER = re.compile(r"^(\d{14}_.+?): ")                     # names may hold a space: "STARLINK-1130 (DARKSAT)"
+FAILED = re.compile(r"\s*FAILED (\d{14}_.+?): (\w+)")
 # exception names (as ztf_fetch_crossings.py prints them) that mean the transfer broke; anything else is a fault of
 # the candidate itself and is not retried for ever
 NETWORK = {"ConnectionResetError", "ConnectionAbortedError", "ConnectionRefusedError", "BrokenPipeError", "TimeoutError",

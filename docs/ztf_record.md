@@ -409,10 +409,10 @@ before the run)
 - Exploratory rerun of the wind-sign data: m +0.165 +- 0.056 (registered +0.163 +- 0.060); the second signal is the same too. Same images, so no independent confirmation.
 
 ## Added 2026-12-31: second wind test, on new nights (`docs/prereg_wind_test_2.md`, pre-registered)
-- **Both claims confirmed by the registered rules; an independent review reproduced both with own code** (`docs/wind_test_2/result/review.md`) and puts the strength at about 4 standard deviations. 16 new nights of 2022 and 2023 chosen for varied winds, 14 of them usable, 646 sections, new own-bins fit.
+- **Both claims confirmed by the registered rules; an independent review (an AI process with fresh context, same data) reproduced both with own code** (`docs/wind_test_2/result/review.md`) and puts the strength at about 4 standard deviations. 16 new nights of 2022 and 2023 chosen for varied winds, 14 of them usable, 646 sections, new own-bins fit.
 - Link between wobble and brightness follows the night's own wind at 6 to 10 km: m = +0.439 +- 0.040 of the prediction, positive on all 14 nights; 1 of 1,000,000 random permutations of the winds does as well (p = 2e-6). The horizontal term was fitted alongside.
 - The planned second analysis with the frozen fit (2027-01-01, without weight) gives the same: m = +0.442 +- 0.042, 14 of 14 nights.
 - The horizontal term is there on new nights too: more motion along the horizontal on 13 of 14 nights (p = 0.0009). Its cause is open.
 - Winds at 8 to 10 km fit best (without weight), as on the seen nights.
-- **Shaking driven by the wind is not a likely cause** (post hoc): its quarter-period term does not change sign with the wind, and the link stays with free image shaking fitted on every night (m = 0.38 to 0.42).
+- **Shaking driven by the wind is not a likely cause** (post hoc): its quarter-period term keeps its sign when the wind reverses, and the link does not; and the link stays with free image shaking, steady within a night, fitted on every night (m = 0.38 to 0.42).
 - **Not shown:** that wind-carried air makes the link (anything that acts like a vector turning with the wind would pass; moving air is the simplest candidate), the height of the air, whether the sweep speed sets the spectrum, and why the signal is less than half of the prediction.
