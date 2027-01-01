@@ -85,11 +85,13 @@ calibrated on one quadrant, then followed through every quadrant the streak cros
   Two further runs that guard against numerical noise of the streak fit agree. The signal is a sixth of what a single
   frozen layer would give, and the test says nothing about whether the satellite's speed sets the spectrum.
 - **Second wind test, on new nights (31 December 2026): both claims confirmed by the pre-registered rules**
-  ([`docs/prereg_wind_test_2.md`](docs/prereg_wind_test_2.md); reproduced by an independent review, which puts the strength at about 4 standard deviations). On 646 streak sections from 14 new nights of 2022
+  ([`docs/prereg_wind_test_2.md`](docs/prereg_wind_test_2.md); recomputed from the same data by an independent
+  reviewer, an AI process with fresh context, who puts the strength at about 4 standard deviations). On 646 streak sections from 14 new nights of 2022
   and 2023, chosen for varied winds, the link between wobble and brightness follows each night's own ERA5 wind at 6–10 km (layers chosen in advance): +0.439 ± 0.040 of the
   prediction, positive on all 14 nights, and only one of a million random exchanges of the nights' winds does as well. The second
   signal, image motion larger along the horizontal, was fitted alongside and is confirmed as well (13 of 14 nights). The test does not prove that
-  wind-carried air makes the link: anything else that acts like a vector turning with the wind would pass too. Shaking driven by the wind is not of that kind. Why the signal is less than half of the prediction is open.
+  wind-carried air makes the link: anything else that acts like a vector turning with the wind would pass too. Shaking of the
+  whole image driven by the wind is not a likely cause: the link stays when steady shaking of any direction is allowed for on every night (checked after the result). Why the signal is less than half of the prediction is open.
 - **A faster streak fit for new analyses** (December 2026): validated on unused sections with rules fixed in advance, with 4–11% less noise
   than the frozen fit in the median and one answer on different machines ([`docs/spec_own_bins_validation.md`](docs/spec_own_bins_validation.md), with its limits:
   bright, steady streaks).

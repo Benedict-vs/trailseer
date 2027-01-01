@@ -1,5 +1,5 @@
 """POST HOC checks of the second wind test (docs/prereg_wind_test_2.md, "After the result"; no weight): the link with free image shaking fitted on every night, and with the winds turned.
-Run in the folder of the test: python scripts/ztf_wind_test_2_posthoc.py"""
+Run in the folder of the test: python scripts/ztf_wind_test_2_posthoc.py [number of processes, default 6]"""
 import sys,pickle,numpy as np; sys.path[:0]=['scripts','src']; import ztf_wind_test_2 as T; from ztf_wind_test_2 import WC,BAND
 from concurrent.futures import ProcessPoolExecutor
 R=pickle.load(open(T.D/'wind2_sections_wind2.pkl','rb'))['T']; H=T.night_hours(T.D/'crossings_starlink_wind2.csv'); from collections import Counter
@@ -11,7 +11,7 @@ ANG=np.arange(0,360,10)
 def job(a):
     t,n,i=a; return T._pred((t['g'],[prof[n,i]]+[prof[m,i] for m in N]+[rot(prof[n,i],np.radians(x)) for x in ANG]))[:,ih].mean(1)
 if __name__=='__main__':
-    with ProcessPoolExecutor(12) as ex: A=np.array(list(ex.map(job,[(t,N[j],p) for t,j,p in zip(R,iN,part)],chunksize=8)))
+    with ProcessPoolExecutor(int(sys.argv[1]) if len(sys.argv)>1 else 6) as ex: A=np.array(list(ex.map(job,[(t,N[j],p) for t,j,p in zip(R,iN,part)],chunksize=8)))
     F15=np.array([t['F15'] for t in R]); q=np.array([t['q'] for t in R]); w=np.array([t['w'] for t in R]); ax=T.axis_column([t['g'] for t in R])
     s=F15[:,None,None] if F15.ndim==1 else F15[:,None]; P=(A*s)[:,:,BAND]; q,w,ax=q[:,BAND],w[:,BAND],ax[:,BAND]
     ar=lambda n:np.array([t['g'][n] for t in R],float); x,y,u,r=ar('xhat'),ar('yhat'),ar('up'),ar('right'); d=lambda a,b:(a*b).sum(1); om=ar('beam10')/(1e4*ar('X'))*206265.; e1=(d(x,u)*d(y,u)-d(x,r)*d(y,r))/om; e2=(d(x,u)*d(y,r)+d(x,r)*d(y,u))/om; nf=q.shape[1]
