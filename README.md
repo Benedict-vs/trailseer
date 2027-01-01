@@ -108,6 +108,8 @@ calibrated on one quadrant, then followed through every quadrant the streak cros
 
 The analyses were pre-registered (`docs/prereg_*.md`, committed before each run); post-hoc checks are labelled as such,
 and errors found later are recorded rather than removed.
+The commit history was rewritten once, on 2027-01-01, to remove an email address and credit lines; commit ids changed, dates and
+results did not (last section of `docs/ztf_record.md`).
 
 ## Reproducing
 

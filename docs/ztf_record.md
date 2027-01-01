@@ -416,3 +416,10 @@ before the run)
 - Winds at 8 to 10 km fit best (without weight), as on the seen nights.
 - **Shaking driven by the wind is not a likely cause** (post hoc): its quarter-period term keeps its sign when the wind reverses, and the link does not; and the link stays with free image shaking, steady within a night, fitted on every night (m = 0.38 to 0.42).
 - **Not shown:** that wind-carried air makes the link (anything that acts like a vector turning with the wind would pass; moving air is the simplest candidate), the height of the air, whether the sweep speed sets the spectrum, and why the signal is less than half of the prediction.
+
+## Added 2027-01-01: the commit history was rewritten
+- **Why:** to remove an email address of the author and the credit lines of the coding assistant. No analysis, result or decision rule changed.
+- **Changed in every affected commit:** the author's address; credit and session lines in commit messages; branch names in merge messages; one credit line in the README.
+- **Commit ids are new as a consequence.** Ids cited in the documents, including the pre-registrations, the reviews and one log, were replaced by the new ids of the same commits.
+- **Not changed:** the author and commit dates and all other file contents. Every commit was compared with its original, file by file.
+- Ids in notes, logs and copies outside this repository, and in pull requests from before this date, are the old ones. The original history and a table of old and new ids are kept privately and can be shown on request.
