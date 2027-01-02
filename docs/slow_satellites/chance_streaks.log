@@ -1,0 +1,72 @@
+
+15-25 Hz: log10(measured / Starlink median of the night) against the models; only rates where the chain is right (150+ arcsec/s)
+  20221006 DELTA 2 R/B(1)     rate   190 X 2.29: measured -0.55+-0.06 | swept -0.65 -0.74 -0.76 -0.76 -0.75 -0.88 -0.94 -0.90 | no speed dependence +0.03
+  20231010 GLOBALSTAR M023    rate   489 X 2.43: measured -0.50+-0.15 | swept -0.80 -0.78 -0.09 -0.33 -0.88 -0.93 -0.22 -0.43 | no speed dependence +0.07
+  20231115 COSMOS 712         rate   543 X 2.34: measured -0.17+-0.18 | swept -0.76 -0.74 -0.20 -0.60 -0.86 -0.91 -0.37 -0.69 | no speed dependence +0.07
+  20220709 KITSAT A (KO-23)   rate   598 X 2.05: measured -0.35+-0.10 | swept -0.24 -0.11 -0.00 -0.14 -0.29 -0.20 -0.09 -0.17 | no speed dependence +0.04
+  20231213 ONEWEB-0117        rate   672 X 2.21: measured -0.25+-0.17 | swept -0.64 -0.18 +0.02 -0.21 -0.72 -0.27 -0.10 -0.28 | no speed dependence +0.05
+  20231115 ONEWEB-0157        rate   683 X 2.13: measured +0.10+-0.12 | swept -0.14 +0.02 +0.05 -0.03 -0.19 -0.04 -0.02 -0.07 | no speed dependence +0.03
+  20231115 ONEWEB-0157        rate   683 X 2.11: measured -0.04+-0.07 | swept -0.14 +0.02 +0.05 -0.04 -0.19 -0.04 -0.02 -0.08 | no speed dependence +0.02
+  20230722 COSMOS 894         rate   752 X 1.72: measured -0.24+-0.14 | swept -0.47 -0.11 -0.05 -0.17 -0.52 -0.19 -0.15 -0.22 | no speed dependence +0.01
+  20231010 OBJECT B           rate   791 X 2.02: measured -0.06+-0.10 | swept -0.14 -0.02 -0.02 -0.08 -0.16 -0.05 -0.10 -0.11 | no speed dependence -0.01
+  20231213 COSMOS 700         rate   797 X 2.22: measured -0.18+-0.07 | swept -0.69 -0.25 +0.05 -0.25 -0.78 -0.35 -0.04 -0.29 | no speed dependence +0.06
+  20221009 COSMOS 1308        rate   838 X 2.14: measured -0.02+-0.07 | swept -0.15 -0.02 +0.06 -0.04 -0.17 -0.06 -0.03 -0.07 | no speed dependence +0.03
+  20231010 ONEWEB-0183        rate   889 X 1.41: measured -0.71+-0.14 | swept -0.87 -0.66 -0.24 -0.39 -0.93 -0.78 -0.35 -0.48 | no speed dependence -0.16
+  20231010 NOAA 14            rate   900 X 2.45: measured +0.06+-0.12 | swept +0.11 +0.09 +0.08 +0.10 +0.12 +0.11 +0.08 +0.10 | no speed dependence +0.07
+  20220921 OPS 9845 (DMSP 5D- rate  1088 X 2.06: measured +0.04+-0.08 | swept +0.18 +0.06 +0.02 +0.14 +0.18 +0.10 +0.00 +0.15 | no speed dependence +0.00
+  20220723 SL-8 R/B           rate  1102 X 2.09: measured +0.18+-0.08 | swept +0.08 +0.04 +0.01 +0.07 +0.10 +0.09 +0.01 +0.09 | no speed dependence +0.01
+  20221219 DMSP 5D-3 F15 (USA rate  1234 X 1.51: measured -0.34+-0.13 | swept -0.25 -0.16 -0.11 -0.15 -0.28 -0.17 -0.16 -0.17 | no speed dependence -0.11
+  20231010 SENTINEL-1B        rate  1261 X 2.30: measured +0.16+-0.11 | swept +0.16 +0.05 +0.03 +0.11 +0.20 +0.11 +0.07 +0.14 | no speed dependence +0.05
+  20231010 SENTINEL-1B        rate  1261 X 2.30: measured +0.09+-0.16 | swept +0.16 +0.05 +0.03 +0.12 +0.20 +0.11 +0.07 +0.14 | no speed dependence +0.05
+  20220921 ONEWEB-0412        rate  1406 X 2.07: measured +0.25+-0.10 | swept +0.21 +0.06 -0.00 +0.16 +0.23 +0.13 +0.02 +0.19 | no speed dependence +0.00
+  20220921 ONEWEB-0412        rate  1406 X 2.05: measured +0.21+-0.10 | swept +0.21 +0.05 -0.01 +0.16 +0.23 +0.13 +0.02 +0.19 | no speed dependence +0.00
+  20220709 SL-3 R/B           rate  1464 X 2.31: measured +0.33+-0.09 | swept +0.35 +0.14 +0.08 +0.19 +0.39 +0.19 +0.16 +0.26 | no speed dependence +0.10
+  20231019 KAITUO 1A          rate  1590 X 2.42: measured +0.22+-0.10 | swept +0.22 +0.08 +0.00 +0.18 +0.25 +0.17 +0.14 +0.22 | no speed dependence +0.07
+  rate < 600 n  4: measured -0.41 +- 0.12 | no speed dependence +0.05 | swept 6 km L0 8: -0.59, 10 km L0 8: -0.58, 14 km L0 8: -0.30, HV-5/7 free L0 8: -0.47, 6 km L0 25: -0.67, 10 km L0 25: -0.71, 14 km L0 25: -0.44, HV-5/7 free L0 25: -0.56
+  600-900    n  8: measured -0.16 +- 0.08 | no speed dependence +0.01 | swept 6 km L0 8: -0.39, 10 km L0 8: -0.14, 14 km L0 8: -0.00, HV-5/7 free L0 8: -0.14, 6 km L0 25: -0.44, 10 km L0 25: -0.21, 14 km L0 25: -0.09, HV-5/7 free L0 25: -0.19
+  > 900      n 10: measured +0.13 +- 0.07 | no speed dependence +0.03 | swept 6 km L0 8: +0.15, 10 km L0 8: +0.05, 14 km L0 8: +0.01, HV-5/7 free L0 8: +0.11, 6 km L0 25: +0.17, 10 km L0 25: +0.10, 14 km L0 25: +0.04, HV-5/7 free L0 25: +0.14
+  share of the Starlink power that does not follow the satellite (least squares over all chance streaks, in log; same airmass law), error from a bootstrap of the streaks:
+    single 6 km   L0  8: +0.25 [+0.12, +0.36]; chi2 swept 19, mixture 6, no speed dependence 31 for 22 streaks
+    single 10 km  L0  8: +0.15 [+0.03, +0.29]; chi2 swept 12, mixture 8, no speed dependence 31 for 22 streaks
+    single 14 km  L0  8: +0.08 [-0.30, +0.14]; chi2 swept 20, mixture 19, no speed dependence 31 for 22 streaks
+    HV-5/7 free   L0  8: +0.10 [-0.29, +0.23]; chi2 swept 9, mixture 8, no speed dependence 31 for 22 streaks
+    single 6 km   L0 25: +0.28 [+0.16, +0.41]; chi2 swept 27, mixture 6, no speed dependence 31 for 22 streaks
+    single 10 km  L0 25: +0.20 [+0.08, +0.34]; chi2 swept 17, mixture 6, no speed dependence 31 for 22 streaks
+    single 14 km  L0 25: +0.11 [-0.30, +0.17]; chi2 swept 14, mixture 12, no speed dependence 31 for 22 streaks
+    HV-5/7 free   L0 25: +0.15 [-0.10, +0.28]; chi2 swept 11, mixture 6, no speed dependence 31 for 22 streaks
+
+15-45 Hz: log10(measured / Starlink median of the night) against the models; only rates where the chain is right (350+ arcsec/s)
+  20231010 GLOBALSTAR M023    rate   489 X 2.43: measured -0.58+-0.09 | swept -1.02 -0.86 -0.36 -0.54 -1.07 -0.96 -0.44 -0.60 | no speed dependence +0.07
+  20231115 COSMOS 712         rate   543 X 2.34: measured -0.21+-0.16 | swept -0.88 -0.81 -0.51 -0.70 -0.92 -0.89 -0.63 -0.76 | no speed dependence +0.07
+  20220709 KITSAT A (KO-23)   rate   598 X 2.05: measured -0.58+-0.12 | swept -0.20 -0.27 -0.21 -0.24 -0.23 -0.30 -0.27 -0.27 | no speed dependence +0.04
+  20231213 ONEWEB-0117        rate   672 X 2.21: measured -0.25+-0.14 | swept -0.43 -0.38 -0.18 -0.32 -0.49 -0.44 -0.25 -0.37 | no speed dependence +0.06
+  20231115 ONEWEB-0157        rate   683 X 2.11: measured -0.11+-0.05 | swept -0.13 -0.07 -0.05 -0.08 -0.14 -0.08 -0.10 -0.10 | no speed dependence +0.02
+  20231115 ONEWEB-0157        rate   683 X 2.13: measured +0.18+-0.08 | swept -0.13 -0.07 -0.05 -0.08 -0.14 -0.08 -0.10 -0.09 | no speed dependence +0.02
+  20230722 COSMOS 894         rate   752 X 1.72: measured -0.42+-0.09 | swept -0.36 -0.26 -0.24 -0.28 -0.41 -0.29 -0.32 -0.32 | no speed dependence +0.01
+  20231010 OBJECT B           rate   791 X 2.02: measured -0.23+-0.07 | swept -0.18 -0.10 -0.15 -0.16 -0.19 -0.12 -0.19 -0.18 | no speed dependence -0.01
+  20231213 COSMOS 700         rate   797 X 2.22: measured -0.13+-0.04 | swept -0.60 -0.45 -0.09 -0.32 -0.66 -0.51 -0.15 -0.35 | no speed dependence +0.06
+  20221009 COSMOS 1308        rate   838 X 2.14: measured -0.08+-0.05 | swept -0.16 -0.12 -0.06 -0.10 -0.17 -0.14 -0.11 -0.12 | no speed dependence +0.03
+  20231010 ONEWEB-0183        rate   889 X 1.41: measured -0.87+-0.09 | swept -0.72 -0.79 -0.45 -0.54 -0.76 -0.88 -0.51 -0.60 | no speed dependence -0.17
+  20231010 NOAA 14            rate   900 X 2.45: measured +0.06+-0.08 | swept +0.13 +0.11 +0.08 +0.09 +0.14 +0.12 +0.08 +0.10 | no speed dependence +0.07
+  20220921 OPS 9845 (DMSP 5D- rate  1088 X 2.06: measured +0.00+-0.05 | swept +0.17 +0.13 -0.01 +0.15 +0.17 +0.14 +0.02 +0.15 | no speed dependence -0.01
+  20220723 SL-8 R/B           rate  1102 X 2.09: measured +0.07+-0.05 | swept +0.01 +0.09 +0.01 +0.06 +0.02 +0.12 -0.03 +0.07 | no speed dependence +0.01
+  20230722 ONEWEB-0116        rate  1184 X 1.01: measured -0.15+-0.08 | swept -0.60 -0.49 -0.55 -0.53 -0.65 -0.51 -0.63 -0.58 | no speed dependence -0.22
+  20221219 DMSP 5D-3 F15 (USA rate  1234 X 1.51: measured -0.27+-0.08 | swept -0.26 -0.25 -0.19 -0.19 -0.28 -0.26 -0.21 -0.22 | no speed dependence -0.11
+  20231010 SENTINEL-1B        rate  1261 X 2.30: measured +0.24+-0.09 | swept +0.26 +0.14 +0.09 +0.16 +0.28 +0.18 +0.13 +0.18 | no speed dependence +0.05
+  20231010 SENTINEL-1B        rate  1261 X 2.30: measured +0.22+-0.07 | swept +0.26 +0.14 +0.09 +0.15 +0.28 +0.18 +0.13 +0.18 | no speed dependence +0.05
+  20220921 ONEWEB-0412        rate  1406 X 2.07: measured +0.14+-0.06 | swept +0.25 +0.17 +0.02 +0.20 +0.26 +0.20 +0.07 +0.21 | no speed dependence -0.01
+  20220921 ONEWEB-0412        rate  1406 X 2.05: measured +0.17+-0.07 | swept +0.26 +0.17 +0.02 +0.20 +0.27 +0.20 +0.07 +0.21 | no speed dependence -0.01
+  20220709 SL-3 R/B           rate  1464 X 2.31: measured +0.25+-0.05 | swept +0.42 +0.26 +0.15 +0.28 +0.45 +0.33 +0.21 +0.33 | no speed dependence +0.10
+  20231019 KAITUO 1A          rate  1590 X 2.42: measured +0.53+-0.06 | swept +0.30 +0.18 +0.13 +0.22 +0.33 +0.23 +0.20 +0.25 | no speed dependence +0.06
+  rate < 600 n  3: measured -0.47 +- 0.14 | no speed dependence +0.06 | swept 6 km L0 8: -0.70, 10 km L0 8: -0.65, 14 km L0 8: -0.35, HV-5/7 free L0 8: -0.48, 6 km L0 25: -0.74, 10 km L0 25: -0.72, 14 km L0 25: -0.43, HV-5/7 free L0 25: -0.53
+  600-900    n  8: measured -0.23 +- 0.08 | no speed dependence +0.00 | swept 6 km L0 8: -0.33, 10 km L0 8: -0.27, 14 km L0 8: -0.15, HV-5/7 free L0 8: -0.23, 6 km L0 25: -0.36, 10 km L0 25: -0.31, 14 km L0 25: -0.21, HV-5/7 free L0 25: -0.26
+  > 900      n 11: measured +0.12 +- 0.06 | no speed dependence -0.00 | swept 6 km L0 8: +0.11, 10 km L0 8: +0.06, 14 km L0 8: -0.01, HV-5/7 free L0 8: +0.07, 6 km L0 25: +0.12, 10 km L0 25: +0.09, 14 km L0 25: +0.01, HV-5/7 free L0 25: +0.08
+  share of the Starlink power that does not follow the satellite (least squares over all chance streaks, in log; same airmass law), error from a bootstrap of the streaks:
+    single 6 km   L0  8: +0.24 [+0.09, +0.44]; chi2 swept 30, mixture 16, no speed dependence 45 for 22 streaks
+    single 10 km  L0  8: +0.16 [+0.01, +0.37]; chi2 swept 20, mixture 14, no speed dependence 45 for 22 streaks
+    single 14 km  L0  8: -0.03 [-0.30, +0.30]; chi2 swept 20, mixture 20, no speed dependence 45 for 22 streaks
+    HV-5/7 free   L0  8: +0.10 [-0.14, +0.34]; chi2 swept 18, mixture 16, no speed dependence 45 for 22 streaks
+    single 6 km   L0 25: +0.26 [+0.11, +0.52]; chi2 swept 34, mixture 16, no speed dependence 45 for 22 streaks
+    single 10 km  L0 25: +0.19 [+0.05, +0.35]; chi2 swept 24, mixture 14, no speed dependence 45 for 22 streaks
+    single 14 km  L0 25: +0.07 [-0.27, +0.38]; chi2 swept 18, mixture 18, no speed dependence 45 for 22 streaks
+    HV-5/7 free   L0 25: +0.14 [-0.07, +0.36]; chi2 swept 18, mixture 15, no speed dependence 45 for 22 streaks

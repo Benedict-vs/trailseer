@@ -423,3 +423,8 @@ before the run)
 - **Commit ids are new as a consequence.** Ids cited in the documents, including the pre-registrations, the reviews and one log, were replaced by the new ids of the same commits.
 - **Not changed:** the author and commit dates and all other file contents. Every commit was compared with its original, file by file.
 - Ids in notes, logs and copies outside this repository, and in pull requests from before this date, are the old ones. The original history and a table of old and new ids are kept privately and can be shown on request.
+
+## Added 2027-01-02: can slower satellites decide the speed question? (`docs/slow_satellites.md`; exploratory feasibility, not reviewed)
+- Rocket stages on high orbits cross ZTF images 3 to 10 times slower than Starlink at the same elevation. Swept air predicts 4 to 9 times less wobble at 15-25 Hz, against a factor of about 2 for OneWeb.
+- 22 chance streaks of slower satellites in images on disk: the wobble falls with speed about as predicted. Only four are slower than 600 arcsec/s, and a pattern fixed on the detector is not excluded.
+- 106 unseen passes on 39 nights with Starlink images on disk, about 4 GB, would decide whether the speed matters. Not registered, nothing downloaded.
