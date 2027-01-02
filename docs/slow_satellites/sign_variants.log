@@ -1,22 +1,24 @@
 claim 5 alone, 400 simulated tests per entry: share with p <= 0.01 [%], about 44 / 83 usable slow streaks
-                                    (0)       (1)       (2)       (3)       (4)       (5)       (6)       (7)       (8)       (9)
+                                        (0)       (1)       (2)       (3)       (4)       (5)       (6)       (7)       (8)       (9)      (10)
 (0) swept 10 km, wind wrong
 (1) swept HV-5/7 L0 8, wind wrong
 (2) swept 10 km, wind wrong, 25% shared
-(3) pattern
-(4) pattern + 25% along 10 km wind
-(5) pattern + 50% along 10 km wind
-(6) pattern + 50% along surface wind
-(7) pattern + 25% air moved by the wind only
-(8) pattern + 25% along 10 km wind, +40% on east-wind nights
-(9) pattern + 25% along 10 km wind, +100% on east-wind nights
-slow: none                      63 / 92   40 / 61   10 / 17     0 / 1    7 / 15   19 / 26    8 / 17     0 / 1   32 / 59   49 / 77
-slow: E                         52 / 82   36 / 57    9 / 16     0 / 2     6 / 8   15 / 16    7 / 15     0 / 1   30 / 54   48 / 76
-slow: E,10,0                    45 / 73   28 / 46    6 / 11     0 / 1     1 / 0     2 / 2     2 / 4     0 / 0   14 / 25   24 / 48
-slow: E,10,0,air                40 / 68   25 / 42     4 / 9     0 / 2     1 / 0     2 / 2     2 / 2     1 / 2   12 / 26   23 / 48
-slow: E,air                     55 / 83   36 / 57    9 / 16     0 / 2    9 / 18   21 / 33    6 / 15     1 / 2   39 / 70   56 / 87
-slow: 10,0,air                  43 / 78   24 / 45    5 / 11     0 / 2     1 / 0     3 / 2     2 / 3     1 / 2   14 / 24   25 / 48
-slow: E,10,0,air,iso            46 / 78   24 / 48    7 / 12     1 / 2     1 / 1     1 / 1     1 / 1     1 / 2   11 / 19   17 / 40
-slow: E,10,0,east               30 / 55   22 / 42     4 / 8     1 / 2     1 / 0     2 / 1     2 / 4     0 / 0     4 / 4     4 / 9
-all: E,10,0                     66 / 93   50 / 70   16 / 28     0 / 1     1 / 2     4 / 2     2 / 3     0 / 0    9 / 17   20 / 36
-all: E,10,0,east                56 / 89   42 / 66   14 / 25     0 / 2     1 / 1     2 / 2     2 / 3     0 / 0     3 / 4     3 / 5
+(3) pattern, control group the same at any speed
+(4) pattern
+(5) pattern + 25% along 10 km wind
+(6) pattern + 50% along 10 km wind
+(7) pattern + 50% along surface wind
+(8) pattern + 25% air moved by the wind only
+(9) pattern + 25% along 10 km wind, +40% on east-wind nights
+(10) pattern + 25% along 10 km wind, +100% on east-wind nights
+slow: none                          63 / 92   40 / 61   10 / 17     0 / 1     1 / 1   11 / 10   13 / 30    8 / 17     1 / 0   34 / 60   48 / 76
+slow: E                             52 / 82   36 / 57    9 / 16     0 / 2     2 / 1     8 / 8   10 / 20    6 / 17     1 / 0   32 / 57   49 / 75
+slow: E,10,0                        45 / 73   28 / 46    6 / 11     0 / 1     1 / 0     2 / 1     2 / 2     2 / 5     0 / 0   12 / 26   26 / 53
+slow: E,10,0,air                    40 / 68   25 / 42     4 / 9     0 / 2     1 / 0     1 / 1     1 / 2     2 / 4     1 / 0   12 / 26   25 / 51
+slow: E,air                         55 / 83   36 / 57    9 / 16     0 / 2     2 / 1   14 / 14   16 / 34    7 / 17     1 / 1   40 / 71   57 / 88
+slow: 10,0,air                      43 / 78   24 / 45    5 / 11     0 / 2     2 / 0     1 / 2     2 / 3     2 / 4     1 / 0   14 / 27   28 / 51
+slow: E,10,0,air,iso                46 / 78   24 / 48    7 / 12     1 / 2     1 / 0     1 / 1     0 / 1     1 / 2     2 / 0    9 / 20   18 / 41
+slow: E,10,0,east                   30 / 55   22 / 42     4 / 8     1 / 2     1 / 0     0 / 1     1 / 2     2 / 5     0 / 0     3 / 5     6 / 5
+all: E,10,0                         66 / 93   50 / 70   16 / 28     0 / 2     0 / 1     2 / 1     2 / 4     2 / 4     0 / 0   10 / 16   20 / 42
+all: E,10,0,east                    56 / 89   42 / 66   14 / 25     0 / 1     1 / 2     1 / 1     2 / 4     2 / 3     0 / 0     2 / 4     5 / 5
+all: E,10,0,east, speed law each    51 / 86   39 / 65   13 / 23     0 / 1     1 / 1     1 / 1     1 / 3     1 / 3     0 / 0     2 / 3     5 / 4

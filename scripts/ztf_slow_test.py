@@ -181,8 +181,8 @@ def statistics(S: Setup, y, e, slow, rng, nperm=100000, nboot=1000, full=True):
         return out, sl
     g, s_ = gain(np.arange(nc)[None]); o["G3"], o["m3"] = float(g[0]), float(s_[0]); o["p3"] = float((1 + (gain(np.array([r3.permutation(nc) for _ in range(nperm)]))[0] >= g[0]).sum()) / (1 + nperm))
     o["p4"] = float((1 + (gain(r4.integers(0, TURNS, (nperm, nc)), turn_)[0] >= g[0]).sum()) / (1 + nperm))       # claim 4: true wind direction against random ones, one turn per night
-    # claim 5: only the SIGN of the wind (head wind against tail wind). D = half the difference between true and reversed wind; everything that does not depend on the sign is removed. All streaks, with an offset for each group
-    a, b = S.turned[:, 0], S.turned[:, TURNS // 2]; D, E = (a - b) / 2, (a + b) / 2; w5 = 1 / np.sqrt(e ** 2 + SCAT ** 2); c5, n5 = np.unique(S.col, return_inverse=True); q5, _ = np.linalg.qr(np.column_stack([np.ones(len(y)), ~slow, S.lrate, E, S.shake]) * w5[:, None]); y5 = y * w5; y5 = y5 - q5 @ (q5.T @ y5)
+    # claim 5: only the SIGN of the wind (head wind against tail wind). D = half the difference between true and reversed wind; everything that does not depend on the sign is removed. All streaks, with an offset and a power law in the speed for each group
+    a, b = S.turned[:, 0], S.turned[:, TURNS // 2]; D, E = (a - b) / 2, (a + b) / 2; w5 = 1 / np.sqrt(e ** 2 + SCAT ** 2); c5, n5 = np.unique(S.col, return_inverse=True); q5, _ = np.linalg.qr(np.column_stack([np.ones(len(y)), ~slow, S.lrate, ~slow * S.lrate, E, S.shake]) * w5[:, None]); y5 = y * w5; y5 = y5 - q5 @ (q5.T @ y5)
     def rev(f): M = f[:, n5] * (D * w5); M = M - (M @ q5) @ q5.T; xy, xx = M @ y5, (M ** 2).sum(1); return np.sign(xy) * xy ** 2 / xx, xy / xx
     g5, s5 = rev(np.ones((1, len(c5)))); o["G5"], o["m5"] = float(g5[0]), float(s5[0]); o["p5"] = float((1 + sum(int((rev(r5.integers(0, 2, (b_, len(c5))) * 2. - 1)[0] >= g5[0]).sum()) for b_ in [min(2000, nperm - c_) for c_ in range(0, nperm, 2000)])) / (1 + nperm)); return o
 
@@ -211,7 +211,7 @@ def select(M, S):
     from collections import Counter
     why = []
     for i, r in enumerate(M):
-        c = ("error: " + r["error"]) if r["error"] else r["cut"] or ("image flagged as unusable" if int(r["infobits"] or 0) & UNUSABLE else "no Starlink reference" if not np.isfinite(S.ref[i]) else "too short or dark" if r["dur"] < DUR_MIN[r["group"]] else "flashing or gaps" if r["dark"] > DARK_MAX or r["miss"] > MISS_MAX else "pixel-grid lines" if r["bins"] < BINS_MIN else
+        c = ("error: " + r["error"]) if r["error"] else r["cut"] or ("image flagged as unusable" if int(r["infobits"] or 0) & UNUSABLE else "no Starlink reference" if not np.isfinite(S.ref[i]) else "fit gave no number" if not np.all(np.isfinite([r["A"], r["e"], r["noise"]])) else "too short or dark" if r["dur"] < DUR_MIN[r["group"]] else "flashing or gaps" if r["dark"] > DARK_MAX or r["miss"] > MISS_MAX else "pixel-grid lines" if r["bins"] < BINS_MIN else
                                                              "too noisy" if not r["noise"] / S.X[i] <= NOISE_MAX * 10 ** S.ref[i] else ""); why.append(c)
     return np.flatnonzero([w == "" for w in why]), {g: Counter(w or "kept" for w, r in zip(why, M) if r["group"] == g) for g in "SC"}
 
@@ -230,7 +230,9 @@ def main():
         for i in todo: M[i] = dict(L[i], cut="image not available", error="") if pid(L[i]) in lost else next(new)
         pickle.dump(M, open(pk, "wb")); S = Setup(L, ref, W, True); _, c = select(M, S); print("planned", {g: sum(r["group"] == g for r in L) for g in "SC"}); [print(f"group {g}:", dict(v)) for g, v in c.items()]; err = sum(bool(m["error"]) for m in M); print("technical errors:", err, "- repair them before the test" if err else ""); [print("  ", m["filefracday"], m["name"], m["error"]) for m in M if m["error"]]; return
     res = a.out / "slow_result.pkl"; assert not res.exists(), f"{res} exists: the test runs once"; M = pickle.load(open(pk, "rb")); assert not any(m["error"] for m in M), "technical errors in the measurement"
+    assert len(M) == len(L) and all(m[c] == r[c] for m, r in zip(M, L) for c in ("group", "filefracday", "norad", "ccd", "qid", "rate")), "the saved measurements belong to another list"
     S = Setup(L, ref, W, True); k, c = select(M, S); [print(f"group {g}:", dict(v)) for g, v in c.items()]; S2 = Setup([L[i] for i in k], ref, W); A = np.array([M[i]["A"] for i in k]) / S2.X / 10 ** S2.ref; e = .434 * np.array([M[i]["e"] for i in k]) / S2.X / 10 ** S2.ref / np.maximum(A, .1); y = np.log10(np.maximum(A, FLOOR)); slow = np.array([M[i]["group"] == "S" for i in k])
+    assert np.isfinite(y).all() and np.isfinite(e).all(), "a value is not finite"
     o = statistics(S2, y, e, slow, np.random.default_rng(20270102)); v = verdicts(o); pickle.dump(dict(stat=o, verdict=v, y=y, e=e, keep=k), open(res, "wb")); report(o, v)
     for i, j in enumerate(k): print(f"  {M[j]['group']} {L[j]['night']} {L[j]['name'][:22]:22s} rate {S2.rate[i]:5.0f} airmass {S2.X[i]:.2f} offset {M[j]['off']:+.0f} px turn {M[j]['turn']:+.2f} deg: {y[i]:+.2f} +- {e[i]:.2f}; swept " + " ".join(f"{x:+.2f}" for x in S2.swept[i]))
 

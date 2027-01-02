@@ -12,7 +12,7 @@ CLAIM 2 VOID: share that does not follow the satellite
    HV-5/7 free   L0 25: +0.18 [-0.50, +1.09]; chi2 best 4, share 0 4, share 1 6
 CLAIM 3 VOID: own winds m -0.06, gain -0.0, p 0.22
 CLAIM 4 VOID: true wind direction against random directions, p 0.63
-CLAIM 5 VOID: head wind against tail wind, m -0.11, gain -0.0, p 0.66
+CLAIM 5 VOID: head wind against tail wind, m -0.12, gain -0.0, p 0.65
 AIR SWEPT BY THE SATELLITE: void
   C 20231010 SENTINEL-1B            rate  1251 airmass 2.30 offset -132 px turn +0.00 deg: +0.11 +- 0.10; swept +0.11 -0.00 -0.03 +0.05 +0.16 +0.05 +0.02 +0.09
   S 20221009 COSMOS 1308            rate   842 airmass 2.14 offset -12 px turn -0.02 deg: -0.03 +- 0.07; swept -0.19 -0.06 +0.01 -0.08 -0.23 -0.10 -0.06 -0.12
