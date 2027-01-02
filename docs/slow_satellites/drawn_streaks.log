@@ -1,0 +1,15 @@
+measured and true band power in units of a Starlink streak; kept of 5 per case
+steady, peak 400               wobble 1.0: | 160: 3 kept 1.11 / 0.88, ratio 1.26 | 300: 4 kept 1.13 / 1.04, ratio 1.08 | 580: 3 kept 1.01 / 1.00, ratio 1.01 
+steady, peak 400               wobble 0.2: | 160: 3 kept 0.19 / 0.18, ratio 1.06 | 300: 4 kept 0.22 / 0.21, ratio 1.05 | 580: 3 kept 0.22 / 0.20, ratio 1.08 
+steady, peak 150               wobble 1.0: | 160: 1 kept 1.09 / 0.92, ratio 1.19 | 300: 4 kept 1.11 / 1.04, ratio 1.06 | 580: 3 kept 1.07 / 1.00, ratio 1.07 
+steady, peak 150               wobble 0.2: | 160: 0 kept ['grid', 'noisy'] | 300: 4 kept 0.23 / 0.21, ratio 1.11 | 580: 3 kept 0.22 / 0.20, ratio 1.13 
+steady, peak 80                wobble 1.0: | 160: 0 kept ['grid', 'noisy'] | 300: 0 kept ['grid', 'noisy'] | 580: 3 kept 1.10 / 1.00, ratio 1.10 
+steady, peak 80                wobble 0.2: | 160: 0 kept ['grid', 'noisy'] | 300: 0 kept ['grid', 'noisy'] | 580: 3 kept 0.20 / 0.19, ratio 1.06 
+flicker 60% at 0.4 s           wobble 1.0: | 160: 3 kept 1.01 / 0.88, ratio 1.14 | 300: 4 kept 1.09 / 1.04, ratio 1.04 | 580: 3 kept 1.00 / 1.00, ratio 1.00 
+flicker 60% at 0.4 s           wobble 0.2: | 160: 3 kept 0.18 / 0.18, ratio 1.02 | 300: 4 kept 0.22 / 0.21, ratio 1.04 | 580: 3 kept 0.20 / 0.20, ratio 0.98 
+flicker 95% at 1.5 s           wobble 1.0: | 160: 0 kept ['short'] | 300: 0 kept ['short'] | 580: 0 kept ['short'] 
+flicker 95% at 1.5 s           wobble 0.2: | 160: 0 kept ['short'] | 300: 0 kept ['short'] | 580: 0 kept ['short'] 
+flashes, dark 30% of the time  wobble 1.0: | 160: 0 kept ['too short or dark'] | 300: 0 kept ['short'] | 580: 0 kept ['short'] 
+flashes, dark 30% of the time  wobble 0.2: | 160: 0 kept ['too short or dark'] | 300: 0 kept ['short'] | 580: 0 kept ['short'] 
+lit on 60% of the line         wobble 1.0: | 160: 3 kept 1.12 / 0.90, ratio 1.24 | 300: 4 kept 1.15 / 1.05, ratio 1.10 | 580: 0 kept ['short'] 
+lit on 60% of the line         wobble 0.2: | 160: 3 kept 0.19 / 0.18, ratio 1.03 | 300: 4 kept 0.23 / 0.21, ratio 1.08 | 580: 0 kept ['short'] 

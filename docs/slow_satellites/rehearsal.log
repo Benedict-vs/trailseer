@@ -1,0 +1,27 @@
+group S: {'too short or dark': 27, 'too noisy': 15, 'pixel-grid lines': 3, 'kept': 7, 'flashing or gaps': 1}
+group C: {'too short or dark': 11, 'kept': 7, 'too noisy': 12, 'pixel-grid lines': 2, 'no Starlink reference': 1}
+CLAIM 1 VOID: slow satellites -0.265 +- 0.092 dex (7 streaks, 7 nights), p 0.014; fast control +0.121 +- 0.022 (7), difference p 0.013
+CLAIM 2 VOID: share that does not follow the satellite
+   single 6 km   L0  8: +0.27 [+0.02, +0.62]; chi2 best 4, share 0 10, share 1 12
+   single 10 km  L0  8: +0.07 [-0.37, +0.31]; chi2 best 2, share 0 3, share 1 12
+   single 14 km  L0  8: +0.06 [-0.50, +0.07]; chi2 best 5, share 0 5, share 1 12
+   HV-5/7 free   L0  8: +0.08 [-0.38, +0.37]; chi2 best 3, share 0 3, share 1 12
+   single 6 km   L0 25: +0.30 [+0.06, +0.64]; chi2 best 4, share 0 13, share 1 12
+   single 10 km  L0 25: +0.13 [-0.12, +0.45]; chi2 best 2, share 0 4, share 1 12
+   single 14 km  L0 25: +0.10 [-0.50, +0.13]; chi2 best 3, share 0 4, share 1 12
+   HV-5/7 free   L0 25: +0.12 [-0.21, +0.43]; chi2 best 2, share 0 4, share 1 12
+CLAIM 3 VOID: own winds m +0.08, gain +0.0, p 0.15
+  C 20231010 SENTINEL-1B            rate  1261 airmass 2.30: +0.11 +- 0.10; swept +0.11 -0.00 -0.03 +0.05 +0.16 +0.05 +0.02 +0.09
+  S 20221009 COSMOS 1308            rate   838 airmass 2.14: -0.03 +- 0.07; swept -0.19 -0.06 +0.01 -0.08 -0.23 -0.10 -0.06 -0.12
+  S 20231213 COSMOS 700             rate   797 airmass 2.22: -0.25 +- 0.07; swept -0.74 -0.32 -0.01 -0.30 -0.82 -0.42 -0.09 -0.35
+  C 20220921 UNISAT-5               rate  1140 airmass 2.36: -0.04 +- 0.11; swept +0.05 +0.00 -0.00 +0.08 +0.06 +0.02 +0.00 +0.06
+  S 20221006 DELTA 2 R/B(1)         rate   190 airmass 2.29: -0.66 +- 0.06; swept -0.73 -0.81 -0.79 -0.83 -0.81 -0.96 -1.00 -0.96
+  S 20231115 ONEWEB-0157            rate   683 airmass 2.11: -0.14 +- 0.07; swept -0.18 -0.03 +0.02 -0.06 -0.21 -0.08 -0.06 -0.10
+  C 20220921 ONEWEB-0412            rate  1406 airmass 2.05: +0.09 +- 0.10; swept +0.09 -0.00 -0.02 +0.12 +0.13 +0.05 +0.01 +0.11
+  C 20220921 ONEWEB-0412            rate  1406 airmass 2.07: +0.11 +- 0.10; swept +0.09 -0.00 -0.02 +0.11 +0.12 +0.04 +0.01 +0.11
+  C 20220921 OPS 9845 (DMSP 5D-2 F6 rate  1088 airmass 2.06: +0.11 +- 0.08; swept +0.12 +0.02 -0.00 +0.06 +0.15 +0.07 +0.00 +0.09
+  S 20220709 KITSAT A (KO-23)       rate   598 airmass 2.05: -0.53 +- 0.11; swept -0.43 -0.20 -0.06 -0.17 -0.47 -0.28 -0.18 -0.25
+  C 20220709 SL-3 R/B               rate  1464 airmass 2.31: +0.14 +- 0.08; swept +0.12 +0.00 -0.04 +0.12 +0.17 +0.06 +0.02 +0.14
+  C 20220723 SL-8 R/B               rate  1102 airmass 2.09: +0.17 +- 0.08; swept -0.03 +0.01 +0.01 +0.02 -0.04 +0.02 -0.02 +0.02
+  S 20220920 ONEWEB-0130            rate   754 airmass 1.91: -0.07 +- 0.12; swept +0.18 +0.05 -0.01 +0.15 +0.20 +0.07 -0.07 +0.12
+  S 20221013 ONEWEB-0045            rate   654 airmass 2.38: -0.16 +- 0.12; swept -0.78 -0.30 -0.03 -0.28 -0.86 -0.41 -0.15 -0.35

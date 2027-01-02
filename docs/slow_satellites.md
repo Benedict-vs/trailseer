@@ -73,3 +73,6 @@ The share itself would be known to about +- 0.06 from the noise; the choice of m
 
 ## Before a registration
 Fix the rules for brightness, flashing and pixel-grid loss; validate the fit on faint and flashing slow streaks; write the candidate list; have it reviewed by a fresh reader. The passes are not to be looked at before.
+
+## Added later the same day: the draft test differs from the proposal above
+`docs/draft_slow_satellites.md` takes every large object, not only rocket stages, and works out pixel-grid lines and time in the image before choosing a pass: 130 slow passes on the same 39 nights. It adds 75 fast satellites as a control, so the download is 7.8 GB instead of 4.
