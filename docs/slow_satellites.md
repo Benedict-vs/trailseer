@@ -35,7 +35,7 @@ All objects of the Space-Track catalogue were propagated through the 895 exposur
 - **They do not exclude a pattern fixed on the detector** (power proportional to speed, so a slope of +1; chi-squared 15).
 - The brightness limit was chosen after seeing the streaks' brightness, not their wobble.
 
-**Does the fit work on slow streaks?** Streaks drawn with a known wobble come back right at 15-25 Hz from 190 arcsec/s on (1.07 to 1.16 at 190, 0.98 to 1.04 from 350 on) and at 15-45 Hz from 350 arcsec/s on (1.02 to 1.11). At 190 arcsec/s 25-45 Hz is not usable.
+**Does the fit work on slow streaks?** Streaks drawn with a known wobble come back right at 15-25 Hz from 190 arcsec/s on (1.07 to 1.16 at 190, 0.98 to 1.04 from 350 on) and at 15-45 Hz from 350 arcsec/s on (1.02 to 1.11; `known_wobble_rates.log`, `known_wobble_angles.log`). At 190 arcsec/s 25-45 Hz is not usable.
 Pixel-grid lines fall into the band for slow streaks; at some angles they leave no usable frequency.
 
 ## Proposed test
@@ -61,7 +61,7 @@ The share itself would be known to about +- 0.06 from the noise; the choice of m
 |---|---|
 | Airmass | matched within about 0.2 in log power by the choice of passes; no regression on airmass needed |
 | Turbulence changes in the night (evening and morning differ by a factor of 2) | Starlink within 1.5 hours; night as unit |
-| Detector pattern fixed in pixels: predicts nearly the same drop (-0.78 against -0.63 to -0.96) | only claim 3 separates it. Claim 1 alone would not prove swept air |
+| Detector pattern fixed in pixels: predicts nearly the same drop (-0.78 against -0.63 to -0.96) | only the claims on the wind separate it (claims 3 to 5 of the draft). Claim 1 alone would not prove swept air |
 | Blurring along the streak, larger for slow satellites | correction checked with known wobble; no band where less than 15% of the power is left |
 | Noise of faint streaks | noise taken from each streak; negative powers must be kept, not dropped by a logarithm |
 | Tumbling stages: brightness changes, light centre moving over a 10 m body (0.5 arcsec at 4000 km) | slow (seconds); would add wobble and so work against the claim. Flashing streaks need a cut fixed in advance |
@@ -77,7 +77,7 @@ Fix the rules for brightness, flashing and pixel-grid loss; validate the fit on 
 
 ## Added later the same day
 **The draft test differs from the proposal above.** `docs/draft_slow_satellites.md` takes every large object, not only rocket stages, and works out pixel-grid lines and time in the image before choosing a pass: 136 slow passes on the same 39 nights. It adds 75 fast satellites as a control (8 GB in all)
-and a fourth claim on the direction of the wind. Its power table replaces the one above: if the air is swept, the speed is nearly certain to be confirmed, but the cause only in 22 to 100% of cases.
+and two more claims on the wind: its direction, and head wind against tail wind. The last one is needed because shaking of the telescope along the wind could pass all the others. Its power table replaces the one above: if the air is swept, the speed is nearly certain to be confirmed, but the cause only in 5 to 71% of cases.
 
 **Corrections after the review:** the speed exponents quoted for Starlink alone had come from the fit with the chance streaks (+0.13 instead of +0.09); the OneWeb range began at 0.4; "speed matters" had been drawn from the chi-squared, which does not show it, and is now based on the slope; "the lead is carried by a few
 of them" was wrong; one 96% was 95%.

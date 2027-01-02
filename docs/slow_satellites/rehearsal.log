@@ -2,16 +2,18 @@ group S: {'too short or dark': 26, 'too noisy': 16, 'pixel-grid lines': 4, 'kept
 group C: {'too short or dark': 10, 'kept': 8, 'too noisy': 12, 'pixel-grid lines': 2, 'no Starlink reference': 1}
 CLAIM 1 VOID: slow satellites -0.212 +- 0.082 dex (6 streaks, 6 nights), p 0.024; fast control +0.123 +- 0.010 (8), difference p 0.013
 CLAIM 2 VOID: share that does not follow the satellite
-   single 6 km   L0  8: +0.46 [-0.10, +1.07]; chi2 best 4, share 0 12, share 1 6
+   single 6 km   L0  8: +0.46 [-0.12, +1.07]; chi2 best 4, share 0 12, share 1 6
    single 10 km  L0  8: +0.08 [-0.50, +0.84]; chi2 best 3, share 0 4, share 1 6
    single 14 km  L0  8: -0.50 [-0.50, +1.50]; chi2 best 5, share 0 5, share 1 6
-   HV-5/7 free   L0  8: +0.14 [-0.50, +1.40]; chi2 best 4, share 0 4, share 1 6
-   single 6 km   L0 25: +0.49 [-0.01, +1.08]; chi2 best 4, share 0 15, share 1 6
+   HV-5/7 free   L0  8: +0.14 [-0.50, +1.37]; chi2 best 4, share 0 4, share 1 6
+   single 6 km   L0 25: +0.49 [-0.04, +1.08]; chi2 best 4, share 0 15, share 1 6
    single 10 km  L0 25: +0.23 [-0.50, +0.88]; chi2 best 3, share 0 4, share 1 6
-   single 14 km  L0 25: -0.50 [-0.50, +0.09]; chi2 best 2, share 0 3, share 1 6
+   single 14 km  L0 25: -0.50 [-0.50, +0.12]; chi2 best 2, share 0 3, share 1 6
    HV-5/7 free   L0 25: +0.18 [-0.50, +1.09]; chi2 best 4, share 0 4, share 1 6
 CLAIM 3 VOID: own winds m -0.06, gain -0.0, p 0.22
 CLAIM 4 VOID: true wind direction against random directions, p 0.63
+CLAIM 5 VOID: head wind against tail wind, m -0.15, gain -0.0, p 0.89
+AIR SWEPT BY THE SATELLITE: void
   C 20231010 SENTINEL-1B            rate  1251 airmass 2.30 offset -132 px turn +0.00 deg: +0.11 +- 0.10; swept +0.11 -0.00 -0.03 +0.05 +0.16 +0.05 +0.02 +0.09
   S 20221009 COSMOS 1308            rate   842 airmass 2.14 offset -12 px turn -0.02 deg: -0.03 +- 0.07; swept -0.19 -0.06 +0.01 -0.08 -0.23 -0.10 -0.06 -0.12
   S 20231213 COSMOS 700             rate   797 airmass 2.22 offset -22 px turn +0.01 deg: -0.25 +- 0.07; swept -0.74 -0.32 -0.01 -0.30 -0.82 -0.42 -0.09 -0.35

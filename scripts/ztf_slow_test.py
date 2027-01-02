@@ -1,10 +1,9 @@
 #!/usr/bin/env python
 """Does the satellite's speed set the strength of the streak wobble? Test with slow satellites (docs/draft_slow_satellites.md).
 
-  inputs    list of planned passes, Starlink reference table and winds (private orbit files needed; run before the registration, files committed)
   measure   fits the planned images; prints only how many streaks each cut removes, never a wobble strength
   test      statistics and verdicts; once
-  selftest  the same statistics on invented data with known truth
+The inputs come from scripts/slow_satellites/{sample,inputs}.py; scripts/slow_satellites/testpower.py runs the same statistics on invented data.
 usage: ztf_slow_test.py measure|test --images DIR --out DIR [--workers 14] [--list CSV]"""
 from __future__ import annotations
 
@@ -82,11 +81,14 @@ def extend(a, b, px=200.):
     u = (b - a) / np.hypot(*(b - a)); return a - px * u, b + px * u
 
 
+def image_files(r, d): return sorted(Path(d).glob(f"{r['filefracday']}_*c{int(r['ccd']):02d}*q{r['qid']}*/*sciimg.fits"))
+
+
 def measure_one(a):
     r, d = a; warnings.simplefilter("ignore")
     try:
         from astropy.io import fits; from astropy.wcs import WCS
-        f = sorted(Path(d).glob(f"{r['filefracday']}_*c{int(r['ccd']):02d}*q{r['qid']}*/*sciimg.fits"))
+        f = image_files(r, d)
         if len(f) != 1: return dict(r, cut="", error=f"{len(f)} image files")
         h = fits.getheader(f[0]); img = fits.getdata(f[0]).astype(float); x, y = WCS(h).all_world2pix([float(r["ra0"]), float(r["ra1"])], [float(r["dec0"]), float(r["dec1"])], 0)
         return dict(r, error="", infobits=h.get("INFOBITS"), **fit_streak(img, *extend(np.array([x[0], y[0]]), np.array([x[1], y[1]])), float(r["rate"]), float(h.get("GAIN", 6.)), float(h.get("READNOI", 8.7))))
@@ -139,6 +141,12 @@ class Setup:
             for a in range(TURNS):
                 c, s = np.cos(2 * np.pi * a / TURNS), np.sin(2 * np.pi * a / TURNS); winds["turned"] = tuple((z, c * u - s * v, s * u + c * v) for z, u, v in winds[n]); self.turned[k, a] = tab_night(tab, gs, gr, k, q, half, rel, ev, rev)
         winds.pop("turned", None)
+        # what shaking along the wind (10 km and surface) would add to a detector pattern: a streak shows only the motion across itself; each Starlink pass with its own geometry
+        def along(gg, nn, late, h):
+            w = [winds[a][0 if b else 1] for a, b in zip(nn, late)]; u, v = (np.array([np.interp(ztf.ZTF_ALT + h, x[0], x[c]) for x in w]) for c in (1, 2)); return (u * gg["ey"] + v * gg["ny"]) ** 2
+        self.shake = np.empty((len(rows), 2))
+        for a, h in enumerate((1e4, 30.)):
+            s, q = along(gs, self.night, ev, h), along(gr, rn, rev, h); mix = lambda x, v, X: np.log10(.75 * v / rr.mean() + .25 * x / q.mean()) + np.log10(X); self.shake[:, a] = rel(mix(s, self.rate, gs["X"]), mix(q, rr, gr["X"])) - self.lrate
 
 
 def tab_night(tab, gs, gr, k, q, half, rel, ev, rev):
@@ -157,12 +165,12 @@ def night_means(v, n):
 
 def statistics(S: Setup, y, e, slow, rng, nperm=100000, nboot=1000, full=True):
     """y: log10 of power ratio (power / airmass over the Starlink reference), floored; e: statistical error [dex]; slow: group flag; all finite."""
-    n = S.night; o = {}; m, U = night_means(y[slow], n[slow]); o.update(n_slow=int(slow.sum()), n_ctrl=int((~slow).sum()), nights=len(U), mean=float(m.mean()), se=float(m.std(ddof=1) / np.sqrt(len(m)))); o["p1"] = t_sf(-o["mean"] / o["se"], len(m) - 1)
+    rb, r3, r4, r5 = rng.spawn(4); n = S.night; o = {}; m, U = night_means(y[slow], n[slow]); o.update(n_slow=int(slow.sum()), n_ctrl=int((~slow).sum()), nights=len(U), mean=float(m.mean()), se=float(m.std(ddof=1) / np.sqrt(len(m)))); o["p1"] = t_sf(-o["mean"] / o["se"], len(m) - 1)
     c, Uc = night_means(y[~slow], n[~slow]); o["ctrl"], o["ctrl_se"] = (float(c.mean()), float(c.std(ddof=1) / np.sqrt(len(c)))) if len(c) > 1 else (np.nan, np.nan); d = o["mean"] - o["ctrl"]; o["p1c"] = t_sf(-d / np.hypot(o["se"], o["ctrl_se"]), min(len(m), len(c)) - 1) if len(c) > 1 else np.nan
     # claim 2: share of the Starlink power that does not follow the satellite
     k = np.flatnonzero(slow); w = 1 / (e[k] ** 2 + SCAT ** 2); F = np.linspace(-.5, 1.5, 201); o["share"] = []
     R = np.log10(np.clip((1 - F)[:, None, None] * 10 ** S.swept[k][None] + F[:, None, None], FLOOR, None)); C2 = w[None, :, None] * (y[k][None, :, None] - R) ** 2; un, ui = np.unique(n[k], return_inverse=True)
-    byn = np.stack([C2[:, ui == a].sum(1) for a in range(len(un))], 1); o["share"] = F[byn.sum(1).argmin(0)]; B = np.array([F[np.tensordot(np.bincount(rng.integers(0, len(un), len(un)), minlength=len(un)), byn, (0, 1)).argmin(0)] for _ in range(nboot)]); o["lo"], o["hi"] = np.percentile(B, [2.5, 97.5], axis=0); o["chi2"] = C2.sum(1).min(0); o["chi2_swept"] = C2[np.argmin(np.abs(F))].sum(0); o["chi2_none"] = C2[np.argmin(np.abs(F - 1))].sum(0)
+    byn = np.stack([C2[:, ui == a].sum(1) for a in range(len(un))], 1); o["share"] = F[byn.sum(1).argmin(0)]; B = np.array([F[np.tensordot(np.bincount(rb.integers(0, len(un), len(un)), minlength=len(un)), byn, (0, 1)).argmin(0)] for _ in range(nboot)]); o["lo"], o["hi"] = np.percentile(B, [2.5, 97.5], axis=0); o["chi2"] = C2.sum(1).min(0); o["chi2_swept"] = C2[np.argmin(np.abs(F))].sum(0); o["chi2_none"] = C2[np.argmin(np.abs(F - 1))].sum(0)
     # claim 3: own winds against exchanged winds, any power law in the speed removed
     Z = np.column_stack([np.ones(len(k)), S.lrate[k]]); sw = np.sqrt(w); q, _ = np.linalg.qr(Z * sw[:, None]); pro = lambda v: v - q @ (q.T @ v); yt = pro(y[k] * sw); T = S.table[k] * sw[:, None]; T = T - q @ (q.T @ T); col = S.col[k]; cols = np.unique(col); nc = len(cols); ri = np.searchsorted(cols, col); T = T[:, cols]
     num = np.stack([np.bincount(ri, yt * T[:, a], nc) for a in range(nc)], 1); full_ = S.table[k][:, cols] * sw[:, None]; turn_ = S.turned[k] * sw[:, None]
@@ -171,17 +179,22 @@ def statistics(S: Setup, y, e, slow, rng, nperm=100000, nboot=1000, full=True):
         for a in range(0, len(P), 2000):
             M = full_[np.arange(len(k))[None], P[a:a + 2000][:, ri]]; M = M - (M @ q) @ q.T; xy, xx = M @ yt, (M ** 2).sum(1); out[a:a + 2000] = np.sign(xy) * xy ** 2 / xx; sl[a:a + 2000] = xy / xx
         return out, sl
-    g, s_ = gain(np.arange(nc)[None]); o["G3"], o["m3"] = float(g[0]), float(s_[0]); o["p3"] = float((1 + (gain(np.array([rng.permutation(nc) for _ in range(nperm)]))[0] >= g[0]).sum()) / (1 + nperm))
-    o["p4"] = float((1 + (gain(rng.integers(0, TURNS, (nperm, nc)), turn_)[0] >= g[0]).sum()) / (1 + nperm)); return o       # claim 4: true wind direction against random ones, one turn per night
+    g, s_ = gain(np.arange(nc)[None]); o["G3"], o["m3"] = float(g[0]), float(s_[0]); o["p3"] = float((1 + (gain(np.array([r3.permutation(nc) for _ in range(nperm)]))[0] >= g[0]).sum()) / (1 + nperm))
+    o["p4"] = float((1 + (gain(r4.integers(0, TURNS, (nperm, nc)), turn_)[0] >= g[0]).sum()) / (1 + nperm))       # claim 4: true wind direction against random ones, one turn per night
+    # claim 5: only the SIGN of the wind (head wind against tail wind). D = half the difference between true and reversed wind; everything that does not depend on the sign is removed
+    a, b = S.turned[k, 0], S.turned[k, TURNS // 2]; D, E = (a - b) / 2, (a + b) / 2; q5, _ = np.linalg.qr(np.column_stack([np.ones(len(k)), S.lrate[k], E, S.shake[k]]) * sw[:, None]); y5 = y[k] * sw; y5 = y5 - q5 @ (q5.T @ y5)
+    def rev(f): M = f[:, ri] * (D * sw); M = M - (M @ q5) @ q5.T; xy, xx = M @ y5, (M ** 2).sum(1); return np.sign(xy) * xy ** 2 / xx, xy / xx
+    g5, s5 = rev(np.ones((1, nc))); o["G5"], o["m5"] = float(g5[0]), float(s5[0]); o["p5"] = float((1 + sum(int((rev(r5.integers(0, 2, (b_, nc)) * 2. - 1)[0] >= g5[0]).sum()) for b_ in [min(2000, nperm - c_) for c_ in range(0, nperm, 2000)])) / (1 + nperm)); return o
 
 
 def verdicts(o):
     v = {}
-    if o["nights"] < MIN_NIGHTS or o["n_slow"] < MIN_SLOW or o["n_ctrl"] < MIN_CTRL: return dict(claim1="void", claim2="void", claim3="void", claim4="void")
+    if o["nights"] < MIN_NIGHTS or o["n_slow"] < MIN_SLOW or o["n_ctrl"] < MIN_CTRL: return dict(claim1="void", claim2="void", claim3="void", claim4="void", claim5="void")
     v["claim1"] = "not confirmed" if o["p1"] > .05 else "undecided" if o["p1"] > .001 else "confirmed" if o["p1c"] <= .05 else "lower than Starlink, but not shown to be lower than the control group"
     v["claim2"] = "most of the power follows the satellite" if np.max(o["hi"]) < .5 else "most of the power does not follow the satellite" if np.min(o["lo"]) > .5 else "undecided"
     v["claim3"] = "confirmed" if o["m3"] > 0 and o["p3"] <= .01 else "not shown" if o["m3"] <= 0 or o["p3"] > .05 else "undecided"
-    v["claim4"] = "confirmed" if o["m3"] > 0 and o["p4"] <= .01 else "not shown" if o["m3"] <= 0 or o["p4"] > .05 else "undecided"; return v
+    v["claim4"] = "confirmed" if o["m3"] > 0 and o["p4"] <= .01 else "not shown" if o["m3"] <= 0 or o["p4"] > .05 else "undecided"
+    v["claim5"] = "confirmed" if o["m5"] > 0 and o["p5"] <= .01 else "not shown" if o["m5"] <= 0 or o["p5"] > .05 else "undecided"; return v
 
 
 def load_inputs(lst=None):
@@ -206,8 +219,12 @@ def select(M, S):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("mode", choices=("measure", "test")); ap.add_argument("--images", type=Path, default=ROOT / "data/ztf"); ap.add_argument("--out", type=Path, default=ROOT / "data/ztf"); ap.add_argument("--workers", type=int, default=14); ap.add_argument("--list"); ap.add_argument("--lost", help="text file: filefracday_norad of passes whose image the archive does not deliver (rule in the registration)"); a = ap.parse_args(); warnings.simplefilter("ignore"); L, ref, W = load_inputs(a.list); pk = a.out / "slow_measured.pkl"
     if a.mode == "measure":
-        pid = lambda r: f"{r['filefracday']}_{r['norad']}"; lost = set(open(a.lost).read().split()) if a.lost else set(); M = pickle.load(open(pk, "rb")) if pk.exists() else [None] * len(L); todo = [i for i, r in enumerate(L) if M[i] is None or M[i]["error"]]          # a repeat measures only what had failed
-        assert lost <= {pid(r) for r in L}, "unknown pass in the list of lost images"; print("to measure:", len(todo), "- declared lost:", sorted(lost))
+        pid = lambda r: f"{r['filefracday']}_{r['norad']}"; lost = set(open(a.lost).read().split()) if a.lost else set(); M = pickle.load(open(pk, "rb")) if pk.exists() else [None] * len(L)
+        assert len(M) == len(L) and all(m is None or pid(m) == pid(r) and m["qid"] == r["qid"] and m["ccd"] == r["ccd"] for m, r in zip(M, L)), "the saved measurements belong to another list"
+        todo = [i for i, r in enumerate(L) if M[i] is None or M[i]["error"]]          # a repeat measures only what had failed
+        assert lost <= {pid(r) for r in L}, "unknown pass in the list of lost images"
+        for r, m in zip(L, M): assert pid(r) not in lost or not (image_files(r, a.images) or (m and not m["error"] and m["cut"] != "image not available")), f"{pid(r)} declared lost, but its image is there or was measured"
+        print("to measure:", len(todo), "- declared lost:", sorted(lost))
         with ProcessPoolExecutor(a.workers) as ex: new = list(ex.map(measure_one, [(L[i], str(a.images)) for i in todo if pid(L[i]) not in lost], chunksize=1))
         new = iter(new)
         for i in todo: M[i] = dict(L[i], cut="image not available", error="") if pid(L[i]) in lost else next(new)
@@ -221,7 +238,8 @@ def main():
 def report(o, v):
     print(f"CLAIM 1 {v['claim1'].upper()}: slow satellites {o['mean']:+.3f} +- {o['se']:.3f} dex ({o['n_slow']} streaks, {o['nights']} nights), p {o['p1']:.2g}; fast control {o['ctrl']:+.3f} +- {o['ctrl_se']:.3f} ({o['n_ctrl']}), difference p {o['p1c']:.2g}")
     print(f"CLAIM 2 {v['claim2'].upper()}: share that does not follow the satellite"); [print(f"   {m[0]:13s} L0 {m[1]:2.0f}: {o['share'][j]:+.2f} [{o['lo'][j]:+.2f}, {o['hi'][j]:+.2f}]; chi2 best {o['chi2'][j]:.0f}, share 0 {o['chi2_swept'][j]:.0f}, share 1 {o['chi2_none'][j]:.0f}") for j, m in enumerate(MODELS)]
-    print(f"CLAIM 3 {v['claim3'].upper()}: own winds m {o['m3']:+.2f}, gain {o['G3']:+.1f}, p {o['p3']:.2g}\nCLAIM 4 {v['claim4'].upper()}: true wind direction against random directions, p {o['p4']:.2g}")
+    print(f"CLAIM 3 {v['claim3'].upper()}: own winds m {o['m3']:+.2f}, gain {o['G3']:+.1f}, p {o['p3']:.2g}\nCLAIM 4 {v['claim4'].upper()}: true wind direction against random directions, p {o['p4']:.2g}\nCLAIM 5 {v['claim5'].upper()}: head wind against tail wind, m {o['m5']:+.2f}, gain {o['G5']:+.1f}, p {o['p5']:.2g}")
+    print("AIR SWEPT BY THE SATELLITE:", "void" if v["claim1"] == "void" else "shown (claims 1, 3, 4 and 5 confirmed)" if all(v[f"claim{c}"] == "confirmed" for c in (1, 3, 4, 5)) else "not shown")
 
 
 if __name__ == "__main__": main()
