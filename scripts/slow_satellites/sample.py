@@ -1,5 +1,5 @@
 """Sample of the speed test: every large catalogued object of suitable speed that crosses a ZTF exposure close in time to Starlink streaks on disk.
-Orbits, exposure log and the measured Starlink table only; no image is requested. usage: sample.py find PART NPARTS | check | choose OUT.csv
+Orbits, exposure log and the measured Starlink table only; no image is requested. usage: sample.py find PART NPARTS C|H | check | choose OUT.csv
 'find' parts run side by side. Group S (slow): 150-600 arcsec/s. Group C (control): 900-1700 arcsec/s, not Starlink."""
 import csv, pickle, sys, warnings; warnings.simplefilter("ignore")
 from collections import Counter, defaultdict
@@ -21,10 +21,10 @@ def layout():
 def nbins(rate,ang):
     """Usable 2.5-Hz bins of the band for a streak of this speed and angle (pixel-grid lines masked)."""
     dt=1.012/rate; n=int(round(SEG/dt)); f=np.fft.rfftfreq(n,dt)[1:]; return int((Q.lattice_mask(f,dt,ang)&(f>=BAND[0])&(f<BAND[1])).sum())
-ONLY=sys.argv[4] if len(sys.argv)>4 else ""                                  # "C": low round orbits only (faster; the control group needs nothing else)
+ONLY=sys.argv[4] if len(sys.argv)>4 else ""                                  # "C": apogee up to 1300 km; "H": higher. Slow passes come from both searches, control passes from "C" alone
 def big(i):
     s=S.get(i)
-    try: return s is not None and (ONLY!="C" or float(s["APOGEE"] or 9e9)<=1300) and float(s["RCS"] or 0)>=RCS and not s["OBJECT_NAME"].startswith(("STARLINK","ISS","CSS"))
+    try: return s is not None and ((float(s["APOGEE"] or 9e9)<=1300)==(ONLY=="C")) and float(s["RCS"] or 0)>=RCS and not s["OBJECT_NAME"].startswith(("STARLINK","ISS","CSS"))
     except ValueError: return False
 def refs():
     R=defaultdict(list)
@@ -44,7 +44,7 @@ def job(a):
         for q,p in Lq.items():
             m=p.contains_points(xy)
             if m.sum()<3: continue
-            j=np.flatnonzero(m); d=xy[j[-1]]-xy[j[0]]; ang=float(np.degrees(np.arctan2(-d[1],-d[0]))); ang=(ang+90)%180-90; nb=nbins(rate,ang); dur=float(ts[j[-1]]-ts[j[0]])
+            j=np.flatnonzero(m); d=xy[j[-1]]-xy[j[0]]; ang=float(np.degrees(np.arctan2(-d[1],-d[0]))); ang=(ang+90)%180-90; loc=float(np.median(np.linalg.norm(np.diff(k.u[j[0]:j[-1]+1],axis=0),axis=1))/(ts[1]-ts[0])*P.ASEC); nb=nbins(loc,ang); dur=float(ts[j[-1]]-ts[j[0]])
             if nb>=MINBINS and dur>=MIN_S[g] and (best is None or dur>best[2]): best=(q,ang,dur,nb,float(ts[j[0]]),float(ts[j[-1]]))
         out.append(dict(group=g,night=n,filefracday=ex[i]["filefracday"],field=ex[i]["field"],filt=ex[i]["filtercode"],obsjd=ex[i]["obsjd"],norad=norad,name=S[norad]["OBJECT_NAME"],type=S[norad]["OBJECT_TYPE"],rcs=S[norad]["RCS"],age_d=round(tl[norad][0],2),rate=round(rate,1),rho_km=round(float(np.median(k.rho))/1e3),el=round(el_,1),ccd=best[0][0] if best else "",qid=best[0][1] if best else "",angle=round(best[1],1) if best else "",dur_s=best[2] if best else "",bins=best[3] if best else "",t_in=best[4] if best else "",t_out=best[5] if best else ""))
     return out

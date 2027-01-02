@@ -1,5 +1,5 @@
 """Public inputs of the speed test (no orbital elements in them): planned passes, Starlink reference, winds. Needs the private orbit files and the fits on compgpu10.
-usage: inputs.py            writes docs/slow_satellites/{passes,starlink_reference,winds}.csv
+usage: inputs.py            writes data/slow_inputs/{passes,starlink_reference,winds}.csv (private) and, without everything worked out from the orbits' positions, docs/slow_satellites/
        inputs.py rehearsal  writes data/work/test/rehearsal.csv: the chance streaks on disk in the same format"""
 import csv, glob, pickle, sys, warnings; warnings.simplefilter("ignore")
 from collections import defaultdict
@@ -13,16 +13,16 @@ from astropy.time import Time; import astropy.units as u
 W=Path("data/work"); B=Path("/export/data/bschuber"); OM=np.array([0,0,7.2921159e-5])
 def geometry(tle,jd):
     t0=Time(jd,format="jd",scale="utc"); k=P.track(tle,t0,np.array([-.2,-.1,0.,.1,.2])); v=k.u[2]; du=(k.u[3]-k.u[1])/.2; up=(P.SITE_UP.get_gcrs_posvel(t0)[0].xyz-P.SITE.get_gcrs_posvel(t0)[0].xyz).to_value(u.m); up/=np.linalg.norm(up); e=np.cross(OM/np.linalg.norm(OM),up); e/=np.linalg.norm(e); n=np.cross(up,e); x=du/np.linalg.norm(du); y=np.cross(v,x); g=du-np.cross(OM,v)
-    return dict(zip(G0,(f"{a:.6g}" for a in (1/float(v@up),g@x,g@y,e@x,e@y,n@x,n@y))))
+    return dict(rate=f"{np.linalg.norm(du)*P.ASEC:.1f}",**dict(zip(G0,(f"{a:.6g}" for a in (1/float(v@up),g@x,g@y,e@x,e@y,n@x,n@y)))))
 def sky(tle,t0,a,b):
     k=P.track(tle,t0,np.array([a,b])); ra,de=np.degrees(np.arctan2(k.u[:,1],k.u[:,0]))%360,np.degrees(np.arcsin(k.u[:,2])); return dict(ra0=f"{ra[0]:.6f}",dec0=f"{de[0]:.6f}",ra1=f"{ra[1]:.6f}",dec1=f"{de[1]:.6f}")
 def slow_row(a):
-    o,tle=a; t0=Time(float(o["obsjd"]),format="jd",scale="utc")+.7*u.s; m=(o["t_in"]+o["t_out"])/2; jd=(t0+m*u.s).jd; return dict(group=o["group"],night=o["night"],filefracday=o["filefracday"],field=o["field"],filt=o["filt"],ccd=o["ccd"],qid=o["qid"],norad=o["norad"],name=o["name"],type=o["type"],rcs=o["rcs"],jd=f"{jd:.6f}",rate=o["rate"],rho_km=o["rho_km"],el=o["el"],angle=o["angle"],dur_s=round(o["dur_s"],2),bins=o["bins"],**sky(tle,t0,o["t_in"],o["t_out"]),**geometry(tle,jd))
+    o,tle=a; t0=Time(float(o["obsjd"]),format="jd",scale="utc")+.7*u.s; m=(o["t_in"]+o["t_out"])/2; jd=(t0+m*u.s).jd; return dict(group=o["group"],night=o["night"],filefracday=o["filefracday"],field=o["field"],filt=o["filt"],ccd=o["ccd"],qid=o["qid"],norad=o["norad"],name=o["name"],type=o["type"],rcs=o["rcs"],jd=f"{jd:.6f}",rho_km=o["rho_km"],el=o["el"],angle=o["angle"],dur_s=round(o["dur_s"],2),bins=o["bins"],**sky(tle,t0,o["t_in"],o["t_out"]),**geometry(tle,jd))
 def ref_row(a):
     q,pid,path,series,tle,jd,src=a
     try:
         if path: fs=pickle.load(open(path,"rb")); series=(fs.y,fs.dt,fs.angle_deg,fs.sigma_px)
-        A,e,n,b=band_power(*series); return dict(night=pid[:8],pass_id=pid,jd=f"{jd:.6f}",rate=f"{1.012/series[1]:.1f}",A=f"{A:.5g}",err=f"{e:.3g}",bins=b,fit=src,**geometry(tle,jd)) if b>=3 else None
+        A,e,n,b=band_power(*series); return dict(night=pid[:8],pass_id=pid,jd=f"{jd:.6f}",A=f"{A:.5g}",err=f"{e:.3g}",bins=b,fit=src,**{**geometry(tle,jd),"rate":f"{1.012/series[1]:.1f}"}) if b>=3 else None
     except Exception as ex: return dict(error=f"{pid} {type(ex).__name__}: {ex}")
 def write(rows,f):
     with open(f,"w",newline="") as h: w=csv.DictWriter(h,fieldnames=list(rows[0]),lineterminator="\n"); w.writeheader(); w.writerows(rows)
@@ -63,7 +63,7 @@ if __name__=="__main__":
         for c in J: r=float(c["rate"]); p=c["dir"].split("_"); A.append((dict(group="S" if r<900 else "C",night=c["night"],filefracday=p[0],field=int(p[1][1:]),filt="",ccd=int(p[2][1:]),qid=p[3][1:],norad=c["norad"],name=S[int(c["norad"])]["OBJECT_NAME"],type="",rcs=S[int(c["norad"])]["RCS"],obsjd=Time(expo[c["dir"]]["open"]).jd-1/86400,rate=r,rho_km=c["rho_km"],el=c["el"],angle="",dur_s=float(c["t1"])-float(c["t0"]),bins="",t_in=float(c["t0"]),t_out=float(c["t1"])),(c["tle1"],c["tle2"])))
         with ProcessPoolExecutor(12) as ex: pr=list(ex.map(slow_row,A,chunksize=4)); write(pr,W/"test/rehearsal.csv")
         reference(pr,T,W/"test"); sys.exit()
-    O=[x for f in ("0","1","2","3","5") for x in pickle.load(open(W/f"test/find_{f}.pkl","rb")) if x["group"]=="S"]+[x for f in range(4) for x in pickle.load(open(W/f"test/find_{f}C.pkl","rb")) if x["group"]=="C"]
+    O=[x for t in "CH" for f in sorted(glob.glob(str(W/f"test/find_*{t}.pkl"))) for x in pickle.load(open(f,"rb")) if x["group"]=="S" or t=="C"]
     seen={(c["night"],int(c["norad"])) for c in csv.DictReader(open(W/"cross.csv"))}; free=lambda o:f'{o["filefracday"]}_f{int(o["field"]):03d}_c{int(o["ccd"]):02d}_q{o["qid"]}' not in ondisk and (o["night"],o["norad"]) not in seen
     best={}
     for o in O:
@@ -73,4 +73,7 @@ if __name__=="__main__":
     for n in sorted({o["night"] for o in slow}): m=np.median([o["el"] for o in slow if o["night"]==n]); ctrl+=sorted((o for k,o in best.items() if k[:2]==("C",n)),key=lambda o:(abs(o["el"]-m),o["norad"]))[:2]
     sel=sorted(slow+ctrl,key=lambda o:(o["night"],o["group"],o["norad"]))
     with ProcessPoolExecutor(16) as ex: pr=list(ex.map(slow_row,[(o,T[o["night"]][o["norad"]][1:]) for o in sel],chunksize=4))
-    write(pr,DOC/"passes.csv"); reference(pr,T,DOC)
+    import hashlib
+    V=Path("data/slow_inputs"); V.mkdir(exist_ok=True); write(pr,V/"passes.csv"); reference(pr,T,V); HIDE={"ra0","dec0","ra1","dec1","rho_km",*G0}
+    for f in ("passes.csv","starlink_reference.csv"): write([{k:v for k,v in r.items() if k not in HIDE} for r in csv.DictReader(open(V/f))],DOC/f)
+    (DOC/"winds.csv").write_bytes((V/"winds.csv").read_bytes()); (DOC/"inputs.sha256").write_text("".join(f"{hashlib.sha256((V/f).read_bytes()).hexdigest()}  {f}\n" for f in ("passes.csv","starlink_reference.csv","winds.csv")))

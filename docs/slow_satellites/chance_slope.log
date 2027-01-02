@@ -1,0 +1,2 @@
+all: 22 streaks, slope of log(power/airmass) on log speed +0.93 +- 0.18 (bootstrap of 11 nights), rank correlation 0.78
+without < 600 arcsec/s: 18 streaks, slope of log(power/airmass) on log speed +0.82 +- 0.28 (bootstrap of 11 nights), rank correlation 0.68

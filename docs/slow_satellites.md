@@ -1,7 +1,7 @@
 # Can ZTF settle whether the satellite's speed sets the wobble spectrum? (feasibility, 2027-01-02, exploratory)
 
 No image was downloaded, nothing was registered and no frozen test was rerun. Scripts: `scripts/slow_satellites/`, logs: `docs/slow_satellites/`, figure: `figures/ztf_slow_satellites.png`.
-Not reviewed yet.
+Reviewed on the same day by a reader with fresh context; corrections are listed at the end.
 
 ## Answer
 - **With Starlink and OneWeb alone: no.** That is why the earlier tests ended undecided.
@@ -13,8 +13,8 @@ Not reviewed yet.
 ## Why the earlier tests could not decide
 | | Speed against Starlink | Expected wobble power at 15-45 Hz, swept air | Problem |
 |---|---|---|---|
-| Starlink among themselves | within a factor of about 2 | | speed and airmass are tied by the orbit (correlation -0.89 within a night): with airmass exponent 1 imposed the speed exponent is +0.13, with 2 it is +0.76 (2510 quadrants, 51 nights) |
-| OneWeb | 0.6 | 0.4 to 0.66 | small contrast once the wind is included; faint; few nights with both |
+| Starlink among themselves | within a factor of about 2 | | speed and airmass are tied by the orbit (correlation -0.89 within a night, `docs/ztf_record.md`): with airmass exponent 1 imposed the speed exponent is +0.09, with 2 it is +0.76 (2510 quadrants, 51 nights) |
+| OneWeb | 0.6 | 0.37 to 0.66 | small contrast once the wind is included; faint; few nights with both |
 | **Rocket stages, 150-600 arcsec/s** | 0.1 to 0.4 | **about 0.1 to 0.35** | needs new images |
 | Navigation satellites, 35 arcsec/s | 0.02 | about 0.05 to 0.2 | the image takes 30 ms to move one pixel: nothing is left above about 6 Hz |
 
@@ -29,9 +29,10 @@ All objects of the Space-Track catalogue were propagated through the 895 exposur
 | 600-900 | 8 | -0.16 +- 0.08 | -0.44 to 0.00 | +0.01 |
 | above 900 | 10 | +0.13 +- 0.07 | +0.01 to +0.17 | +0.03 |
 
-- Chi-squared for the 22 streaks, with an assumed scatter of 0.2: 9 to 27 for swept air, 31 if speed has no influence. So speed matters in these streaks, but the lead is carried by a few of them.
+- Slope of log(power / airmass) on log speed: +0.93 +- 0.18 (bootstrap of the 11 nights), +0.82 +- 0.28 without the four slowest (`chance_slope.log`). So the wobble of these streaks does rise with speed. This was worked out after seeing them.
+- Chi-squared with an assumed scatter of 0.2: 9 to 27 for swept air, 31 if speed has no influence, for 22 streaks. On its own this excludes neither.
 - Share of the Starlink power that does not follow the satellite: 0.08 to 0.28 depending on the model, each about +- 0.12 or worse. The consistency scan of December asked for at least about 0.2.
-- **They do not exclude a pattern fixed on the detector** (power proportional to speed, chi-squared 15).
+- **They do not exclude a pattern fixed on the detector** (power proportional to speed, so a slope of +1; chi-squared 15).
 - The brightness limit was chosen after seeing the streaks' brightness, not their wobble.
 
 **Does the fit work on slow streaks?** Streaks drawn with a known wobble come back right at 15-25 Hz from 190 arcsec/s on (1.07 to 1.16 at 190, 0.98 to 1.04 from 350 on) and at 15-45 Hz from 350 arcsec/s on (1.02 to 1.11). At 190 arcsec/s 25-45 Hz is not usable.
@@ -53,7 +54,7 @@ Pixel-grid lines fall into the band for slow streaks; at some angles they leave 
 | 0.5 | 66% | 92% |
 | 1 (speed has no influence) | 0% | 1% |
 
-The share itself would be known to about +- 0.06 from the noise; the choice of model adds roughly 0.1. Claim 3 reaches 3 standard deviations in at least 96% of cases, but this assumes that ERA5 gives the right wind and the layer is known. That is optimistic: in the wind tests the signal was less than half of the prediction.
+The share itself would be known to about +- 0.06 from the noise; the choice of model adds roughly 0.1. Claim 3 reaches 3 standard deviations in at least 95% of cases, but this assumes that ERA5 gives the right wind and the layer is known. That is optimistic: in the wind tests the signal was less than half of the prediction.
 
 ## Confounders
 | Confounder | Handling |
@@ -74,5 +75,9 @@ The share itself would be known to about +- 0.06 from the noise; the choice of m
 ## Before a registration
 Fix the rules for brightness, flashing and pixel-grid loss; validate the fit on faint and flashing slow streaks; write the candidate list; have it reviewed by a fresh reader. The passes are not to be looked at before.
 
-## Added later the same day: the draft test differs from the proposal above
-`docs/draft_slow_satellites.md` takes every large object, not only rocket stages, and works out pixel-grid lines and time in the image before choosing a pass: 130 slow passes on the same 39 nights. It adds 75 fast satellites as a control, so the download is 7.8 GB instead of 4.
+## Added later the same day
+**The draft test differs from the proposal above.** `docs/draft_slow_satellites.md` takes every large object, not only rocket stages, and works out pixel-grid lines and time in the image before choosing a pass: 136 slow passes on the same 39 nights. It adds 75 fast satellites as a control (8 GB in all)
+and a fourth claim on the direction of the wind. Its power table replaces the one above: if the air is swept, the speed is nearly certain to be confirmed, but the cause only in 22 to 100% of cases.
+
+**Corrections after the review:** the speed exponents quoted for Starlink alone had come from the fit with the chance streaks (+0.13 instead of +0.09); the OneWeb range began at 0.4; "speed matters" had been drawn from the chi-squared, which does not show it, and is now based on the slope; "the lead is carried by a few
+of them" was wrong; one 96% was 95%.

@@ -1,31 +1,39 @@
 slow without reference 1 control 0
 expected log ratio, median [10-90%]
-   ('single 6 km', 8.0) [-0.66 -1.86 -0.33] control [-0.19]
-   ('single 10 km', 8.0) [-0.61 -1.08 -0.15] control [-0.04]
-   ('single 14 km', 8.0) [-0.74 -1.78 -0.17] control [0.]
-   ('HV-5/7 free', 8.0) [-0.58 -1.09 -0.19] control [-0.07]
-   ('single 6 km', 25.0) [-0.73 -1.93 -0.36] control [-0.22]
-   ('single 10 km', 25.0) [-0.75 -1.22 -0.21] control [-0.08]
-   ('single 14 km', 25.0) [-0.93 -1.98 -0.31] control [-0.06]
-   ('HV-5/7 free', 25.0) [-0.68 -1.22 -0.27] control [-0.09]
-0.25 (32 streaks, 21 nights) swept 10 km L0 25                          claim 1 conf 100% not   0% | claim 2 follows 100% not   0%, share -0.06..+0.07 | claim 3 conf  99% undecided   1% m +0.60 | mean -0.71
-0.25 (32 streaks, 22 nights) swept 10 km L0 25                          claim 1 conf 100% not   0% | claim 2 follows 100% not   0%, share -0.06..+0.07 | claim 3 conf  99% undecided   1% m +0.59 | mean -0.71
-0.25 (32 streaks, 22 nights) swept HV-5/7 L0 8                          claim 1 conf 100% not   0% | claim 2 follows 100% not   0%, share -0.01..+0.10 | claim 3 conf  96% undecided   2% m +0.55 | mean -0.62
-0.25 (32 streaks, 22 nights) swept 6 km L0 8                            claim 1 conf 100% not   0% | claim 2 follows 100% not   0%, share -0.05..+0.08 | claim 3 conf  99% undecided   1% m +0.61 | mean -0.73
-0.25 (32 streaks, 21 nights) swept 14 km L0 25                          claim 1 conf 100% not   0% | claim 2 follows 100% not   0%, share -0.16..+0.01 | claim 3 conf  24% undecided  28% m +0.28 | mean -0.85
-0.25 (32 streaks, 22 nights) swept HV-5/7 L0 8, wind wrong by 5 m/s     claim 1 conf  99% not   0% | claim 2 follows  99% not   0%, share +0.03..+0.13 | claim 3 conf  73% undecided  17% m +0.46 | mean -0.57
-0.25 (32 streaks, 22 nights) swept 10 km L0 25, wind wrong by 5 m/s     claim 1 conf 100% not   0% | claim 2 follows 100% not   0%, share -0.06..+0.08 | claim 3 conf  92% undecided   6% m +0.55 | mean -0.70
-0.25 (32 streaks, 22 nights) same, a quarter does not follow            claim 1 conf  98% not   0% | claim 2 follows  85% not   0%, share +0.21..+0.31 | claim 3 conf  27% undecided  30% m +0.23 | mean -0.38
-0.25 (32 streaks, 22 nights) same, half does not follow                 claim 1 conf  59% not   2% | claim 2 follows   1% not   2%, share +0.46..+0.54 | claim 3 conf   7% undecided  16% m +0.11 | mean -0.21
-0.25 (32 streaks, 21 nights) speed has no influence                     claim 1 conf   0% not  93% | claim 2 follows   0% not  97%, share +0.96..+1.01 | claim 3 conf   1% undecided   3% m -0.01 | mean -0.01
-0.25 (32 streaks, 22 nights) pattern on the detector                    claim 1 conf 100% not   0% | claim 2 follows 100% not   0%, share +0.04..+0.11 | claim 3 conf   0% undecided   4% m +0.00 | mean -0.69
-0.50 (64 streaks, 31 nights) swept 10 km L0 25                          claim 1 conf 100% not   0% | claim 2 follows 100% not   0%, share -0.05..+0.07 | claim 3 conf 100% undecided   0% m +0.59 | mean -0.71
-0.50 (65 streaks, 31 nights) swept HV-5/7 L0 8                          claim 1 conf 100% not   0% | claim 2 follows 100% not   0%, share +0.00..+0.10 | claim 3 conf 100% undecided   0% m +0.54 | mean -0.61
-0.50 (64 streaks, 31 nights) swept 6 km L0 8                            claim 1 conf 100% not   0% | claim 2 follows 100% not   0%, share -0.04..+0.08 | claim 3 conf 100% undecided   0% m +0.61 | mean -0.73
-0.50 (65 streaks, 31 nights) swept 14 km L0 25                          claim 1 conf 100% not   0% | claim 2 follows 100% not   0%, share -0.15..+0.01 | claim 3 conf  60% undecided  26% m +0.29 | mean -0.85
-0.50 (64 streaks, 32 nights) swept HV-5/7 L0 8, wind wrong by 5 m/s     claim 1 conf 100% not   0% | claim 2 follows 100% not   0%, share +0.04..+0.13 | claim 3 conf  96% undecided   4% m +0.44 | mean -0.56
-0.50 (64 streaks, 32 nights) swept 10 km L0 25, wind wrong by 5 m/s     claim 1 conf 100% not   0% | claim 2 follows 100% not   0%, share -0.05..+0.08 | claim 3 conf 100% undecided   0% m +0.55 | mean -0.71
-0.50 (64 streaks, 31 nights) same, a quarter does not follow            claim 1 conf 100% not   0% | claim 2 follows  97% not   0%, share +0.21..+0.30 | claim 3 conf  58% undecided  24% m +0.22 | mean -0.38
-0.50 (64 streaks, 32 nights) same, half does not follow                 claim 1 conf  80% not   0% | claim 2 follows   1% not   1%, share +0.46..+0.54 | claim 3 conf  12% undecided  24% m +0.11 | mean -0.21
-0.50 (64 streaks, 31 nights) speed has no influence                     claim 1 conf   0% not  92% | claim 2 follows   0% not 100%, share +0.95..+0.99 | claim 3 conf   2% undecided   4% m +0.01 | mean -0.01
-0.50 (64 streaks, 31 nights) pattern on the detector                    claim 1 conf 100% not   0% | claim 2 follows 100% not   0%, share +0.05..+0.10 | claim 3 conf   2% undecided   4% m +0.00 | mean -0.69
+   ('single 6 km', 8.0) [-0.67 -1.87 -0.34] control [-0.19]
+   ('single 10 km', 8.0) [-0.61 -1.01 -0.15] control [-0.04]
+   ('single 14 km', 8.0) [-0.76 -1.77 -0.17] control [0.]
+   ('HV-5/7 free', 8.0) [-0.59 -1.06 -0.2 ] control [-0.08]
+   ('single 6 km', 25.0) [-0.76 -1.95 -0.38] control [-0.22]
+   ('single 10 km', 25.0) [-0.74 -1.16 -0.22] control [-0.1]
+   ('single 14 km', 25.0) [-0.95 -1.97 -0.31] control [-0.07]
+   ('HV-5/7 free', 25.0) [-0.71 -1.2  -0.28] control [-0.11]
+630 simulated tests per row; share confirmed [%]; 'all': claims 1, 3 and 4 confirmed
+ 44 streaks, 25 nights | swept 10 km L0 25                            claim 1  100 (not    0, control    0) | claim 2 follows  100 not    0 share -0.05..+0.08 | claim 3  100 | claim 4   99 | all 99.4
+ 44 streaks, 26 nights | swept 10 km L0 25, wind wrong by 5 m/s       claim 1  100 (not    0, control    0) | claim 2 follows  100 not    0 share -0.05..+0.08 | claim 3   98 | claim 4   91 | all 90.5
+ 44 streaks, 25 nights | swept HV-5/7 L0 8, wind wrong                claim 1  100 (not    0, control    0) | claim 2 follows  100 not    0 share +0.03..+0.13 | claim 3   87 | claim 4   80 | all 76.2
+ 43 streaks, 25 nights | swept, another model each night, wind wrong  claim 1  100 (not    0, control    0) | claim 2 follows  100 not    0 share -0.04..+0.08 | claim 3   83 | claim 4   76 | all 71.1
+ 44 streaks, 25 nights | swept 14 km L0 25                            claim 1  100 (not    0, control    0) | claim 2 follows  100 not    0 share -0.15..+0.01 | claim 3   31 | claim 4   62 | all 27.8
+ 44 streaks, 26 nights | swept 10 km, wind wrong, 25% shared          claim 1   99 (not    0, control    1) | claim 2 follows   89 not    0 share +0.21..+0.31 | claim 3   38 | claim 4   31 | all 22.4
+ 44 streaks, 25 nights | swept 10 km, wind wrong, 50% shared          claim 1   62 (not    0, control   23) | claim 2 follows    1 not    2 share +0.47..+0.55 | claim 3    7 | claim 4    8 | all  2.5
+ 44 streaks, 25 nights | speed has no influence                       claim 1    0 (not   93, control    0) | claim 2 follows    0 not  100 share +0.97..+1.01 | claim 3    0 | claim 4    1 | all  0.0
+ 44 streaks, 25 nights | detector pattern                             claim 1  100 (not    0, control    0) | claim 2 follows  100 not    0 share +0.05..+0.11 | claim 3    1 | claim 4    2 | all  0.3
+ 44 streaks, 25 nights | detector + 25% shake with 10 km wind^2       claim 1  100 (not    0, control    0) | claim 2 follows   97 not    0 share +0.19..+0.27 | claim 3   13 | claim 4    0 | all  0.0
+ 44 streaks, 26 nights | detector + 50% shake with 10 km wind^2       claim 1   93 (not    0, control    5) | claim 2 follows   12 not    0 share +0.34..+0.44 | claim 3   15 | claim 4    1 | all  0.6
+ 44 streaks, 25 nights | detector + 25% shake with surface wind^2     claim 1  100 (not    0, control    0) | claim 2 follows   97 not    0 share +0.21..+0.28 | claim 3    2 | claim 4    1 | all  0.5
+ 44 streaks, 25 nights | detector + 25% air moved by wind only        claim 1  100 (not    0, control    0) | claim 2 follows   98 not    0 share +0.18..+0.27 | claim 3   27 | claim 4    3 | all  2.9
+ 44 streaks, 26 nights | detector + 50% air moved by wind only        claim 1   90 (not    0, control    7) | claim 2 follows   10 not    0 share +0.35..+0.45 | claim 3   22 | claim 4    3 | all  2.2
+ 83 streaks, 33 nights | swept 10 km L0 25                            claim 1  100 (not    0, control    0) | claim 2 follows  100 not    0 share -0.05..+0.08 | claim 3  100 | claim 4  100 | all 100.0
+ 83 streaks, 33 nights | swept 10 km L0 25, wind wrong by 5 m/s       claim 1  100 (not    0, control    0) | claim 2 follows  100 not    0 share -0.05..+0.08 | claim 3  100 | claim 4  100 | all 99.5
+ 82 streaks, 33 nights | swept HV-5/7 L0 8, wind wrong                claim 1  100 (not    0, control    0) | claim 2 follows  100 not    0 share +0.03..+0.13 | claim 3  100 | claim 4   96 | all 95.6
+ 83 streaks, 33 nights | swept, another model each night, wind wrong  claim 1  100 (not    0, control    0) | claim 2 follows  100 not    0 share -0.03..+0.08 | claim 3   99 | claim 4   96 | all 95.1
+ 83 streaks, 33 nights | swept 14 km L0 25                            claim 1  100 (not    0, control    0) | claim 2 follows  100 not    0 share -0.14..+0.01 | claim 3   64 | claim 4   94 | all 63.7
+ 83 streaks, 33 nights | swept 10 km, wind wrong, 25% shared          claim 1  100 (not    0, control    0) | claim 2 follows   99 not    0 share +0.22..+0.31 | claim 3   69 | claim 4   52 | all 46.7
+ 83 streaks, 33 nights | swept 10 km, wind wrong, 50% shared          claim 1   90 (not    0, control    8) | claim 2 follows    1 not    1 share +0.47..+0.55 | claim 3   17 | claim 4   14 | all  6.8
+ 83 streaks, 33 nights | speed has no influence                       claim 1    0 (not   94, control    0) | claim 2 follows    0 not  100 share +0.98..+1.01 | claim 3    1 | claim 4    2 | all  0.0
+ 84 streaks, 33 nights | detector pattern                             claim 1  100 (not    0, control    0) | claim 2 follows  100 not    0 share +0.05..+0.11 | claim 3    0 | claim 4    1 | all  0.3
+ 83 streaks, 33 nights | detector + 25% shake with 10 km wind^2       claim 1  100 (not    0, control    0) | claim 2 follows  100 not    0 share +0.19..+0.27 | claim 3   24 | claim 4    0 | all  0.2
+ 83 streaks, 33 nights | detector + 50% shake with 10 km wind^2       claim 1  100 (not    0, control    0) | claim 2 follows   13 not    0 share +0.35..+0.44 | claim 3   28 | claim 4    0 | all  0.0
+ 83 streaks, 33 nights | detector + 25% shake with surface wind^2     claim 1  100 (not    0, control    0) | claim 2 follows  100 not    0 share +0.21..+0.28 | claim 3    1 | claim 4    0 | all  0.0
+ 83 streaks, 33 nights | detector + 25% air moved by wind only        claim 1  100 (not    0, control    0) | claim 2 follows  100 not    0 share +0.19..+0.28 | claim 3   50 | claim 4    6 | all  5.9
+ 83 streaks, 33 nights | detector + 50% air moved by wind only        claim 1  100 (not    0, control    0) | claim 2 follows   12 not    0 share +0.35..+0.45 | claim 3   45 | claim 4    1 | all  1.4
