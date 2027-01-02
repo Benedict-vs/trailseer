@@ -131,7 +131,7 @@ class Setup:
             if not len(k): continue
             for j, m in enumerate(MODELS):
                 lp, lr = np.full(len(rows), np.nan), np.full(len(ref), np.nan); lp[k] = half({a: v[k] for a, v in gs.items()}, ev[k], n, m); lr[q] = half({a: v[q] for a, v in gr.items()}, rev[q], n, m); self.swept[k, j] = rel(lp, lr)[k]
-        # table for the exchange of winds: column = night whose winds are used; mean power of layers at 6, 8, 10 km and both outer scales
+        # table for the exchange of winds: column = night whose winds are used; layers at 6, 8, 10 km, mean over both outer scales in the logarithm
         tab = lambda w: rel(sum(half(gs, ev, w, (WINDH, L0)) for L0 in (8., 25.)) / 2, sum(half(gr, rev, w, (WINDH, L0)) for L0 in (8., 25.)) / 2); self.table = np.stack([tab(n) for n in self.N], 1); self.col = np.array([self.N.index(n) for n in self.night])
         # the same with the night's own wind speed but its direction turned by k x 22.5 degrees; column 0 is the true direction
         self.turned = np.full((len(rows), TURNS), np.nan)
@@ -141,12 +141,12 @@ class Setup:
             for a in range(TURNS):
                 c, s = np.cos(2 * np.pi * a / TURNS), np.sin(2 * np.pi * a / TURNS); winds["turned"] = tuple((z, c * u - s * v, s * u + c * v) for z, u, v in winds[n]); self.turned[k, a] = tab_night(tab, gs, gr, k, q, half, rel, ev, rev)
         winds.pop("turned", None)
-        # what shaking along the wind (10 km and surface) would add to a detector pattern: a streak shows only the motion across itself; each Starlink pass with its own geometry
+        # what would be added to a detector pattern by shaking along the wind (10 km and surface; a streak shows only the motion across itself) and by a shared part present only when the 10 km wind has an easterly component; each Starlink pass with its own geometry
         def along(gg, nn, late, h):
             w = [winds[a][0 if b else 1] for a, b in zip(nn, late)]; u, v = (np.array([np.interp(ztf.ZTF_ALT + h, x[0], x[c]) for x in w]) for c in (1, 2)); return (u * gg["ey"] + v * gg["ny"]) ** 2
-        self.shake = np.empty((len(rows), 2))
-        for a, h in enumerate((1e4, 30.)):
-            s, q = along(gs, self.night, ev, h), along(gr, rn, rev, h); mix = lambda x, v, X: np.log10(.75 * v / rr.mean() + .25 * x / q.mean()) + np.log10(X); self.shake[:, a] = rel(mix(s, self.rate, gs["X"]), mix(q, rr, gr["X"])) - self.lrate
+        self.shake = np.empty((len(rows), 3)); easterly = lambda nn, late: np.array([float(np.interp(ztf.ZTF_ALT + 1e4, *winds[a][0 if b else 1][:2]) < 0) for a, b in zip(nn, late)])
+        for a, h in enumerate((1e4, 30., None)):
+            s, q = (along(gs, self.night, ev, h), along(gr, rn, rev, h)) if h else (easterly(self.night, ev), easterly(rn, rev)); mix = lambda x, v, X: np.log10(.75 * v / rr.mean() + .25 * x / q.mean()) + np.log10(X); self.shake[:, a] = rel(mix(s, self.rate, gs["X"]), mix(q, rr, gr["X"])) - self.lrate
 
 
 def tab_night(tab, gs, gr, k, q, half, rel, ev, rev):
@@ -181,10 +181,10 @@ def statistics(S: Setup, y, e, slow, rng, nperm=100000, nboot=1000, full=True):
         return out, sl
     g, s_ = gain(np.arange(nc)[None]); o["G3"], o["m3"] = float(g[0]), float(s_[0]); o["p3"] = float((1 + (gain(np.array([r3.permutation(nc) for _ in range(nperm)]))[0] >= g[0]).sum()) / (1 + nperm))
     o["p4"] = float((1 + (gain(r4.integers(0, TURNS, (nperm, nc)), turn_)[0] >= g[0]).sum()) / (1 + nperm))       # claim 4: true wind direction against random ones, one turn per night
-    # claim 5: only the SIGN of the wind (head wind against tail wind). D = half the difference between true and reversed wind; everything that does not depend on the sign is removed
-    a, b = S.turned[k, 0], S.turned[k, TURNS // 2]; D, E = (a - b) / 2, (a + b) / 2; q5, _ = np.linalg.qr(np.column_stack([np.ones(len(k)), S.lrate[k], E, S.shake[k]]) * sw[:, None]); y5 = y[k] * sw; y5 = y5 - q5 @ (q5.T @ y5)
-    def rev(f): M = f[:, ri] * (D * sw); M = M - (M @ q5) @ q5.T; xy, xx = M @ y5, (M ** 2).sum(1); return np.sign(xy) * xy ** 2 / xx, xy / xx
-    g5, s5 = rev(np.ones((1, nc))); o["G5"], o["m5"] = float(g5[0]), float(s5[0]); o["p5"] = float((1 + sum(int((rev(r5.integers(0, 2, (b_, nc)) * 2. - 1)[0] >= g5[0]).sum()) for b_ in [min(2000, nperm - c_) for c_ in range(0, nperm, 2000)])) / (1 + nperm)); return o
+    # claim 5: only the SIGN of the wind (head wind against tail wind). D = half the difference between true and reversed wind; everything that does not depend on the sign is removed. All streaks, with an offset for each group
+    a, b = S.turned[:, 0], S.turned[:, TURNS // 2]; D, E = (a - b) / 2, (a + b) / 2; w5 = 1 / np.sqrt(e ** 2 + SCAT ** 2); c5, n5 = np.unique(S.col, return_inverse=True); q5, _ = np.linalg.qr(np.column_stack([np.ones(len(y)), ~slow, S.lrate, E, S.shake]) * w5[:, None]); y5 = y * w5; y5 = y5 - q5 @ (q5.T @ y5)
+    def rev(f): M = f[:, n5] * (D * w5); M = M - (M @ q5) @ q5.T; xy, xx = M @ y5, (M ** 2).sum(1); return np.sign(xy) * xy ** 2 / xx, xy / xx
+    g5, s5 = rev(np.ones((1, len(c5)))); o["G5"], o["m5"] = float(g5[0]), float(s5[0]); o["p5"] = float((1 + sum(int((rev(r5.integers(0, 2, (b_, len(c5))) * 2. - 1)[0] >= g5[0]).sum()) for b_ in [min(2000, nperm - c_) for c_ in range(0, nperm, 2000)])) / (1 + nperm)); return o
 
 
 def verdicts(o):

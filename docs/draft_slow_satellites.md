@@ -1,6 +1,6 @@
 # DRAFT, NOT REGISTERED: does the satellite's speed set the strength of the streak wobble?
 
-**Status (2027-01-02): draft, reviewed twice by readers with fresh context; the findings are worked in. Claim 5 was added after the second review and has had no second reader. No image of the planned passes has been requested. It becomes a pre-registration only when the project owner approves the final text and it is committed as `docs/prereg_slow_satellites.md`.**
+**Status (2027-01-02): draft, reviewed three times by readers with fresh context (the third read only claim 5); the findings are worked in. No image of the planned passes has been requested. It becomes a pre-registration only when the project owner approves the final text and it is committed as `docs/prereg_slow_satellites.md`.**
 Basis: `docs/slow_satellites.md` (feasibility, exploratory).
 
 ## Question
@@ -12,12 +12,13 @@ Satellites on high orbits cross ZTF images at 150 to 600 arcsec/s, against about
 2. **Share.** How much of Starlink's wobble power would also be there for a satellite that does not move ("share that does not follow the satellite").
 3. **Own wind.** Differences between the slow satellites fit each night's own wind at 6 to 10 km better than the winds of other nights.
 4. **Wind direction.** They also fit the true direction of the wind, against the satellite's motion, better than other directions at the same wind speed.
-5. **Head wind or tail wind.** They fit the wind as it blew better than the same wind reversed.
+5. **Head wind or tail wind.** All streaks together, the control group included, fit the wind as it blew better than the same wind reversed.
 
 Why claims 3 to 5 are needed: claim 1 has a rival that is not air, a pattern fixed on the detector or an error of the fit that repeats from pixel to pixel. Its power at a fixed frequency is proportional to the speed, which looks almost the same as swept air (expected log10 ratio about -0.7 in both cases).
 - Such a pattern knows nothing of the wind, so alone it fails claim 3.
 - Together with shaking that grows with the wind it can pass claim 3, and if the shaking is the same in all directions it fails claim 4.
-- **Shaking along the wind can pass claim 4 too,** because a streak shows only the motion across itself. But no shaking, and no air that only the wind moves, changes its power when the wind is reversed. Air swept by the satellite does: what counts there is the wind against the satellite's own sweep. That is claim 5.
+- **Shaking along the wind can pass claim 4 too,** because a streak shows only the motion across itself. But shaking that depends only on the wind's speed and axis, and air that only the wind moves, keep their power when the wind is reversed. Air swept by the satellite does not: what counts there is the wind against the satellite's own sweep. That is claim 5.
+- Two things limit claim 5. Shaking that depends on whether the wind blows into the slit of the dome does change with the sign; in the third reviewer's simulations it passes all claims in at most 3% of cases (worked out with the earlier version of claim 5). And nights with easterly wind at 10 km (10 of 39, mostly in summer) may differ from the others in some other way; the test removes a shared part that is present only on such nights.
 
 Any power law in the speed is removed before claims 3 to 5 are tested.
 
@@ -26,10 +27,10 @@ Any power law in the speed is removed before claims 3 to 5 are tested.
 ## What each outcome would and would not show
 | Claim 1 (speed) | Claims on the wind | Shows | Does not show |
 |---|---|---|---|
-| confirmed | 3, 4 and 5 confirmed | The strength depends on the satellite's speed, on the night's wind, on its angle to the streak and on whether it blows with or against the satellite's sweep. No mixture without swept air that was tried passes all four in more than 4% of cases. **Only here may the result be called "air swept by the satellite"** | The height of the air or a turbulence profile; how much of the wobble is swept (claim 2 gives only an upper limit, because a detector pattern counts there as following the satellite); anything above 25 Hz |
+| confirmed | 3, 4 and 5 confirmed | The strength depends on the satellite's speed, on the night's wind, on its angle to the streak and on whether it blows with or against the satellite's sweep. Mixtures without swept air pass all four in at most about 4% of the simulated cases, and in 6% if shared motion doubles the wobble on all nights with easterly wind. **Only here may the result be called "air swept by the satellite"** | The height of the air or a turbulence profile; how much of the wobble is swept (claim 2 gives only an upper limit, because a detector pattern counts there as following the satellite); anything above 25 Hz. A mixture that was not simulated cannot be excluded |
 | confirmed | 3 and 4, not 5 | The strength depends on the speed or distance, on the night's wind and on the angle between wind and streak. **Swept air is the simplest explanation, not the only one** | That swept air is the cause: a detector pattern together with shaking along the wind, or with air that only the wind moves, can do the same |
 | confirmed | 3, not 4 | The strength depends on the speed or distance and on how windy the night is. A detector pattern alone is excluded | That swept air is the cause: shaking of any kind together with a detector pattern would do the same |
-| **confirmed** | **not 3** | **Part of the wobble depends on the satellite's speed or distance. That part is not motion shared by every object in the image, such as telescope shake, dome air or the ordinary dancing of star images. "Most of the wobble" may be said only if claim 2 says so** | **That air is the cause. A detector pattern gives this same result nearly every time. With about 80 streaks it counts against wobble that is almost all swept at 6 to 10 km (claims 3 and 4 both missed in 0 to 1% of cases). It does not count against air at 14 km (both missed in 5 to 35%) or against swept air with a quarter of the wobble shared (28 to 56%). The answer would be "speed matters, cause open"** |
+| **confirmed** | **not 3** | **Part of the wobble depends on the satellite's speed or distance. That part is not motion shared by every object in the image, such as telescope shake, dome air or the ordinary dancing of star images. "Most of the wobble" may be said only if claim 2 says so** | **That air is the cause. A detector pattern gives this same result nearly every time. How often swept air itself ends in this row (claims 3 and 4 both missed, 44 / 83 streaks): wobble almost all swept at 6 to 10 km 2 to 14% / 0 to 1%, air at 14 km 37 / 6%, a quarter of the wobble shared 56 / 30%. So with about 80 streaks this row counts against the first, not against the other two. The answer would be "speed matters, cause open"** |
 | lower than Starlink, but not shown to be lower than the control group | any | The slow satellites differ from Starlink, but fast old satellites may do so too. The difference may come from the kind of satellite | That speed is the reason |
 | undecided (p between 0.001 and 0.05) | any | Nothing firm about the speed; claim 2 is reported as it stands | |
 | not confirmed | 3 and 4 not confirmed, claim 2 above 0.5 | Most of the wobble is the same at any speed. The satellite's speed then cannot serve as a ruler for height in ZTF images | Which shared source it is: shake, dome air or unswept air |
@@ -70,8 +71,9 @@ Flashing streaks and streaks that are dark for a third of the time are removed; 
 - **Claim 2:** share F fitted to y with (1 - F) x swept prediction + F, for eight models (layer at 6, 10, 14 km or HV-5/7; outer scale 8 or 25 m); night bootstrap. The result is the range over all eight.
 - **Claim 3:** y against the prediction for layers at 6, 8 and 10 km after removing an offset and a power law in the speed; gain in chi-squared, with the sign of the slope, compared with 100,000 random exchanges of the nights' winds (evening and morning profile together).
 - **Claim 4:** the same gain, compared with 100,000 draws in which every night keeps its wind speeds but all its winds are turned by one random angle out of 16.
-- **Claim 5:** y against half the difference between the predictions for the true and for the reversed wind, after removing an offset, the power law in the speed, the mean of the two predictions, and the shape of shaking along the 10 km wind and along the surface wind (each Starlink pass with its own geometry). The gain is compared with 100,000 draws in which each night's wind is reversed or not at random.
-  Seven choices of the removed terms were compared in simulations; this one was taken because without the two shaking terms up to a third of the mixtures without swept air pass.
+- **Claim 5:** y of all kept streaks, slow and control, against half the difference between the predictions for the true and for the reversed wind. Removed first: an offset for each group, the power law in the speed, the mean of the two predictions, the shape of shaking along the 10 km wind and along the surface wind, and the shape of a shared part present only when the 10 km wind has an easterly component (each Starlink pass with its own geometry). The gain is compared with 100,000 draws in which each night's wind is reversed or not at random.
+  Ten versions were compared on invented data (`sign_variants.log`). This one has the lowest worst case of false passes (5%) and, among the versions with the two shaking terms, nearly the highest power.
+  Few nights carry this test: about 11 effective nights, 2023-07-22 with a fifth of the weight (third reviewer).
 
 ## Decision rules
 - **Void:** fewer than 12 nights or 20 streaks in the slow group, or fewer than 10 control streaks.
@@ -85,32 +87,39 @@ Streaks survive by brightness, scaled from 60 large objects on disk (`yield.log`
 
 | Truth | Claim 1 | Claim 2 "follows" | Claim 3 | Claim 4 | Claim 5 | 1, 3, 4 | **1, 3, 4, 5** |
 |---|---|---|---|---|---|---|---|
-| Swept air, 10 km, ERA5 wrong by 5 m/s per component | 100 / 100 | 100 / 100 | 98 / 100 | 91 / 100 | 40 / 71 | 90 / 100 | **40 / 71** |
-| Swept air, HV-5/7, outer scale 8 m, ERA5 wrong | 100 / 100 | 100 / 100 | 89 / 100 | 80 / 97 | 24 / 45 | 76 / 96 | **24 / 45** |
-| Swept air, another of the eight models every night, ERA5 wrong | 100 / 100 | 100 / 100 | 83 / 99 | 77 / 96 | 25 / 49 | 73 / 96 | **23 / 49** |
-| Swept air, 14 km | 100 / 100 | 100 / 100 | 28 / 64 | 63 / 94 | 22 / 51 | 26 / 64 | **9 / 38** |
-| Swept, 10 km, a quarter shared by all objects, ERA5 wrong | 99 / 100 | 90 / 98 | 40 / 66 | 29 / 49 | 9 / 11 | 25 / 43 | **5 / 9** |
-| Swept, 10 km, half shared, ERA5 wrong | 61 / 91 | 1 / 1 | 9 / 14 | 9 / 12 | 3 / 3 | 4 / 5 | **0.6 / 1** |
-| Speed has no influence | 0 / 0 | 0 / 0 | 1 / 0 | 1 / 1 | 1 / 1 | 0 / 0 | **0 / 0** |
-| **Detector pattern** | 100 / 100 | 100 / 100 | 1 / 1 | 1 / 2 | 1 / 1 | 0.2 / 0.8 | **0 / 0.2** |
-| Light moving on the satellite | 100 / 100 | 100 / 100 | 1 / 1 | 3 / 3 | 1 / 2 | 0.5 / 0.5 | **0.2 / 0** |
-| Pattern + 25% shake, 10 km wind, all directions | 100 / 100 | 95 / 100 | 14 / 27 | 0 / 0 | 0 / 0 | 0.2 / 0 | **0 / 0** |
-| Pattern + 10% shake along the 10 km wind | 100 / 100 | 100 / 100 | 57 / 89 | 39 / 62 | 1 / 0 | 34 / 60 | **0.6 / 0.5** |
-| Pattern + 25% shake along the 10 km wind | 99 / 100 | 92 / 100 | 89 / 100 | 75 / 98 | 1 / 2 | 72 / 98 | **1 / 2** |
-| Pattern + 50% shake along the 10 km wind | 44 / 87 | 15 / 23 | 99 / 100 | 95 / 100 | 2 / 2 | 43 / 86 | **1 / 2** |
-| Pattern + 25% shake along the 5 km wind | 100 / 100 | 96 / 100 | 76 / 96 | 44 / 77 | 1 / 0 | 42 / 76 | **1 / 0.3** |
-| Pattern + 10% shake along the surface wind | 100 / 100 | 100 / 100 | 12 / 30 | 12 / 21 | 0 / 0 | 6 / 15 | **0.2 / 0.3** |
-| Pattern + 25% shake along the surface wind | 99 / 100 | 94 / 100 | 38 / 70 | 30 / 50 | 1 / 1 | 22 / 45 | **0.8 / 1** |
-| Pattern + 50% shake along the surface wind | 59 / 91 | 19 / 22 | 56 / 91 | 39 / 77 | 3 / 4 | 20 / 68 | **0.5 / 4** |
-| Pattern + 25% shake along 10 km wind, power ~ wind | 99 / 100 | 87 / 99 | 82 / 99 | 86 / 99 | 2 / 4 | 75 / 99 | **2 / 4** |
-| Pattern + 25% shake, half along the 10 km wind | 100 / 100 | 98 / 100 | 50 / 83 | 12 / 21 | 0 / 0 | 11 / 21 | **0.2 / 0.3** |
-| Light on satellite + 25% shake along 10 km wind | 100 / 100 | 100 / 100 | 100 / 100 | 93 / 100 | 2 / 2 | 92 / 100 | **2 / 2** |
-| Pattern + 25% air moved by the wind only | 99 / 100 | 85 / 97 | 52 / 82 | 12 / 19 | 0 / 0 | 11 / 19 | **0.3 / 0.2** |
-| Pattern + 50% air moved by the wind only | 55 / 91 | 1 / 1 | 69 / 95 | 19 / 37 | 0 / 0 | 10 / 34 | **0.2 / 0.2** |
+| Swept air, 10 km, ERA5 wrong by 5 m/s per component | 100 / 100 | 100 / 100 | 97 / 100 | 90 / 100 | 54 / 86 | 90 / 100 | **53 / 86** |
+| Swept air, HV-5/7, outer scale 8 m, ERA5 wrong | 100 / 100 | 100 / 100 | 90 / 99 | 80 / 97 | 41 / 74 | 77 / 97 | **39 / 74** |
+| Swept air, another of the eight models every night, ERA5 wrong | 100 / 100 | 100 / 100 | 81 / 99 | 73 / 96 | 39 / 74 | 67 / 95 | **33 / 73** |
+| Swept air, 14 km | 100 / 100 | 100 / 100 | 32 / 63 | 60 / 94 | 26 / 58 | 29 / 62 | **12 / 42** |
+| Swept, 10 km, a quarter shared by all objects, ERA5 wrong | 98 / 100 | 89 / 98 | 37 / 63 | 29 / 48 | 15 / 29 | 22 / 41 | **9 / 18** |
+| Swept, 10 km, half shared, ERA5 wrong | 64 / 91 | 1 / 0 | 11 / 18 | 10 / 12 | 6 / 7 | 3 / 7 | **1 / 2** |
+| Speed has no influence | 0 / 0 | 0 / 0 | 1 / 1 | 1 / 2 | 1 / 1 | 0 / 0 | **0 / 0** |
+| **Detector pattern** | 100 / 100 | 100 / 100 | 1 / 0 | 1 / 1 | 2 / 1 | 0.5 / 0.2 | **0 / 0** |
+| Light moving on the satellite | 100 / 100 | 100 / 100 | 1 / 0 | 4 / 3 | 1 / 1 | 0.3 / 0.3 | **0 / 0** |
+| Pattern + 25% shake, 10 km wind, all directions | 100 / 100 | 95 / 99 | 14 / 26 | 1 / 0 | 0 / 0 | 0.6 / 0 | **0 / 0** |
+| Pattern + 10% shake along the 10 km wind | 100 / 100 | 100 / 100 | 59 / 86 | 40 / 62 | 1 / 0 | 34 / 60 | **0.6 / 0.5** |
+| Pattern + 25% shake along the 10 km wind | 99 / 100 | 92 / 100 | 89 / 100 | 77 / 98 | 1 / 1 | 73 / 98 | **1 / 1** |
+| Pattern + 50% shake along the 10 km wind | 41 / 84 | 14 / 23 | 98 / 100 | 94 / 100 | 3 / 2 | 39 / 84 | **2 / 2** |
+| Pattern + 25% shake along the 5 km wind | 100 / 100 | 97 / 100 | 74 / 98 | 46 / 80 | 1 / 0 | 43 / 80 | **0.8 / 0.5** |
+| Pattern + 10% shake along the surface wind | 100 / 100 | 100 / 100 | 15 / 26 | 12 / 20 | 0 / 0 | 7 / 13 | **0.2 / 0.2** |
+| Pattern + 25% shake along the surface wind | 99 / 100 | 94 / 100 | 36 / 71 | 27 / 51 | 1 / 1 | 20 / 46 | **0.5 / 0.8** |
+| Pattern + 50% shake along the surface wind | 58 / 93 | 20 / 23 | 53 / 91 | 42 / 75 | 3 / 3 | 20 / 67 | **0.8 / 2** |
+| Pattern + 25% shake along 10 km wind, power ~ wind | 98 / 100 | 85 / 98 | 83 / 99 | 90 / 100 | 2 / 2 | 77 / 99 | **2 / 2** |
+| Pattern + 25% shake, half along the 10 km wind | 100 / 100 | 98 / 100 | 52 / 83 | 13 / 24 | 0 / 0 | 12 / 24 | **0.2 / 0** |
+| Light on satellite + 25% shake along 10 km wind | 100 / 100 | 100 / 100 | 100 / 100 | 94 / 100 | 1 / 2 | 94 / 100 | **1 / 2** |
+| Pattern + 25% air moved by the wind only | 100 / 100 | 87 / 97 | 51 / 81 | 12 / 18 | 1 / 0 | 11 / 18 | **0.6 / 0.2** |
+| Pattern + 50% air moved by the wind only | 56 / 90 | 1 / 1 | 70 / 95 | 18 / 32 | 0 / 0 | 10 / 29 | **0 / 0** |
+| Pattern + 25% shake along the 10 km wind, +10% shared on east-wind nights | 98 / 100 | 87 / 98 | 93 / 100 | 87 / 99 | 1 / 2 | 82 / 99 | **1 / 2** |
+| Pattern + 25% shake along the 10 km wind, +40% shared on east-wind nights | 97 / 100 | 74 / 94 | 89 / 100 | 91 / 100 | 2 / 3 | 82 / 100 | **2 / 3** |
+| Pattern + 25% shake along the 10 km wind, +100% shared on east-wind nights | 93 / 100 | 56 / 82 | 85 / 99 | 96 / 100 | 4 / 6 | 78 / 99 | **4 / 6** |
+| Pattern + 25% shake along the surface wind, +40% shared on east-wind nights | 99 / 100 | 75 / 93 | 40 / 76 | 55 / 89 | 3 / 4 | 33 / 73 | **2 / 4** |
+| Pattern + 25% shake along the 10 km wind, +40% shared on Jun-Sep nights | 97 / 100 | 75 / 92 | 88 / 100 | 92 / 100 | 4 / 4 | 81 / 100 | **4 / 4** |
 
-- **The rows without swept air are the reason for the table of outcomes.** Claims 1 and 2 cannot tell a detector pattern from swept air. Claims 1, 3 and 4 together are passed by a pattern with shaking along the wind in up to 99% of cases; with claim 5 no row exceeds 4%.
-- How likely such shaking is: earlier results find no rise of the wobble with the surface wind and put shake and dome air at no more than about a fifth of the power (`docs/ztf_record.md`). The rows with the 10 km wind are an upper bound.
-- **The speed question is nearly certain to be answered; the cause is not.** If the air is swept and no more than a quarter of the wobble is shared, claims 1, 3 and 4 are all confirmed in 25 to 100% of cases and all four in only 5 to 71%. It depends on the height of the air, on how much is shared and on the number of usable streaks.
+Shares "on east-wind nights" are in units of the mean Starlink power and hold for those nights only.
+
+- **The rows without swept air are the reason for the table of outcomes.** Claims 1 and 2 cannot tell a detector pattern from swept air. Claims 1, 3 and 4 together are passed by a pattern with shaking along the wind in up to 100% of cases. With claim 5 added the highest row has 6%, for a wobble that doubles on all east-wind nights. The Starlink level of those nights differs from the others by only +0.04 +- 0.10 in log10 (a doubling is 0.3).
+- How likely such shaking is: earlier results find no rise of the wobble with the outside wind, and no motion common to two satellites in 8 exposures. That search would have seen a common share of about 0.25 to 0.3, but hardly motion along the north-south axis only (`docs/ztf_record.md`). The rows with 25% are therefore not excluded.
+- **The speed question is nearly certain to be answered; the cause is not.** If the air is swept and no more than a quarter of the wobble is shared, claims 1, 3 and 4 are all confirmed in 22 to 100% of cases and all four in 9 to 86%. It depends on the height of the air, on how much is shared and on the number of usable streaks.
 - Optimistic: the wind error is the same at all heights, and the scatter is the one of the seen nights.
 
 ## What has been seen
@@ -132,3 +141,11 @@ A second reviewer with fresh context read the changed version: "ready after the 
 - The simulation now gives every Starlink pass its own geometry. Before, it took that of the slow pass, which made air moved only by the wind look less dangerous.
 - "Speed" is now "speed or distance", and the row for claim 1 without the wind claims says when it does count against swept air.
 - The rule for lost images fits what the download script does; the measuring script refuses wrong lists.
+
+## Changes after the third review (2027-01-02)
+A third reviewer with fresh context read only claim 5: "ready after the changes below" (`docs/slow_satellites/review3.md`). The code was right, the test too easy to pass.
+- **Claim 5 changed.** Nights with easterly and westerly wind can differ for other reasons. If shared motion is stronger on east-wind nights, the earlier version passed all claims without swept air in up to 58% of the reviewer's cases. A term for this is now removed, and the control streaks are used as well. This also raises the chance to recognise swept air.
+- The reviewer's "10%" and "25%" on east-wind nights are averages over all nights; on those nights themselves they mean about 40% and 100%. The power table gives the value on those nights.
+- The statement that no shaking changes its power with the wind's sign was not true in general and is corrected.
+- The limit of "a fifth" for shake and dome air had been withdrawn earlier (`docs/ztf_record.md`, review 4). It was quoted here by mistake and is replaced by the present one.
+- The comparison of the versions of claim 5 is now a script with a log.

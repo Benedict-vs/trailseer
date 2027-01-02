@@ -77,7 +77,7 @@ Fix the rules for brightness, flashing and pixel-grid loss; validate the fit on 
 
 ## Added later the same day
 **The draft test differs from the proposal above.** `docs/draft_slow_satellites.md` takes every large object, not only rocket stages, and works out pixel-grid lines and time in the image before choosing a pass: 136 slow passes on the same 39 nights. It adds 75 fast satellites as a control (8 GB in all)
-and two more claims on the wind: its direction, and head wind against tail wind. The last one is needed because shaking of the telescope along the wind could pass all the others. Its power table replaces the one above: if the air is swept, the speed is nearly certain to be confirmed, but the cause only in 5 to 71% of cases.
+and two more claims on the wind: its direction, and head wind against tail wind. The last one is needed because shaking of the telescope along the wind could pass all the others. Its power table replaces the one above: if the air is swept, the speed is nearly certain to be confirmed, but the cause only in 9 to 86% of cases.
 
 **Corrections after the review:** the speed exponents quoted for Starlink alone had come from the fit with the chance streaks (+0.13 instead of +0.09); the OneWeb range began at 0.4; "speed matters" had been drawn from the chi-squared, which does not show it, and is now based on the slope; "the lead is carried by a few
 of them" was wrong; one 96% was 95%.

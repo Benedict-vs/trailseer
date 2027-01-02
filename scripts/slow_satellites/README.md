@@ -6,4 +6,4 @@ Feasibility of a test with slow satellites (`docs/slow_satellites.md`). Explorat
 4. `plan.py`, `power.py`, `psim.py`: candidates on the nights with Starlink images, expected contrast, power. `inj.py`, `inj2.py`: response to a known wobble. `figure.py`.
 `scripts/ztf_sweep_expected.py`: expected wobble against angular rate.
 
-Test (`docs/draft_slow_satellites.md`): `sample.py find PART NPARTS H|C`, `inputs.py` (lists, reference, winds), `yield.py`, `testpower.py setup|run`, `drawn.py`; then `scripts/ztf_slow_fetch.py` and `scripts/ztf_slow_test.py measure|test`.
+Test (`docs/draft_slow_satellites.md`): `sample.py find PART NPARTS H|C`, `inputs.py` (lists, reference, winds), `yield.py`, `testpower.py setup|run`, `signvariants.py`, `drawn.py`; then `scripts/ztf_slow_fetch.py` and `scripts/ztf_slow_test.py measure|test`.
