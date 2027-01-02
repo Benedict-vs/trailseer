@@ -39,7 +39,7 @@ Pixel-grid lines fall into the band for slow streaks; at some angles they leave 
 
 ## Proposed test
 - **Images:** the 106 passes: rocket stages with a radar cross-section above 3 m2, 150 to 600 arcsec/s, above 30 degrees, at least 3 Starlink passes on disk within 1.5 hours, one pass per satellite and night, one image each (no mask needed). None has been looked at.
-- **Yield:** of the large stages on elongated orbits found on disk all 8 streaks were bright enough (6 of them farther away but slower than the planned ones; scaled to 5000 km and 200 arcsec/s they stay above 30 times the noise), of the small SL-8 stages on low round orbits 2 of 10. 70 of the 106 are on elongated orbits. After the pixel-grid loss 30 to 60 usable streaks are realistic.
+- **Yield:** of the large stages on elongated orbits found on disk all 8 streaks were bright enough (7 of them farther away and slower than the planned ones; scaled to 5000 km and 200 arcsec/s they stay above 30 times the noise), of the small SL-8 stages on low round orbits 2 of 10. 70 of the 106 are on elongated orbits. After the pixel-grid loss 30 to 60 usable streaks are realistic.
 - **Claim 1:** the power at 15-25 Hz (15-45 Hz above 350 arcsec/s) is lower than without an influence of the speed. Nights are the units.
 - **Claim 2:** the share that does not follow the satellite, with its range over the models fixed in advance. This is also what the planned star test (`docs/prereg_crm_star_test.md`) asks, with images anyone can fetch.
 - **Claim 3, against a detector pattern:** among the slow satellites the power follows the night's wind at 6 to 14 km.
