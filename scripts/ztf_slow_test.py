@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Does the satellite's speed set the strength of the streak wobble? Test with slow satellites (docs/draft_slow_satellites.md).
+"""Does the satellite's speed set the strength of the streak wobble? Test with slow satellites (docs/prereg_slow_satellites.md).
 
   measure   fits the planned images; prints only how many streaks each cut removes, never a wobble strength
   test      statistics and verdicts; once

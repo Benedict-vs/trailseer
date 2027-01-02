@@ -1,6 +1,6 @@
-# DRAFT, NOT REGISTERED: does the satellite's speed set the strength of the streak wobble?
+# Pre-registration: does the satellite's speed set the strength of the streak wobble?
 
-**Status (2027-01-02): draft, reviewed four times by readers with fresh context; the findings are worked in. No image of the planned passes has been requested. It becomes a pre-registration only when the project owner approves the final text and it is committed as `docs/prereg_slow_satellites.md`.**
+**Registered on 2027-01-02, before any image of the planned passes was requested. Approved by the project owner in this version, after four reviews by readers with fresh context. From here on the analysis and the decision rules are not changed; anything that happens later is added below as a dated note.**
 Basis: `docs/slow_satellites.md` (feasibility, exploratory).
 
 ## Question
